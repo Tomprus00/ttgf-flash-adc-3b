@@ -1,0 +1,6 @@
+** sch_path: /foss/designs/flash_adc/xschem/inv.sch
+.subckt inv vdd in out vss
+*.PININFO in:I vdd:B vss:B out:O
+M1 out in vdd vdd pfet_03v3 L=0.28u W=2u nf=1
+M2 out in vss vss nfet_03v3 L=0.28u W=1u nf=1
+.ends

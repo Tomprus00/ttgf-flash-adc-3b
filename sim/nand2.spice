@@ -1,0 +1,8 @@
+** sch_path: /foss/designs/flash_adc/xschem/nand2.sch
+.subckt nand2 vdd b a out vss
+*.PININFO vdd:B vss:B out:O a:I b:I
+M1 out a vdd vdd pfet_03v3 L=0.28u W=2u nf=1
+M2 out b vdd vdd pfet_03v3 L=0.28u W=2u nf=1
+M3 net1 b vss vss nfet_03v3 L=0.28u W=2u nf=1
+M4 out a net1 vss nfet_03v3 L=0.28u W=2u nf=1
+.ends

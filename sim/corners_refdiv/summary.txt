@@ -1,0 +1,5 @@
+tt_27C_3V3  refs 1.100/1.980 V  wrong= 0/38 real_errors=0  max_kick=  7.8 mV max_tap_err_before_edge= 3.77 mV  P= 106.8 uW  (4297s)
+ss_85C_3V0  refs 1.000/1.800 V  wrong= 1/38 real_errors=0  max_kick=  6.8 mV max_tap_err_before_edge= 3.43 mV  P=  81.3 uW  (4297s)
+ff_0C_3V6   refs 1.200/2.160 V  wrong= 1/38 real_errors=0  max_kick=  8.8 mV max_tap_err_before_edge= 4.16 mV  P= 144.2 uW  (4297s)
+ss_0C_3V0   refs 1.000/1.800 V  wrong= 1/38 real_errors=0  max_kick=  6.2 mV max_tap_err_before_edge= 3.03 mV  P=  88.7 uW  (4285s)
+ff_85C_3V6  refs 1.200/2.160 V  wrong= 1/38 real_errors=0  max_kick=  9.4 mV max_tap_err_before_edge= 4.58 mV  P= 134.0 uW  (4294s)

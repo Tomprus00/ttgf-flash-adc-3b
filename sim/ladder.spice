@@ -1,0 +1,22 @@
+** sch_path: /foss/designs/flash_adc/xschem/ladder.sch
+**.subckt ladder vrefl vrefh vss t6 t5 t4 t3 t2 t1 t0
+*.iopin vrefl
+*.iopin vrefh
+*.iopin vss
+*.opin t6
+*.opin t5
+*.opin t4
+*.opin t3
+*.opin t2
+*.opin t1
+*.opin t0
+XR1 t0 vrefl vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR2 t1 t0 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR3 t2 t1 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR4 t3 t2 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR5 t4 t3 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR6 t5 t4 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR7 t6 t5 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR8 vrefh t6 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+**.ends
+.end

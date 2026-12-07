@@ -1,0 +1,39 @@
+** sch_path: /foss/designs/flash_adc/xschem/sr_latch.sch
+.subckt sr_latch s q r qb vdd vss
+*.PININFO s:I r:I q:O qb:O vdd:B vss:B
+x1 vdd qb s qint vss nand2
+x2 vdd r qint qb vss nand2
+x3 vdd qint q vss buffer
+.ends
+
+* expanding   symbol:  nand2.sym # of pins=5
+** sym_path: /foss/designs/flash_adc/xschem/nand2.sym
+** sch_path: /foss/designs/flash_adc/xschem/nand2.sch
+.subckt nand2 vdd b a out vss
+*.PININFO vdd:B vss:B out:O a:I b:I
+M1 out a vdd vdd pfet_03v3 L=0.28u W=2u nf=1
+M2 out b vdd vdd pfet_03v3 L=0.28u W=2u nf=1
+M3 net1 b vss vss nfet_03v3 L=0.28u W=2u nf=1
+M4 out a net1 vss nfet_03v3 L=0.28u W=2u nf=1
+.ends
+
+
+* expanding   symbol:  buffer.sym # of pins=4
+** sym_path: /foss/designs/flash_adc/xschem/buffer.sym
+** sch_path: /foss/designs/flash_adc/xschem/buffer.sch
+.subckt buffer vdd in out vss
+*.PININFO in:I out:O vdd:B vss:B
+x1 vdd in mid vss inv
+x2 vdd mid out vss inv
+.ends
+
+
+* expanding   symbol:  inv.sym # of pins=4
+** sym_path: /foss/designs/flash_adc/xschem/inv.sym
+** sch_path: /foss/designs/flash_adc/xschem/inv.sch
+.subckt inv vdd in out vss
+*.PININFO in:I vdd:B vss:B out:O
+M1 out in vdd vdd pfet_03v3 L=0.28u W=2u nf=1
+M2 out in vss vss nfet_03v3 L=0.28u W=1u nf=1
+.ends
+

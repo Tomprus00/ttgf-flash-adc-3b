@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,textcomp,xspace}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,xcolor,float,enumitem,longtable}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{fancyvrb}
+\graphicspath{{figures/layout/}}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\newcommand{\um}{\,\textmu m\xspace}
+\newtcolorbox{type}{colback=gray!8,colframe=gray!55,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt,title=Type in the tkcon console,fonttitle=\small\bfseries,coltitle=black,colbacktitle=gray!25}
+\newtcolorbox{termbox}{colback=gray!8,colframe=gray!55,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt,title=Type in a terminal (container / VNC desktop),fonttitle=\small\bfseries,coltitle=black,colbacktitle=gray!25}
+\newtcolorbox{why}{colback=blue!4,colframe=blue!40,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{see}{colback=green!5,colframe=green!45!black,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{warn}{colback=red!4,colframe=red!50!black,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\fvset{fontsize=\small}
+
+\title{Layout guide 2: the buffer, your first hierarchy\\[0.3em]\large GF180 (gf180mcuD) in magic, for the Tiny Tapeout flash ADC}
+\author{flash\_adc project}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{What this guide is}
+In guide 1 you drew every layer of the inverter yourself. Now we \textbf{reuse} it: the buffer is just two inverters in a row (\texttt{in} $\to$ inv $\to$ \texttt{mid} $\to$ inv $\to$ \texttt{out}), exactly like \texttt{buffer.sch}. Instead of drawing the transistors again, you place two \emph{copies} of your \texttt{inv} cell inside a new cell \texttt{buffer} and add only the wires between them.
+
+Tested before writing: with your own \texttt{inv.mag}, the finished buffer has \textbf{0 DRC errors} and \textbf{passes LVS} against \texttt{buffer.sch}.
+
+\begin{warn}\textbf{Remember from guide 1:} a left- or right-click in the layout window \emph{moves the box}. Type all commands in tkcon and only click inside tkcon. Keys (like \texttt{v} for zoom-to-fit) are safe.\end{warn}
+
+\tableofcontents
+
+%=====================================================================
+\section{What hierarchy is, and why we use it}
+A cell can contain other cells. The contained one is a \textbf{subcell} (or \emph{instance}); the cell that contains it is the \textbf{parent}. The parent does not copy the drawing, it only stores ``put cell \texttt{inv} here''. That gives three big advantages:
+\begin{itemize}[nosep]
+\item \textbf{Draw once, use many times.} Our ADC needs the comparator 7 times and lots of inverters; you draw each cell once.
+\item \textbf{Change once, fixed everywhere.} If you edit \texttt{inv}, every copy in every parent updates.
+\item \textbf{Check in small pieces.} Each cell gets its own DRC and LVS, like you just did for \texttt{inv}. When the big cell fails LVS, you already know the pieces are right, so the problem is in the wiring between them.
+\end{itemize}
+This is the same idea as in xschem: \texttt{buffer.sch} contains two \texttt{inv} symbols. In the layout, \texttt{buffer.mag} contains two \texttt{inv} instances.
+
+The \textbf{plan for the whole ADC} follows the schematic hierarchy:
+\texttt{inv}, \texttt{nand2} $\to$ \texttt{buffer}, \texttt{sr\_latch}, \texttt{inv6} $\to$ \texttt{clkbuf}, \texttt{comparator}, \texttt{encoder} $\to$ \texttt{flash\_core} $\to$ \texttt{tt\_um\_tomprus00\_flash\_adc\_3b} (the TT tile).
+
+%=====================================================================
+\section{One-time setup: LVS netlists}
+For LVS of a cell that contains our own subcells (\texttt{buffer} contains \texttt{inv}), the schematic must be turned into a netlist that knows where \texttt{inv.sym} is. \texttt{sak-lvs.sh} can't find our own symbols when it netlists a \texttt{.sch} itself, so I made a script that writes ready netlists into \texttt{mag/netlist/} (same settings \texttt{sak-lvs.sh} uses). It has already been run; you only need it again if you change a schematic:
+\begin{termbox}
+\begin{Verbatim}
+cd /foss/designs/flash_adc/mag
+./make_lvs_netlists.sh            # all cells
+./make_lvs_netlists.sh buffer     # or just one
+\end{Verbatim}
+\end{termbox}
+From now on, LVS uses \texttt{-s netlist/<cell>.spice} instead of \texttt{-s ../xschem/<cell>.sch} (section~\ref{sec:lvs}).
+
+%=====================================================================
+\section{Step 0: a new, empty cell}
+\begin{type}
+\begin{Verbatim}
+load buffer
+grid 1um 1um
+\end{Verbatim}
+\end{type}
+\texttt{load} with a name that doesn't exist yet creates a new empty cell. The title bar should say \texttt{Editing: buffer}.
+
+%=====================================================================
+\section{Step 1: place the first inverter}
+\begin{type}
+\begin{Verbatim}
+box 0 0 0 0
+getcell inv child 0 0 parent 0 0
+select clear
+\end{Verbatim}
+\end{type}
+\texttt{getcell inv} places one instance of your \texttt{inv} cell. \texttt{child 0 0 parent 0 0} means: put the point (0,0) \emph{of the inverter} (the lower-left corner of its NMOS diffusion, our reference point from guide 1) onto the point (0,0) \emph{of the buffer}. So in the buffer, the inverter sits exactly at the coordinates you know from guide 1.
+
+\begin{see}You may see only a \textbf{black outline} with the text \texttt{inv} and \texttt{inv\_0}: magic shows subcells collapsed. To see the inside, type \texttt{select top cell}, then \texttt{expand}, then \texttt{select clear}. (Or move the mouse over it and press \texttt{x}.) Expanding only changes the \emph{view}, never the layout.\end{see}
+\begin{figure}[H]\centering\includegraphics[width=0.5\linewidth]{fig_buf1.png}\end{figure}
+
+\textbf{Note:} you can't paint into the inverter from here. Anything you paint now goes into \texttt{buffer}, on top of the inverter. That's exactly what we want for the wiring.
+
+%=====================================================================
+\section{Step 2: place the second inverter}
+\begin{type}
+\begin{Verbatim}
+box 2.6um 0 2.6um 0
+getcell inv child 0 0 parent 2.6um 0
+select clear
+\end{Verbatim}
+\end{type}
+Same cell, shifted 2.6\um to the right. magic names it \texttt{inv\_1}.
+
+\begin{figure}[H]\centering\includegraphics[width=0.5\linewidth]{fig_buf2.png}\end{figure}
+
+\begin{why}\textbf{Why 2.6\um and not 2.3\um?} Your inverter's taps run from x = $-1.0$ to 1.3\um, so at 2.3\um the two tap strips would touch and the rails would join by themselves. I tried that first: \textbf{2 DRC errors}, ``Diffusion contact spacing $<$ 0.24\um (CO.2a)''. The tap \emph{contacts} of the two cells end up only 0.13\um apart, and contacts must be 0.24\um apart. At 2.6\um they are 0.43\um apart. The price: a 0.3\um gap in the taps and rails, which we bridge with metal1 in step 4.
+
+This is a typical hierarchy lesson: each cell can be DRC-clean on its own, and the \emph{combination} can still break a rule at the border. Real standard cells are designed so that copies can sit edge to edge (their contacts stop a bit before the cell edge). We'll keep that in mind for the next cells.\end{why}
+
+%=====================================================================
+\section{Step 3: connect \texttt{out} of inverter 1 to \texttt{in} of inverter 2}
+\begin{type}
+\begin{Verbatim}
+box 0.425um 1.48um 2.36um 1.92um
+paint metal1
+\end{Verbatim}
+\end{type}
+A horizontal metal1 strap from the output line of inverter 1 (x = 0.425--0.655\um) to the input pad of inverter 2 (x = 2.0--2.36\um, which is the pad from guide 1 shifted by 2.6). This net is \texttt{mid} in \texttt{buffer.sch}.
+
+\begin{figure}[H]\centering\includegraphics[width=0.5\linewidth]{fig_buf3.png}\end{figure}
+\begin{why}\textbf{Why it connects:} metal1 painted in the parent that overlaps metal1 inside a subcell is \emph{the same metal} on the chip; extraction sees one connected piece. The strap's height (y = 1.48--1.92) is the same as the input pad, so it lands on it exactly and stays 0.49\um away from the source straps above and below.\end{why}
+
+%=====================================================================
+\section{Step 4: continuous vdd and vss rails}
+\begin{type}
+\begin{Verbatim}
+box -1.0um -1.2um 3.9um -0.7um
+paint metal1
+box -1.0um 5.1um 3.9um 5.6um
+paint metal1
+\end{Verbatim}
+\end{type}
+One metal1 rail over both inverters' bottom taps (vss) and one over the top taps (vdd), bridging the 0.3\um gap from step 2.
+
+\begin{figure}[H]\centering\includegraphics[width=0.5\linewidth]{fig_buf4.png}\end{figure}
+
+%=====================================================================
+\section{Step 5: pins}
+\begin{type}
+\begin{Verbatim}
+box -0.6um 1.48um -0.24um 1.92um
+paint metal1
+label in FreeSans 0.2um 0 0 0 c metal1
+port make
+box 3.025um 2.4um 3.255um 4.395um
+paint metal1
+label out FreeSans 0.2um 0 0 0 c metal1
+port make
+box -1.0um 5.1um 3.9um 5.6um
+label vdd FreeSans 0.2um 0 0 0 c metal1
+port make
+box -1.0um -1.2um 3.9um -0.7um
+label vss FreeSans 0.2um 0 0 0 c metal1
+port make
+select clear
+writeall force
+\end{Verbatim}
+\end{type}
+\texttt{in} is the input pad of inverter 1, \texttt{out} is the output line of inverter 2 (guide 1's output line shifted by 2.6). The labels of the inverters themselves (their \texttt{in}, \texttt{out}...) are inside the subcells and don't count as pins of \texttt{buffer}.
+\begin{why}\textbf{Why paint metal1 again under \texttt{in} and \texttt{out}?} A label belongs to the cell it is in, and it must sit on paint \emph{of that same cell}. The metal there belongs to the inverters, so we paint a copy of it into \texttt{buffer}. It's the same metal on the chip, so it changes nothing physically. (The rails from step 4 already belong to \texttt{buffer}.)\end{why}
+
+\begin{figure}[H]\centering\includegraphics[width=0.5\linewidth]{fig_buf5.png}\end{figure}
+
+%=====================================================================
+\section{Check 1: DRC}
+\begin{type}
+\begin{Verbatim}
+select top cell
+drc check
+drc catchup
+drc list count total
+\end{Verbatim}
+\end{type}
+Expected: \texttt{0}. This checks the buffer \emph{including} everything inside the inverters and all the borders between them.
+
+%=====================================================================
+\section{Check 2: LVS}\label{sec:lvs}
+\begin{termbox}
+\begin{Verbatim}
+cd /foss/designs/flash_adc/mag
+sak-lvs.sh -s netlist/buffer.spice -l buffer.mag -c buffer
+\end{Verbatim}
+\end{termbox}
+Expected: \texttt{CONGRATULATIONS! LVS is OK}. The extracted layout has 4 transistors: inverter 1 drives the node between them, which drives inverter 2.
+
+(If you use \texttt{-s ../xschem/buffer.sch} instead, LVS fails with ``cell has no elements'': the schematic netlist says \texttt{x1 - inv IS MISSING}. That's the symbol-path problem from section 2, not your layout.)
+
+%=====================================================================
+\section{Good to know about hierarchy in magic}
+\begin{tabular}{p{5.2cm}p{9.8cm}}
+\toprule
+\textbf{Want to\ldots} & \textbf{Do}\\\midrule
+see inside subcells & \texttt{select top cell}, \texttt{expand} (\texttt{unexpand} to collapse)\\
+select one instance & mouse over it, key \texttt{s}; or \texttt{select cell inv\_1}\\
+move a selected instance & \texttt{move right 1um} (or \texttt{left}, \texttt{up}, \texttt{down})\\
+delete a selected instance & \texttt{delete}\\
+edit the inverter itself & select an instance, then \texttt{edit}; return with \texttt{load buffer}. Changes affect \emph{every} copy.\\
+see the hierarchy & \texttt{cellname list children buffer}\\
+\bottomrule
+\end{tabular}
+
+%=====================================================================
+\section{What's next}
+\textbf{Guide 3: \texttt{nand2}} (\texttt{a}, \texttt{b} $\to$ \texttt{out}): two NMOS in series and two PMOS in parallel. New ideas there: a series connection \emph{without} a contact (two gates sharing one diffusion), several fingers sharing source/drain, and drawing the cell so that copies can sit edge to edge. After that we switch to the PDK device generators for the bigger transistors (comparator, clock buffer, the 16$\times$16\um caps).
+
+\end{document}

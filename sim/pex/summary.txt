@@ -1,0 +1,5 @@
+PEX tt_27C_3V3  wrong= 5/38 real_errors=0  max_kick=  7.2 mV  P= 134.9 uW  td_buf=0.38 ns  (188s)
+PEX ss_85C_3V0  wrong= 2/38 real_errors=0  max_kick=  6.3 mV  P= 104.0 uW  td_buf=0.49 ns  (161s)
+PEX ff_0C_3V6   wrong= 4/38 real_errors=1  max_kick=  8.1 mV  P= 178.0 uW  td_buf=0.34 ns  (184s)
+PEX ss_0C_3V0   wrong= 2/38 real_errors=0  max_kick=  5.6 mV  P= 110.9 uW  td_buf=0.43 ns  (160s)
+PEX ff_85C_3V6  wrong= 4/38 real_errors=1  max_kick=  8.7 mV  P= 168.8 uW  td_buf=0.37 ns  (154s)

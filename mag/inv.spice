@@ -1,0 +1,7 @@
+* NGSPICE file created from inv.ext - technology: gf180mcuD
+
+.subckt inv in out vdd vss
+X0 out in vss vss nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X1 out in vdd vdd pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+.ends
+

@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,textcomp,xspace}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,xcolor,float,enumitem,longtable}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{fancyvrb,amssymb}
+\graphicspath{{figures/layout/}}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\newcommand{\um}{\,\textmu m\xspace}
+\newtcolorbox{why}{colback=blue!4,colframe=blue!40,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{see}{colback=green!5,colframe=green!45!black,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{warn}{colback=red!4,colframe=red!50!black,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{ask}{colback=orange!6,colframe=orange!70!black,boxrule=0.5pt,left=4pt,right=4pt,top=2pt,bottom=2pt,title=Your call,fonttitle=\small\bfseries,coltitle=black,colbacktitle=orange!25}
+\fvset{fontsize=\small}
+
+\title{Briefing: from cells to \texttt{flash\_core}\\[0.3em]\large Schematics, slice, ladder, VIN cap and floorplan of the 3-bit flash ADC (GF180, Tiny Tapeout)}
+\author{flash\_adc project}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{What this briefing is}
+Since your comparator review I built the rest of the ADC core in layout:
+\begin{itemize}[nosep]
+\item the \textbf{slice}: one comparator plus its two output buffers and the SR latch;
+\item the \textbf{resistor ladder}: 8 $\times$ 10\,k$\Omega$ poly resistors;
+\item the \textbf{VIN cap}: 7 $\times$ 1\,pF;
+\item \textbf{\texttt{flash\_core}}: 7 slices, ladder, caps, clock buffer, encoder and the 10 output drivers, all wired up.
+\end{itemize}
+
+\begin{see}
+\textbf{Status:} \texttt{flash\_core} is \textbf{DRC 0} (magic) and \textbf{LVS clean}: 325 devices and 164 nets on both sides, ``Circuits match uniquely''. The slice on its own is also DRC 0 and LVS clean.
+\end{see}
+
+The briefing goes: first the schematics (what the layout has to match), then the floorplan, then the three interesting areas up close (the slice, the bottom with ladder and caps, the top with the encoder). It ends with the things I want you to notice, two questions for you, and what's next.
+
+% ------------------------------------------------------------
+\section{The schematics}
+These are the xschem schematics the layout is checked against (LVS). They are the ones frozen on 7 December after the simulations; I didn't change any of them for the layout. One extra netlist is new: \texttt{mag/netlist/slice.spice}, hand-written (6 lines), so the slice can be LVS-checked on its own. It is exactly one row of \texttt{flash\_core}: comparator, two buffers, SR latch.
+
+\subsection*{\texttt{flash\_core}: the whole ADC core}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{brief_sch_flash_core.png}
+\caption{\texttt{flash\_core.sch}. Left: the ladder (R1 at the bottom from \texttt{vrefl}, R8 at the top to \texttt{vrefh}, taps t0..t6). Middle: 7 rows of comparator $\to$ 2 buffers $\to$ SR latch. Right: encoder and the 10 output drivers. Top left: \texttt{M\_CVIN} (7 pF on \texttt{vin}) and the clock buffer.}
+\end{figure}
+\begin{why}
+\textbf{What to notice.} Each comparator's \texttt{inn} goes to its own tap (t0..t6), and all \texttt{inp} go to the same \texttt{vin}. That one fact decides the floorplan: the taps are 7 different wires that must reach 7 places, while \texttt{vin} is one bus. The latch output \texttt{th}$i$ (``thermometer bit $i$'') goes to two places: the encoder and the output driver \texttt{d}$i$.
+\end{why}
+
+\subsection*{The pieces inside}
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\linewidth]{brief_sch_sr_latch.png}
+\caption{\texttt{sr\_latch}: two cross-coupled NAND2 gates and a buffer. \texttt{s} and \texttt{r} idle HIGH (the comparator is in reset), so the latch holds the last decision through the reset phase.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{brief_sch_encoder.png}
+\caption{\texttt{encoder}: thermometer (d0..d6) $\to$ binary (y2 y1 y0) with 9 NAND2, 6 inverters, 1 buffer. y2 = d3; y1 = d1$\cdot\overline{\text{d3}}$ + d5; y0 = d0$\cdot\overline{\text{d1}}$ + d2$\cdot\overline{\text{d3}}$ + d4$\cdot\overline{\text{d5}}$ + d6.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.48\linewidth]{brief_sch_clkbuf.png}\hfill
+\includegraphics[width=0.48\linewidth]{brief_sch_inv6.png}
+\caption{Left: \texttt{clkbuf} = small inverter $\to$ \texttt{inv6} (drives the 7 comparator clocks). Right: \texttt{inv6} = an inverter 6 times wider (built from fingers, guide 3).}
+\end{figure}
+
+The comparator schematic was in the review PDF, and the top level \texttt{tt\_um\_tomprus00\_flash\_adc\_3b} (pins plus tie cells) is unchanged. Neither is repeated here.
+
+% ------------------------------------------------------------
+\section{The floorplan}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_core_annotated.png}
+\caption{\texttt{flash\_core} as built (rendered from the GDS with KLayout). 170.8 $\times$ 125.8\um.}
+\end{figure}
+
+From bottom to top:
+\begin{enumerate}[nosep]
+\item \textbf{CVIN}: 7 caps of 16 $\times$ 16\um on \texttt{vin}, together 7 pF.
+\item \textbf{Ladder}: 8 resistors, each sitting on a boundary between two slices.
+\item \textbf{Two buses}: \texttt{clk} and \texttt{vin}, horizontal metal2 lines under all slices.
+\item \textbf{7 slices} side by side, 22.9\um apart. The big squares are the 1 pF tap caps (\texttt{M\_CAP}) at the bottom of each comparator.
+\item \textbf{The channel}: wires that carry th0..th6 up.
+\item \textbf{The outrow}: clock buffer, encoder and the 10 output drivers in one row, with its wiring tracks above.
+\end{enumerate}
+
+\begin{why}
+\textbf{Why this order?} On the Tiny Tapeout tile the analog pins (\texttt{ua[\,]}: \texttt{vin}, \texttt{vrefh}, \texttt{vrefl}) are on the \emph{bottom} edge, and the digital pins (\texttt{clk}, \texttt{uo\_out}, \texttt{uio\_out}) are on the \emph{top} edge. So the analog things go at the bottom (caps, ladder, the comparator inputs) and the digital things at the top (latch, encoder, drivers). Signals then flow one way, bottom to top: analog in, decision in the middle, digital out. No digital wire has to run past the sensitive inputs.
+\end{why}
+
+\begin{center}\small\begin{tabular}{lr}
+\toprule
+\textbf{Number} & \textbf{Value}\\\midrule
+\texttt{flash\_core} bounding box & 170.8 $\times$ 125.8\um = 21\,500\,\textmu m$^2$\\
+1x2 tile (346.6 $\times$ 325.4\um) & 112\,800\,\textmu m$^2$ $\Rightarrow$ \textbf{19\,\% used}\\
+my estimate last time (cells only, no wiring) & 9\,900\,\textmu m$^2$, ``about 20\,\% with wiring''\\
+slice pitch & 22.9\um (set by the digital row, not the 17\um comparator)\\
+devices / nets (LVS) & 325 / 164\\
+\bottomrule
+\end{tabular}\end{center}
+
+% ------------------------------------------------------------
+\section{The slice}
+\begin{figure}[H]\centering
+\includegraphics[height=0.82\textheight]{fig_slice_annotated.png}
+\caption{One slice (0 to 22.9\um in x). Bottom: comparator with its \texttt{M\_CAP}. Top: the digital row, from left to right: buffer \texttt{bp} (on \texttt{outp}), buffer \texttt{bn} (on \texttt{outn}), the two latch NAND2 gates and the latch's output buffer.}
+\end{figure}
+
+What happens in a slice, step by step:
+\begin{itemize}[nosep]
+\item \textbf{Comparator outputs go up.} \texttt{outp}/\texttt{outn} leave the top of the comparator on metal2 (x = 7.0 and 10.6\um) and rise straight into the digital row, to that row's metal3 tracks. I placed the comparator off-centre (centre at x = 8.82\um) so that these two risers fall into gaps between the digital row's pins: a metal2 riser must be $\ge$ 0.66\um from any other metal2 line.
+\item \textbf{The decision leaves at the top.} The latch output \texttt{th} leaves on metal2 at x = 21.94\um.
+\item \textbf{Inputs enter at the bottom.} \texttt{vin} (metal3), \texttt{tap} (metal3) and \texttt{clk} (metal2) all come in from below, which is where the buses and the ladder are.
+\item \textbf{Power.} The rails run to both edges of the slice, so 7 slices placed side by side form continuous rails. Inside the slice, two metal2 straps join the comparator rails to the digital row rails: \texttt{vdd} at x = 2.5\um, \texttt{vss} at x = 14.8\um.
+\end{itemize}
+
+\begin{warn}
+\textbf{A mistake I made on the way (worth learning from).} To bring \texttt{clk} out at the bottom, I first ran the clock's short horizontal piece at y = 16.78 in \emph{metal2}. DRC was clean, but \textbf{LVS failed}: that piece crossed the \texttt{outp} riser, which is also metal2 at x = $-$1.82, and shorted the two. DRC can't see this: two touching shapes on the same layer are legal geometry, they just make one net. Only LVS notices (``9 nets vs 10'', ``outp: no matching net''). The fix was to hop over in metal3 (via2 down at each end), which is what the comparator originally had. Rule of thumb: \textbf{horizontal and vertical wires that cross must be on different layers.} That's why the routing everywhere uses metal2 for vertical lines and metal3 for horizontal ones.
+\end{warn}
+
+% ------------------------------------------------------------
+\section{The bottom: buses, ladder, VIN cap}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_bottom_annotated.png}
+\caption{Bottom-left corner (slices 0 and 1). The ladder resistors are the dark vertical bars.}
+\end{figure}
+
+\textbf{The ladder is a ``snake''.} Resistor R$k$ sits on the slice boundary x = $(k-1)\times$22.9\um. Tap t$i$ is a metal1 link that joins two neighbouring resistors, alternating between the top ends (t0, t2, t4, t6) and the bottom ends (t1, t3, t5). That gives one continuous chain:
+\begin{center}
+\texttt{vrefl} $\to$ R1 $\uparrow$ t0 $\to$ R2 $\downarrow$ t1 $\to$ R3 $\uparrow$ t2 $\to$ \dots\ $\to$ R8 $\downarrow$ \texttt{vrefh}
+\end{center}
+Each link passes right under its own comparator. The comparator's \texttt{inn} wire (metal3) simply drops straight down onto it, with via2 and via1 down to metal1. There is no tap routing at all.
+
+\begin{why}
+\textbf{The resistor:} \texttt{ppolyf\_u\_1k} is unsalicided p+ poly at about 1\,k$\Omega$ per square. A 2\um wide, 19.6\um long strip is 9.8 squares, so 9.8\,k$\Omega$, plus the contact ends gives about 10\,k$\Omega$. I made it with the PDK generator (\texttt{magic::gencell gf180mcu::ppolyf\_u\_1k w 2 l 19.6 guard 0}) and saved the result as the cell \texttt{rlad}. Extraction sees a \texttt{ppolyf\_u\_1k} with \texttt{r\_width=2u r\_length=19.6u}, exactly the schematic values.
+\end{why}
+
+\textbf{The VIN cap} is built like \texttt{M\_CAP}, as 7 units of 16 $\times$ 16\um, one under each slice:
+\begin{itemize}[nosep]
+\item \textbf{gate} = \texttt{vin}: each unit has one poly contact at its top, all joined by a metal1 gate bus;
+\item \textbf{source/drain} contact columns on both sides go down to a \texttt{vss} rail with a p-tap underneath (the body tie);
+\item \texttt{vin} reaches the gate bus through one metal2 drop at x = $-$3\um, left of the ladder.
+\end{itemize}
+LVS sees 7 parallel 16/16 nfets and merges them into the schematic's single \texttt{M\_CVIN} with m = 7.
+
+% ------------------------------------------------------------
+\section{The top: channel and outrow}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_top_annotated.png}
+\caption{Top-left corner: the slices' digital rows (bottom), the channel, and the outrow (top) with clock buffer and the first encoder cells.}
+\end{figure}
+
+Everything digital is placed and wired by my row router (\texttt{mag/tools/rowroute.py}), the same one that made \texttt{sr\_latch} and \texttt{encoder}. How it works, in four rules:
+\begin{enumerate}[nosep]
+\item Cells are placed left to right with their n-wells touching. Their rails are joined by a metal1 bridge at each boundary.
+\item Every pin gets via1 $\to$ a metal2 \emph{stub} straight up $\to$ via2 $\to$ a metal3 \emph{track} above the row.
+\item Each net gets one track. Nets that don't overlap in x share a track (``left-edge packing''). The outrow needs 12 tracks.
+\item New this time: \emph{risers}. A net can have extra metal2 lines that leave the track and go somewhere outside the row: down to the comparator (\texttt{op}/\texttt{on}), up out of the slice (\texttt{th}), or all the way down to the clock bus (\texttt{clki}, at x = $-$2\um).
+\end{enumerate}
+The channel between the slices and the outrow does the same job one level up. Each \texttt{th}$i$ climbs out of its slice on metal2, runs sideways on a metal3 track (6 tracks, 0.8\um apart), and climbs into the outrow on a riser placed next to the encoder input it needs.
+
+\begin{why}
+\textbf{Why the encoder and clock buffer are rebuilt flat in the outrow} instead of placing the \texttt{encoder} and \texttt{clkbuf} cells you've seen: those cells have their pins on metal3 tracks \emph{above} themselves, and the \texttt{th} wires arrive from \emph{below}. Rebuilding them flat lets the router reach every input directly. The logic is identical, and LVS confirms it: netgen ``flattens'' any cell that exists on only one side (\texttt{encoder}, \texttt{clkbuf} and \texttt{sr\_latch} in the schematic; \texttt{slice}, \texttt{outrow}, \texttt{rlad} in the layout) and compares the transistors underneath.
+\end{why}
+
+% ------------------------------------------------------------
+\section{Things I want you to notice}
+These are not errors; DRC and LVS are clean. They are the small physical effects that DRC and LVS can't see, which is where layout skill actually lies. The numbers are my estimates. The post-layout simulation (PEX, next step) gives the real ones.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{The ladder is spread over 160\um, not packed together.} Textbook matched resistors sit side by side, with dummies at the ends. Here they are 22.9\um apart, so a gradient in poly sheet resistance across the chip makes them differ a little. Why that's OK for us: a 3-bit LSB is 1/8 of the range. Even a pessimistic 1\,\% linear resistance change from R1 to R8 moves the worst tap (the middle one, t3) by only 0.14\,\% of the range, which is 0.011 LSB. The errors of the lower and upper halves mirror each other, so they cancel at the ends and peak in the middle. In exchange, every tap lands right under its comparator with zero routing. For a 6- to 8-bit ADC I would not do this.
+
+\item \textbf{Wires crossing over the tap cap.} The \texttt{clk} wire (metal2, x = 4.5\um in the slice) runs down over the \texttt{M\_CAP} poly, which \emph{is} the tap node, for 16.9\um. Crossing wires form tiny parallel-plate capacitors. About 4.7\,\textmu m$^2$ of overlap gives roughly 0.2\,fF. At each clock edge (3.3\,V) that kicks the tap by about 3.3\,V $\times$ 0.2\,fF / 1\,pF $\approx$ \textbf{0.6\,mV}. That's small against our 28\,mV budget, but it's a \emph{systematic} offset, the same on every chip (see the ABBA discussion). The \texttt{vin} wire (metal3) also crosses \texttt{M\_CAP}, but \texttt{vin} moves slowly, so its effect is negligible.
+
+\item \textbf{The two comparator outputs see slightly different loads.} Both drive one buffer input, but the wire from \texttt{outp} to \texttt{bp} is 6.2\um of metal3 and the wire from \texttt{outn} to \texttt{bn} is 4.6\um, so the difference is $\sim$\,0.2\,fF on nodes of $\sim$\,10\,fF. During the decision, unequal capacitance on \texttt{outp}/\texttt{outn} acts like a small offset. Same lesson as the drain areas in the cross-quad: symmetry has to hold \emph{all the way out}, not just in the transistors.
+
+\item \textbf{The power rails are long and thin.} The slice rails are metal1, 0.5\um wide and 170\um long, about 340 squares. At roughly 0.09\,$\Omega$/square (my rough figure for GF180 metal1; PEX will give the real value) that's $\sim$\,30\,$\Omega$ end to end. The average current is tiny (65--105\,\textmu W total), but all 7 comparators draw their peak current at the same clock edge. The plan for the top level is Metal4 power stripes with vias down into the rails at \emph{every} slice, not only at the two end straps. Then each slice is fed from right above it.
+
+\item \textbf{Long wires on gates (antenna effect).} During manufacturing, a long metal line connected only to a gate collects charge from the plasma etch and can damage the thin gate oxide. Some \texttt{th} wires are $\sim$\,150\um long. The KLayout (foundry) DRC checks this ``antenna ratio''; magic's DRC does not. If it flags anything, the fix is a small diode (or a layer hop) next to the gate.
+
+\item \textbf{magic DRC is not the final word.} DRC 0 in magic is necessary but not sufficient. The real sign-off is the KLayout DRC deck from the PDK (density, antenna, a few rules magic doesn't have). That's the next step.
+\end{enumerate}
+
+\begin{ask}
+\textbf{1. Move \texttt{clk} off the tap cap?} I can move the comparator's clock exit outside the \texttt{M\_CAP} footprint: run it down the left edge of the slice instead of over the cap. That removes the $\sim$\,0.6\,mV kick. It costs about 20 minutes and a re-verify. \emph{My recommendation: yes}, since it's cheap now and annoying later.
+\end{ask}
+
+\begin{ask}
+\textbf{2. The guard ring (your open Choice 5).} With the floorplan fixed, the input pair (y = 0--5\um in the slice) sits 14\um below the digital row and $\sim$\,40\um from the clock buffer (the circuit that switches at the moment of decision). The comparator's own p-tap rail is 1.3\um below the tail. \emph{My recommendation: no guard ring.} The noisy digital parts are far away and switch mostly \emph{after} the decision. If you'd rather have it, I'd add the ring inside the comparator; the slice pitch doesn't change.
+\end{ask}
+
+% ------------------------------------------------------------
+\section{How it was checked}
+All from \texttt{mag/}, after \texttt{source sak-pdk gf180mcuD}:
+\begin{Verbatim}
+python3 tools/flash_core_gen.py          # writes specs/slice*.tcl, outrow.tcl, flash_core.tcl
+magic -dnull -noconsole -rcfile $PDK_ROOT/$PDK/libs.tech/magic/gf180mcuD.magicrc \
+      tools/specs/<cell>.tcl             # for slice_row, slice, outrow, flash_core
+bash tools/check.sh slice flash_core     # DRC + LVS
+\end{Verbatim}
+Expected output: \texttt{DRC flash\_core = 0} and \texttt{Final result: Circuits match uniquely.} (in \texttt{flash\_core.magic.lvs/flash\_core.lvs.out}).
+
+\begin{center}\begin{tabular}{ll}
+\toprule
+\textbf{File} & \textbf{What it does}\\\midrule
+\texttt{tools/comparator\_gen.py} & comparator (clk now exits at the bottom)\\
+\texttt{tools/slice\_gen.py} & slice = comparator + digital row, straps, ports\\
+\texttt{tools/flash\_core\_gen.py} & floorplan, buses, ladder, CVIN, channel, outrow, power\\
+\texttt{tools/rowroute.py} & row placer/router (now with risers)\\
+\texttt{rlad.mag} & one 10\,k$\Omega$ ladder resistor\\
+\texttt{netlist/slice.spice} & hand-written slice netlist for LVS\\
+\bottomrule
+\end{tabular}\end{center}
+
+\section{What's next}
+\begin{enumerate}[nosep]
+\item Your two answers above (clk reroute, guard ring).
+\item KLayout foundry DRC on \texttt{flash\_core} (antenna, density).
+\item PEX (extract the parasitic R and C from the layout) and re-run the key simulations: offset, kickback, all codes at the corners. This puts real numbers on points 2--4 above.
+\item Top level: place \texttt{flash\_core} in the TT 1x2 template, Metal4 power stripes, wires to the pins, tie cells.
+\item Full-chip DRC/LVS, the TT precheck, then push to \texttt{ttgf-flash-adc-3b} (after your OK).
+\end{enumerate}
+
+\end{document}

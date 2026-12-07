@@ -1,0 +1,1568 @@
+* SPICE3 file created from tt_um_tomprus00_flash_adc_3b.ext - technology: gf180mcuD
+
+.subckt tt_um_tomprus00_flash_adc_3b clk ena rst_n ua[0] ua[1] ua[2] ua[3] ua[4] ua[5]
++ ua[6] ua[7] ui_in[0] ui_in[1] ui_in[2] ui_in[3] ui_in[4] ui_in[5] ui_in[6] ui_in[7]
++ uio_in[0] uio_in[1] uio_in[2] uio_in[3] uio_in[4] uio_in[5] uio_in[6] uio_in[7]
++ uio_oe[0] uio_oe[1] uio_oe[2] uio_oe[3] uio_oe[4] uio_oe[5] uio_oe[6] uio_oe[7]
++ uio_out[0] uio_out[1] uio_out[2] uio_out[3] uio_out[4] uio_out[5] uio_out[6] uio_out[7]
++ uo_out[0] uo_out[1] uo_out[2] uo_out[3] uo_out[4] uo_out[5] uo_out[6] uo_out[7]
++ VDPWR VGND
+X0 uio_out[7] gf180mcu_fd_sc_mcu7t5v0__tiel_5/a_124_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=0.3608p ps=2.52u w=0.82u l=0.6u
+X1 gf180mcu_fd_sc_mcu7t5v0__tiel_5/a_124_24# gf180mcu_fd_sc_mcu7t5v0__tiel_5/a_124_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=0.5368p ps=3.32u w=1.22u l=0.5u
+X2 flash_core_0/slice_4/tap flash_core_0/slice_3/tap VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X3 flash_core_0/m1_30462_n14096# flash_core_0/m1_29762_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X4 flash_core_0/slice_4/tap flash_core_0/slice_5/tap VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X5 flash_core_0/m1_29062_n14096# flash_core_0/m1_29762_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X6 flash_core_0/slice_6/tap flash_core_0/slice_5/tap VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X7 flash_core_0/m1_502_n14096# flash_core_0/m1_1202_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X8 flash_core_0/slice_6/tap flash_core_0/m1_32022_n14104# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X9 flash_core_0/m1_29062_n14096# flash_core_0/m1_28362_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X10 flash_core_0/m1_n38_n14104# flash_core_0/m1_n198_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X11 flash_core_0/m1_1902_n14096# flash_core_0/m1_1202_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X12 flash_core_0/m1_27662_n14096# flash_core_0/m1_28362_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X13 flash_core_0/m1_502_n14096# flash_core_0/m1_n198_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X14 flash_core_0/m1_1902_n14096# flash_core_0/m1_2602_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X15 flash_core_0/m1_27662_n14096# flash_core_0/m1_26962_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X16 flash_core_0/m1_3302_n14096# flash_core_0/m1_2602_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X17 flash_core_0/m1_26262_n14096# flash_core_0/m1_26962_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X18 flash_core_0/m1_3302_n14096# flash_core_0/m1_4002_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X19 flash_core_0/m1_26262_n14096# flash_core_0/m1_25562_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X20 flash_core_0/m1_4702_n14096# flash_core_0/m1_4002_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X21 flash_core_0/m1_24862_n14096# flash_core_0/m1_25562_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X22 flash_core_0/m1_24862_n14096# flash_core_0/m1_24162_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X23 flash_core_0/m1_4702_n14096# flash_core_0/m1_5402_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X24 VGND flash_core_0/m1_5402_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X25 flash_core_0/m1_32022_n14104# flash_core_0/m1_31162_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X26 VDPWR flash_core_0/m1_24162_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X27 flash_core_0/m1_30462_n14096# flash_core_0/m1_31162_n18188# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X28 flash_core_0/outrow_0/nand2_6/a_56_0# flash_core_0/outrow_0/nand2_6/b VGND VGND nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.28u
+X29 VDPWR flash_core_0/outrow_0/nand2_6/a flash_core_0/outrow_0/inv_6/in VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.28u
+X30 flash_core_0/outrow_0/inv_6/in flash_core_0/outrow_0/nand2_6/b VDPWR VDPWR pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.28u
+X31 flash_core_0/outrow_0/inv_6/in flash_core_0/outrow_0/nand2_6/a flash_core_0/outrow_0/nand2_6/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.28u
+X32 flash_core_0/outrow_0/nand2_7/a_56_0# flash_core_0/outrow_0/nand2_7/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0.42243n ps=1.88371m w=2u l=0.28u
+X33 VDPWR flash_core_0/outrow_0/nand2_7/a flash_core_0/outrow_0/nand2_7/out VDPWR pfet_03v3 ad=0.13732n pd=0.7612m as=1.04p ps=5.04u w=2u l=0.28u
+X34 flash_core_0/outrow_0/nand2_7/out flash_core_0/outrow_0/nand2_7/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X35 flash_core_0/outrow_0/nand2_7/out flash_core_0/outrow_0/nand2_7/a flash_core_0/outrow_0/nand2_7/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X36 VDPWR flash_core_0/outrow_0/inv_0/out flash_core_0/slice_6/clk VDPWR pfet_03v3 ad=0.78p pd=3.52u as=0.78p ps=3.52u w=3u l=0.28u
+X37 VGND flash_core_0/outrow_0/inv_0/out flash_core_0/slice_6/clk VGND nfet_03v3 ad=1.32p pd=6.88u as=0.78p ps=3.52u w=3u l=0.28u
+X38 flash_core_0/slice_6/clk flash_core_0/outrow_0/inv_0/out VDPWR VDPWR pfet_03v3 ad=0.78p pd=3.52u as=0.78p ps=3.52u w=3u l=0.28u
+X39 flash_core_0/slice_6/clk flash_core_0/outrow_0/inv_0/out VDPWR VDPWR pfet_03v3 ad=0.78p pd=3.52u as=1.32p ps=6.88u w=3u l=0.28u
+X40 VDPWR flash_core_0/outrow_0/inv_0/out flash_core_0/slice_6/clk VDPWR pfet_03v3 ad=1.32p pd=6.88u as=0.78p ps=3.52u w=3u l=0.28u
+X41 flash_core_0/slice_6/clk flash_core_0/outrow_0/inv_0/out VGND VGND nfet_03v3 ad=0.78p pd=3.52u as=1.32p ps=6.88u w=3u l=0.28u
+X42 flash_core_0/outrow_0/buffer_0/inv_1/in flash_core_0/slice_3/th VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X43 flash_core_0/outrow_0/buffer_0/inv_1/in flash_core_0/slice_3/th VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X44 flash_core_0/outrow_0/buffer_10/in flash_core_0/outrow_0/buffer_0/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X45 flash_core_0/outrow_0/buffer_10/in flash_core_0/outrow_0/buffer_0/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X46 flash_core_0/outrow_0/buffer_2/inv_1/in flash_core_0/slice_1/th VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X47 flash_core_0/outrow_0/buffer_2/inv_1/in flash_core_0/slice_1/th VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X48 uio_out[1] flash_core_0/outrow_0/buffer_2/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X49 uio_out[1] flash_core_0/outrow_0/buffer_2/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X50 flash_core_0/outrow_0/buffer_1/inv_1/in flash_core_0/slice_0/th VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X51 flash_core_0/outrow_0/buffer_1/inv_1/in flash_core_0/slice_0/th VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X52 uio_out[0] flash_core_0/outrow_0/buffer_1/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X53 uio_out[0] flash_core_0/outrow_0/buffer_1/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X54 flash_core_0/outrow_0/buffer_3/inv_1/in flash_core_0/slice_2/th VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X55 flash_core_0/outrow_0/buffer_3/inv_1/in flash_core_0/slice_2/th VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X56 uio_out[2] flash_core_0/outrow_0/buffer_3/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X57 uio_out[2] flash_core_0/outrow_0/buffer_3/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X58 flash_core_0/outrow_0/buffer_4/inv_1/in flash_core_0/slice_3/th VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X59 flash_core_0/outrow_0/buffer_4/inv_1/in flash_core_0/slice_3/th VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X60 uio_out[3] flash_core_0/outrow_0/buffer_4/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X61 uio_out[3] flash_core_0/outrow_0/buffer_4/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X62 flash_core_0/outrow_0/inv_0/out clk VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X63 flash_core_0/outrow_0/inv_0/out clk VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X64 flash_core_0/outrow_0/buffer_5/inv_1/in flash_core_0/slice_4/th VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X65 flash_core_0/outrow_0/buffer_5/inv_1/in flash_core_0/slice_4/th VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X66 uio_out[4] flash_core_0/outrow_0/buffer_5/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X67 uio_out[4] flash_core_0/outrow_0/buffer_5/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X68 flash_core_0/outrow_0/nand2_0/b flash_core_0/slice_1/th VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X69 flash_core_0/outrow_0/nand2_0/b flash_core_0/slice_1/th VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X70 flash_core_0/outrow_0/buffer_6/inv_1/in flash_core_0/slice_5/th VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X71 flash_core_0/outrow_0/buffer_6/inv_1/in flash_core_0/slice_5/th VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X72 uio_out[5] flash_core_0/outrow_0/buffer_6/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X73 uio_out[5] flash_core_0/outrow_0/buffer_6/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X74 flash_core_0/outrow_0/nand2_2/b flash_core_0/slice_3/th VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X75 flash_core_0/outrow_0/nand2_2/b flash_core_0/slice_3/th VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X76 flash_core_0/outrow_0/buffer_10/inv_1/in flash_core_0/outrow_0/buffer_10/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X77 flash_core_0/outrow_0/buffer_10/inv_1/in flash_core_0/outrow_0/buffer_10/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X78 uo_out[2] flash_core_0/outrow_0/buffer_10/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X79 uo_out[2] flash_core_0/outrow_0/buffer_10/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X80 flash_core_0/outrow_0/buffer_7/inv_1/in flash_core_0/slice_6/th VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X81 flash_core_0/outrow_0/buffer_7/inv_1/in flash_core_0/slice_6/th VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X82 uio_out[6] flash_core_0/outrow_0/buffer_7/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X83 uio_out[6] flash_core_0/outrow_0/buffer_7/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X84 flash_core_0/outrow_0/nand2_7/a flash_core_0/outrow_0/inv_3/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X85 flash_core_0/outrow_0/nand2_7/a flash_core_0/outrow_0/inv_3/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X86 flash_core_0/outrow_0/buffer_8/inv_1/in flash_core_0/outrow_0/nand2_7/out VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X87 flash_core_0/outrow_0/buffer_8/inv_1/in flash_core_0/outrow_0/nand2_7/out VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X88 uo_out[0] flash_core_0/outrow_0/buffer_8/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X89 uo_out[0] flash_core_0/outrow_0/buffer_8/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X90 flash_core_0/outrow_0/nand2_5/b flash_core_0/slice_5/th VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X91 flash_core_0/outrow_0/nand2_5/b flash_core_0/slice_5/th VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X92 flash_core_0/outrow_0/buffer_9/inv_1/in flash_core_0/outrow_0/nand2_4/out VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X93 flash_core_0/outrow_0/buffer_9/inv_1/in flash_core_0/outrow_0/nand2_4/out VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X94 uo_out[1] flash_core_0/outrow_0/buffer_9/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X95 uo_out[1] flash_core_0/outrow_0/buffer_9/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X96 flash_core_0/outrow_0/nand2_6/b flash_core_0/slice_6/th VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X97 flash_core_0/outrow_0/nand2_6/b flash_core_0/slice_6/th VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X98 flash_core_0/outrow_0/nand2_7/b flash_core_0/outrow_0/inv_6/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X99 flash_core_0/outrow_0/nand2_7/b flash_core_0/outrow_0/inv_6/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X100 flash_core_0/outrow_0/nand2_0/a_56_0# flash_core_0/outrow_0/nand2_0/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X101 VDPWR flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_3/a VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X102 flash_core_0/outrow_0/nand2_3/a flash_core_0/outrow_0/nand2_0/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X103 flash_core_0/outrow_0/nand2_3/a flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_0/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X104 flash_core_0/outrow_0/nand2_2/a_56_0# flash_core_0/outrow_0/nand2_2/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X105 VDPWR flash_core_0/slice_1/th flash_core_0/outrow_0/nand2_4/a VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X106 flash_core_0/outrow_0/nand2_4/a flash_core_0/outrow_0/nand2_2/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X107 flash_core_0/outrow_0/nand2_4/a flash_core_0/slice_1/th flash_core_0/outrow_0/nand2_2/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X108 flash_core_0/outrow_0/nand2_1/a_56_0# flash_core_0/outrow_0/nand2_2/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X109 VDPWR flash_core_0/slice_2/th flash_core_0/outrow_0/nand2_3/b VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X110 flash_core_0/outrow_0/nand2_3/b flash_core_0/outrow_0/nand2_2/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X111 flash_core_0/outrow_0/nand2_3/b flash_core_0/slice_2/th flash_core_0/outrow_0/nand2_1/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X112 flash_core_0/outrow_0/nand2_3/a_56_0# flash_core_0/outrow_0/nand2_3/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X113 VDPWR flash_core_0/outrow_0/nand2_3/a flash_core_0/outrow_0/inv_3/in VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X114 flash_core_0/outrow_0/inv_3/in flash_core_0/outrow_0/nand2_3/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X115 flash_core_0/outrow_0/inv_3/in flash_core_0/outrow_0/nand2_3/a flash_core_0/outrow_0/nand2_3/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X116 flash_core_0/outrow_0/nand2_4/a_56_0# flash_core_0/outrow_0/nand2_5/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X117 VDPWR flash_core_0/outrow_0/nand2_4/a flash_core_0/outrow_0/nand2_4/out VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X118 flash_core_0/outrow_0/nand2_4/out flash_core_0/outrow_0/nand2_5/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X119 flash_core_0/outrow_0/nand2_4/out flash_core_0/outrow_0/nand2_4/a flash_core_0/outrow_0/nand2_4/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X120 flash_core_0/outrow_0/nand2_5/a_56_0# flash_core_0/outrow_0/nand2_5/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X121 VDPWR flash_core_0/slice_4/th flash_core_0/outrow_0/nand2_6/a VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X122 flash_core_0/outrow_0/nand2_6/a flash_core_0/outrow_0/nand2_5/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X123 flash_core_0/outrow_0/nand2_6/a flash_core_0/slice_4/th flash_core_0/outrow_0/nand2_5/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X124 flash_core_0/slice_0/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_0/slice_row_0/op VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X125 flash_core_0/slice_0/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_0/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X126 flash_core_0/slice_0/slice_row_0/nand2_0/a flash_core_0/slice_0/slice_row_0/buffer_0/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X127 flash_core_0/slice_0/slice_row_0/nand2_0/a flash_core_0/slice_0/slice_row_0/buffer_0/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X128 flash_core_0/slice_0/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_0/slice_row_0/on VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X129 flash_core_0/slice_0/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_0/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X130 flash_core_0/slice_0/slice_row_0/nand2_1/b flash_core_0/slice_0/slice_row_0/buffer_1/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X131 flash_core_0/slice_0/slice_row_0/nand2_1/b flash_core_0/slice_0/slice_row_0/buffer_1/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X132 flash_core_0/slice_0/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_0/slice_row_0/nand2_1/a VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X133 flash_core_0/slice_0/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_0/slice_row_0/nand2_1/a VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X134 flash_core_0/slice_0/th flash_core_0/slice_0/slice_row_0/buffer_2/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X135 flash_core_0/slice_0/th flash_core_0/slice_0/slice_row_0/buffer_2/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X136 flash_core_0/slice_0/slice_row_0/nand2_0/a_56_0# flash_core_0/slice_0/slice_row_0/nand2_0/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X137 VDPWR flash_core_0/slice_0/slice_row_0/nand2_0/a flash_core_0/slice_0/slice_row_0/nand2_1/a VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X138 flash_core_0/slice_0/slice_row_0/nand2_1/a flash_core_0/slice_0/slice_row_0/nand2_0/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X139 flash_core_0/slice_0/slice_row_0/nand2_1/a flash_core_0/slice_0/slice_row_0/nand2_0/a flash_core_0/slice_0/slice_row_0/nand2_0/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X140 flash_core_0/slice_0/slice_row_0/nand2_1/a_56_0# flash_core_0/slice_0/slice_row_0/nand2_1/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X141 VDPWR flash_core_0/slice_0/slice_row_0/nand2_1/a flash_core_0/slice_0/slice_row_0/nand2_0/b VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X142 flash_core_0/slice_0/slice_row_0/nand2_0/b flash_core_0/slice_0/slice_row_0/nand2_1/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X143 flash_core_0/slice_0/slice_row_0/nand2_0/b flash_core_0/slice_0/slice_row_0/nand2_1/a flash_core_0/slice_0/slice_row_0/nand2_1/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X144 VGND flash_core_0/slice_6/clk flash_core_0/slice_0/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.28u
+X145 VDPWR flash_core_0/slice_0/slice_row_0/op flash_core_0/slice_0/slice_row_0/on VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.28u
+X146 flash_core_0/slice_0/comparator_0/a_n720_3060# flash_core_0/slice_0/slice_row_0/on flash_core_0/slice_0/slice_row_0/op VGND nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X147 flash_core_0/slice_0/comparator_0/a_n52_n840# flash_core_0/slice_0/tap flash_core_0/slice_0/comparator_0/a_n240_0# VGND nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X148 VGND flash_core_0/slice_0/tap VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X149 flash_core_0/slice_0/comparator_0/a_n52_n840# flash_core_0/slice_6/clk VGND VGND nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.28u
+X150 flash_core_0/slice_0/slice_row_0/op flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X151 flash_core_0/slice_0/slice_row_0/on flash_core_0/slice_0/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.28u
+X152 flash_core_0/slice_0/comparator_0/a_n240_0# flash_core_0/slice_0/tap flash_core_0/slice_0/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X153 VGND flash_core_0/slice_0/tap VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X154 flash_core_0/slice_0/slice_row_0/op flash_core_0/slice_0/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.28u
+X155 VDPWR flash_core_0/slice_0/slice_row_0/on flash_core_0/slice_0/slice_row_0/op VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.28u
+X156 flash_core_0/slice_0/comparator_0/a_n720_3060# ua[0] flash_core_0/slice_0/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X157 flash_core_0/slice_0/comparator_0/a_n52_n840# ua[0] flash_core_0/slice_0/comparator_0/a_n720_3060# VGND nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X158 flash_core_0/slice_0/comparator_0/a_n240_0# flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.28u
+X159 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_0/slice_row_0/on VDPWR pfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X160 VGND flash_core_0/slice_0/tap VGND VGND nfet_03v3 ad=7.04p pd=32.88u as=0 ps=0 w=16u l=4u
+X161 VGND flash_core_0/slice_0/tap VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X162 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_0/comparator_0/a_n720_3060# VDPWR pfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.28u
+X163 flash_core_0/slice_0/slice_row_0/on flash_core_0/slice_0/slice_row_0/op flash_core_0/slice_0/comparator_0/a_n240_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.28u
+X164 flash_core_0/slice_1/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_1/slice_row_0/op VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X165 flash_core_0/slice_1/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_1/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X166 flash_core_0/slice_1/slice_row_0/nand2_0/a flash_core_0/slice_1/slice_row_0/buffer_0/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X167 flash_core_0/slice_1/slice_row_0/nand2_0/a flash_core_0/slice_1/slice_row_0/buffer_0/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X168 flash_core_0/slice_1/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_1/slice_row_0/on VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X169 flash_core_0/slice_1/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_1/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X170 flash_core_0/slice_1/slice_row_0/nand2_1/b flash_core_0/slice_1/slice_row_0/buffer_1/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X171 flash_core_0/slice_1/slice_row_0/nand2_1/b flash_core_0/slice_1/slice_row_0/buffer_1/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X172 flash_core_0/slice_1/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_1/slice_row_0/nand2_1/a VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X173 flash_core_0/slice_1/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_1/slice_row_0/nand2_1/a VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X174 flash_core_0/slice_1/th flash_core_0/slice_1/slice_row_0/buffer_2/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X175 flash_core_0/slice_1/th flash_core_0/slice_1/slice_row_0/buffer_2/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X176 flash_core_0/slice_1/slice_row_0/nand2_0/a_56_0# flash_core_0/slice_1/slice_row_0/nand2_0/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X177 VDPWR flash_core_0/slice_1/slice_row_0/nand2_0/a flash_core_0/slice_1/slice_row_0/nand2_1/a VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X178 flash_core_0/slice_1/slice_row_0/nand2_1/a flash_core_0/slice_1/slice_row_0/nand2_0/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X179 flash_core_0/slice_1/slice_row_0/nand2_1/a flash_core_0/slice_1/slice_row_0/nand2_0/a flash_core_0/slice_1/slice_row_0/nand2_0/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X180 flash_core_0/slice_1/slice_row_0/nand2_1/a_56_0# flash_core_0/slice_1/slice_row_0/nand2_1/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X181 VDPWR flash_core_0/slice_1/slice_row_0/nand2_1/a flash_core_0/slice_1/slice_row_0/nand2_0/b VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X182 flash_core_0/slice_1/slice_row_0/nand2_0/b flash_core_0/slice_1/slice_row_0/nand2_1/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X183 flash_core_0/slice_1/slice_row_0/nand2_0/b flash_core_0/slice_1/slice_row_0/nand2_1/a flash_core_0/slice_1/slice_row_0/nand2_1/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X184 VGND flash_core_0/slice_6/clk flash_core_0/slice_1/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=3.12p ps=15.12u w=2u l=0.28u
+X185 VDPWR flash_core_0/slice_1/slice_row_0/op flash_core_0/slice_1/slice_row_0/on VDPWR pfet_03v3 ad=0 pd=0 as=1.48p ps=7.92u w=2u l=0.28u
+X186 flash_core_0/slice_1/comparator_0/a_n720_3060# flash_core_0/slice_1/slice_row_0/on flash_core_0/slice_1/slice_row_0/op VGND nfet_03v3 ad=2.64p pd=14.64u as=0.88p ps=4.88u w=2u l=0.28u
+X187 flash_core_0/slice_1/comparator_0/a_n52_n840# flash_core_0/slice_1/tap flash_core_0/slice_1/comparator_0/a_n240_0# VGND nfet_03v3 ad=0 pd=0 as=2.64p ps=14.64u w=2u l=0.5u
+X188 VGND flash_core_0/slice_1/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X189 flash_core_0/slice_1/comparator_0/a_n52_n840# flash_core_0/slice_6/clk VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X190 flash_core_0/slice_1/slice_row_0/op flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=1.48p pd=7.92u as=0 ps=0 w=1u l=0.28u
+X191 flash_core_0/slice_1/slice_row_0/on flash_core_0/slice_1/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X192 flash_core_0/slice_1/comparator_0/a_n240_0# flash_core_0/slice_1/tap flash_core_0/slice_1/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X193 VGND flash_core_0/slice_1/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X194 flash_core_0/slice_1/slice_row_0/op flash_core_0/slice_1/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X195 VDPWR flash_core_0/slice_1/slice_row_0/on flash_core_0/slice_1/slice_row_0/op VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X196 flash_core_0/slice_1/comparator_0/a_n720_3060# ua[0] flash_core_0/slice_1/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X197 flash_core_0/slice_1/comparator_0/a_n52_n840# ua[0] flash_core_0/slice_1/comparator_0/a_n720_3060# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X198 flash_core_0/slice_1/comparator_0/a_n240_0# flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X199 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_1/slice_row_0/on VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=1u l=0.28u
+X200 VGND flash_core_0/slice_1/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X201 VGND flash_core_0/slice_1/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X202 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_1/comparator_0/a_n720_3060# VDPWR pfet_03v3 ad=0 pd=0 as=0.44p ps=2.88u w=1u l=0.28u
+X203 flash_core_0/slice_1/slice_row_0/on flash_core_0/slice_1/slice_row_0/op flash_core_0/slice_1/comparator_0/a_n240_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X204 flash_core_0/slice_2/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_2/slice_row_0/op VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X205 flash_core_0/slice_2/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_2/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X206 flash_core_0/slice_2/slice_row_0/nand2_0/a flash_core_0/slice_2/slice_row_0/buffer_0/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X207 flash_core_0/slice_2/slice_row_0/nand2_0/a flash_core_0/slice_2/slice_row_0/buffer_0/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X208 flash_core_0/slice_2/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_2/slice_row_0/on VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X209 flash_core_0/slice_2/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_2/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X210 flash_core_0/slice_2/slice_row_0/nand2_1/b flash_core_0/slice_2/slice_row_0/buffer_1/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X211 flash_core_0/slice_2/slice_row_0/nand2_1/b flash_core_0/slice_2/slice_row_0/buffer_1/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X212 flash_core_0/slice_2/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_2/slice_row_0/nand2_1/a VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X213 flash_core_0/slice_2/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_2/slice_row_0/nand2_1/a VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X214 flash_core_0/slice_2/th flash_core_0/slice_2/slice_row_0/buffer_2/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X215 flash_core_0/slice_2/th flash_core_0/slice_2/slice_row_0/buffer_2/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X216 flash_core_0/slice_2/slice_row_0/nand2_0/a_56_0# flash_core_0/slice_2/slice_row_0/nand2_0/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X217 VDPWR flash_core_0/slice_2/slice_row_0/nand2_0/a flash_core_0/slice_2/slice_row_0/nand2_1/a VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X218 flash_core_0/slice_2/slice_row_0/nand2_1/a flash_core_0/slice_2/slice_row_0/nand2_0/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X219 flash_core_0/slice_2/slice_row_0/nand2_1/a flash_core_0/slice_2/slice_row_0/nand2_0/a flash_core_0/slice_2/slice_row_0/nand2_0/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X220 flash_core_0/slice_2/slice_row_0/nand2_1/a_56_0# flash_core_0/slice_2/slice_row_0/nand2_1/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X221 VDPWR flash_core_0/slice_2/slice_row_0/nand2_1/a flash_core_0/slice_2/slice_row_0/nand2_0/b VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X222 flash_core_0/slice_2/slice_row_0/nand2_0/b flash_core_0/slice_2/slice_row_0/nand2_1/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X223 flash_core_0/slice_2/slice_row_0/nand2_0/b flash_core_0/slice_2/slice_row_0/nand2_1/a flash_core_0/slice_2/slice_row_0/nand2_1/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X224 VGND flash_core_0/slice_6/clk flash_core_0/slice_2/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=3.12p ps=15.12u w=2u l=0.28u
+X225 VDPWR flash_core_0/slice_2/slice_row_0/op flash_core_0/slice_2/slice_row_0/on VDPWR pfet_03v3 ad=0 pd=0 as=1.48p ps=7.92u w=2u l=0.28u
+X226 flash_core_0/slice_2/comparator_0/a_n720_3060# flash_core_0/slice_2/slice_row_0/on flash_core_0/slice_2/slice_row_0/op VGND nfet_03v3 ad=2.64p pd=14.64u as=0.88p ps=4.88u w=2u l=0.28u
+X227 flash_core_0/slice_2/comparator_0/a_n52_n840# flash_core_0/slice_2/tap flash_core_0/slice_2/comparator_0/a_n240_0# VGND nfet_03v3 ad=0 pd=0 as=2.64p ps=14.64u w=2u l=0.5u
+X228 VGND flash_core_0/slice_2/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X229 flash_core_0/slice_2/comparator_0/a_n52_n840# flash_core_0/slice_6/clk VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X230 flash_core_0/slice_2/slice_row_0/op flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=1.48p pd=7.92u as=0 ps=0 w=1u l=0.28u
+X231 flash_core_0/slice_2/slice_row_0/on flash_core_0/slice_2/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X232 flash_core_0/slice_2/comparator_0/a_n240_0# flash_core_0/slice_2/tap flash_core_0/slice_2/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X233 VGND flash_core_0/slice_2/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X234 flash_core_0/slice_2/slice_row_0/op flash_core_0/slice_2/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X235 VDPWR flash_core_0/slice_2/slice_row_0/on flash_core_0/slice_2/slice_row_0/op VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X236 flash_core_0/slice_2/comparator_0/a_n720_3060# ua[0] flash_core_0/slice_2/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X237 flash_core_0/slice_2/comparator_0/a_n52_n840# ua[0] flash_core_0/slice_2/comparator_0/a_n720_3060# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X238 flash_core_0/slice_2/comparator_0/a_n240_0# flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X239 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_2/slice_row_0/on VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=1u l=0.28u
+X240 VGND flash_core_0/slice_2/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X241 VGND flash_core_0/slice_2/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X242 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_2/comparator_0/a_n720_3060# VDPWR pfet_03v3 ad=0 pd=0 as=0.44p ps=2.88u w=1u l=0.28u
+X243 flash_core_0/slice_2/slice_row_0/on flash_core_0/slice_2/slice_row_0/op flash_core_0/slice_2/comparator_0/a_n240_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X244 flash_core_0/slice_3/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_3/slice_row_0/op VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X245 flash_core_0/slice_3/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_3/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X246 flash_core_0/slice_3/slice_row_0/nand2_0/a flash_core_0/slice_3/slice_row_0/buffer_0/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X247 flash_core_0/slice_3/slice_row_0/nand2_0/a flash_core_0/slice_3/slice_row_0/buffer_0/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X248 flash_core_0/slice_3/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_3/slice_row_0/on VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X249 flash_core_0/slice_3/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_3/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X250 flash_core_0/slice_3/slice_row_0/nand2_1/b flash_core_0/slice_3/slice_row_0/buffer_1/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X251 flash_core_0/slice_3/slice_row_0/nand2_1/b flash_core_0/slice_3/slice_row_0/buffer_1/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X252 flash_core_0/slice_3/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_3/slice_row_0/nand2_1/a VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X253 flash_core_0/slice_3/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_3/slice_row_0/nand2_1/a VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X254 flash_core_0/slice_3/th flash_core_0/slice_3/slice_row_0/buffer_2/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X255 flash_core_0/slice_3/th flash_core_0/slice_3/slice_row_0/buffer_2/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X256 flash_core_0/slice_3/slice_row_0/nand2_0/a_56_0# flash_core_0/slice_3/slice_row_0/nand2_0/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X257 VDPWR flash_core_0/slice_3/slice_row_0/nand2_0/a flash_core_0/slice_3/slice_row_0/nand2_1/a VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X258 flash_core_0/slice_3/slice_row_0/nand2_1/a flash_core_0/slice_3/slice_row_0/nand2_0/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X259 flash_core_0/slice_3/slice_row_0/nand2_1/a flash_core_0/slice_3/slice_row_0/nand2_0/a flash_core_0/slice_3/slice_row_0/nand2_0/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X260 flash_core_0/slice_3/slice_row_0/nand2_1/a_56_0# flash_core_0/slice_3/slice_row_0/nand2_1/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X261 VDPWR flash_core_0/slice_3/slice_row_0/nand2_1/a flash_core_0/slice_3/slice_row_0/nand2_0/b VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X262 flash_core_0/slice_3/slice_row_0/nand2_0/b flash_core_0/slice_3/slice_row_0/nand2_1/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X263 flash_core_0/slice_3/slice_row_0/nand2_0/b flash_core_0/slice_3/slice_row_0/nand2_1/a flash_core_0/slice_3/slice_row_0/nand2_1/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X264 VGND flash_core_0/slice_6/clk flash_core_0/slice_3/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=3.12p ps=15.12u w=2u l=0.28u
+X265 VDPWR flash_core_0/slice_3/slice_row_0/op flash_core_0/slice_3/slice_row_0/on VDPWR pfet_03v3 ad=0 pd=0 as=1.48p ps=7.92u w=2u l=0.28u
+X266 flash_core_0/slice_3/comparator_0/a_n720_3060# flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_3/slice_row_0/op VGND nfet_03v3 ad=2.64p pd=14.64u as=0.88p ps=4.88u w=2u l=0.28u
+X267 flash_core_0/slice_3/comparator_0/a_n52_n840# flash_core_0/slice_3/tap flash_core_0/slice_3/comparator_0/a_n240_0# VGND nfet_03v3 ad=0 pd=0 as=2.64p ps=14.64u w=2u l=0.5u
+X268 VGND flash_core_0/slice_3/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X269 flash_core_0/slice_3/comparator_0/a_n52_n840# flash_core_0/slice_6/clk VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X270 flash_core_0/slice_3/slice_row_0/op flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=1.48p pd=7.92u as=0 ps=0 w=1u l=0.28u
+X271 flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_3/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X272 flash_core_0/slice_3/comparator_0/a_n240_0# flash_core_0/slice_3/tap flash_core_0/slice_3/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X273 VGND flash_core_0/slice_3/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X274 flash_core_0/slice_3/slice_row_0/op flash_core_0/slice_3/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X275 VDPWR flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_3/slice_row_0/op VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X276 flash_core_0/slice_3/comparator_0/a_n720_3060# ua[0] flash_core_0/slice_3/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X277 flash_core_0/slice_3/comparator_0/a_n52_n840# ua[0] flash_core_0/slice_3/comparator_0/a_n720_3060# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X278 flash_core_0/slice_3/comparator_0/a_n240_0# flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X279 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_3/slice_row_0/on VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=1u l=0.28u
+X280 VGND flash_core_0/slice_3/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X281 VGND flash_core_0/slice_3/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X282 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_3/comparator_0/a_n720_3060# VDPWR pfet_03v3 ad=0 pd=0 as=0.44p ps=2.88u w=1u l=0.28u
+X283 flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_3/slice_row_0/op flash_core_0/slice_3/comparator_0/a_n240_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X284 flash_core_0/slice_4/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_4/slice_row_0/op VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X285 flash_core_0/slice_4/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_4/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X286 flash_core_0/slice_4/slice_row_0/nand2_0/a flash_core_0/slice_4/slice_row_0/buffer_0/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X287 flash_core_0/slice_4/slice_row_0/nand2_0/a flash_core_0/slice_4/slice_row_0/buffer_0/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X288 flash_core_0/slice_4/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_4/slice_row_0/on VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X289 flash_core_0/slice_4/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_4/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X290 flash_core_0/slice_4/slice_row_0/nand2_1/b flash_core_0/slice_4/slice_row_0/buffer_1/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X291 flash_core_0/slice_4/slice_row_0/nand2_1/b flash_core_0/slice_4/slice_row_0/buffer_1/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X292 flash_core_0/slice_4/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_4/slice_row_0/nand2_1/a VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X293 flash_core_0/slice_4/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_4/slice_row_0/nand2_1/a VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X294 flash_core_0/slice_4/th flash_core_0/slice_4/slice_row_0/buffer_2/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X295 flash_core_0/slice_4/th flash_core_0/slice_4/slice_row_0/buffer_2/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X296 flash_core_0/slice_4/slice_row_0/nand2_0/a_56_0# flash_core_0/slice_4/slice_row_0/nand2_0/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X297 VDPWR flash_core_0/slice_4/slice_row_0/nand2_0/a flash_core_0/slice_4/slice_row_0/nand2_1/a VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X298 flash_core_0/slice_4/slice_row_0/nand2_1/a flash_core_0/slice_4/slice_row_0/nand2_0/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X299 flash_core_0/slice_4/slice_row_0/nand2_1/a flash_core_0/slice_4/slice_row_0/nand2_0/a flash_core_0/slice_4/slice_row_0/nand2_0/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X300 flash_core_0/slice_4/slice_row_0/nand2_1/a_56_0# flash_core_0/slice_4/slice_row_0/nand2_1/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X301 VDPWR flash_core_0/slice_4/slice_row_0/nand2_1/a flash_core_0/slice_4/slice_row_0/nand2_0/b VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X302 flash_core_0/slice_4/slice_row_0/nand2_0/b flash_core_0/slice_4/slice_row_0/nand2_1/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X303 flash_core_0/slice_4/slice_row_0/nand2_0/b flash_core_0/slice_4/slice_row_0/nand2_1/a flash_core_0/slice_4/slice_row_0/nand2_1/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X304 VGND flash_core_0/slice_6/clk flash_core_0/slice_4/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=3.12p ps=15.12u w=2u l=0.28u
+X305 VDPWR flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_4/slice_row_0/on VDPWR pfet_03v3 ad=0 pd=0 as=1.48p ps=7.92u w=2u l=0.28u
+X306 flash_core_0/slice_4/comparator_0/a_n720_3060# flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_4/slice_row_0/op VGND nfet_03v3 ad=2.64p pd=14.64u as=0.88p ps=4.88u w=2u l=0.28u
+X307 flash_core_0/slice_4/comparator_0/a_n52_n840# flash_core_0/slice_4/tap flash_core_0/slice_4/comparator_0/a_n240_0# VGND nfet_03v3 ad=0 pd=0 as=2.64p ps=14.64u w=2u l=0.5u
+X308 VGND flash_core_0/slice_4/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X309 flash_core_0/slice_4/comparator_0/a_n52_n840# flash_core_0/slice_6/clk VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X310 flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=1.48p pd=7.92u as=0 ps=0 w=1u l=0.28u
+X311 flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_4/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X312 flash_core_0/slice_4/comparator_0/a_n240_0# flash_core_0/slice_4/tap flash_core_0/slice_4/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X313 VGND flash_core_0/slice_4/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X314 flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_4/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X315 VDPWR flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_4/slice_row_0/op VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X316 flash_core_0/slice_4/comparator_0/a_n720_3060# ua[0] flash_core_0/slice_4/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X317 flash_core_0/slice_4/comparator_0/a_n52_n840# ua[0] flash_core_0/slice_4/comparator_0/a_n720_3060# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X318 flash_core_0/slice_4/comparator_0/a_n240_0# flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X319 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_4/slice_row_0/on VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=1u l=0.28u
+X320 VGND flash_core_0/slice_4/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X321 VGND flash_core_0/slice_4/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X322 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_4/comparator_0/a_n720_3060# VDPWR pfet_03v3 ad=0 pd=0 as=0.44p ps=2.88u w=1u l=0.28u
+X323 flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_4/comparator_0/a_n240_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X324 flash_core_0/slice_5/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_5/slice_row_0/op VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X325 flash_core_0/slice_5/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_5/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X326 flash_core_0/slice_5/slice_row_0/nand2_0/a flash_core_0/slice_5/slice_row_0/buffer_0/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X327 flash_core_0/slice_5/slice_row_0/nand2_0/a flash_core_0/slice_5/slice_row_0/buffer_0/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X328 flash_core_0/slice_5/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_5/slice_row_0/on VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X329 flash_core_0/slice_5/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_5/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X330 flash_core_0/slice_5/slice_row_0/nand2_1/b flash_core_0/slice_5/slice_row_0/buffer_1/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X331 flash_core_0/slice_5/slice_row_0/nand2_1/b flash_core_0/slice_5/slice_row_0/buffer_1/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X332 flash_core_0/slice_5/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_5/slice_row_0/nand2_1/a VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X333 flash_core_0/slice_5/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_5/slice_row_0/nand2_1/a VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X334 flash_core_0/slice_5/th flash_core_0/slice_5/slice_row_0/buffer_2/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X335 flash_core_0/slice_5/th flash_core_0/slice_5/slice_row_0/buffer_2/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X336 flash_core_0/slice_5/slice_row_0/nand2_0/a_56_0# flash_core_0/slice_5/slice_row_0/nand2_0/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X337 VDPWR flash_core_0/slice_5/slice_row_0/nand2_0/a flash_core_0/slice_5/slice_row_0/nand2_1/a VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X338 flash_core_0/slice_5/slice_row_0/nand2_1/a flash_core_0/slice_5/slice_row_0/nand2_0/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X339 flash_core_0/slice_5/slice_row_0/nand2_1/a flash_core_0/slice_5/slice_row_0/nand2_0/a flash_core_0/slice_5/slice_row_0/nand2_0/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X340 flash_core_0/slice_5/slice_row_0/nand2_1/a_56_0# flash_core_0/slice_5/slice_row_0/nand2_1/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X341 VDPWR flash_core_0/slice_5/slice_row_0/nand2_1/a flash_core_0/slice_5/slice_row_0/nand2_0/b VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X342 flash_core_0/slice_5/slice_row_0/nand2_0/b flash_core_0/slice_5/slice_row_0/nand2_1/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X343 flash_core_0/slice_5/slice_row_0/nand2_0/b flash_core_0/slice_5/slice_row_0/nand2_1/a flash_core_0/slice_5/slice_row_0/nand2_1/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X344 VGND flash_core_0/slice_6/clk flash_core_0/slice_5/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=3.12p ps=15.12u w=2u l=0.28u
+X345 VDPWR flash_core_0/slice_5/slice_row_0/op flash_core_0/slice_5/slice_row_0/on VDPWR pfet_03v3 ad=0 pd=0 as=1.48p ps=7.92u w=2u l=0.28u
+X346 flash_core_0/slice_5/comparator_0/a_n720_3060# flash_core_0/slice_5/slice_row_0/on flash_core_0/slice_5/slice_row_0/op VGND nfet_03v3 ad=2.64p pd=14.64u as=0.88p ps=4.88u w=2u l=0.28u
+X347 flash_core_0/slice_5/comparator_0/a_n52_n840# flash_core_0/slice_5/tap flash_core_0/slice_5/comparator_0/a_n240_0# VGND nfet_03v3 ad=0 pd=0 as=2.64p ps=14.64u w=2u l=0.5u
+X348 VGND flash_core_0/slice_5/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X349 flash_core_0/slice_5/comparator_0/a_n52_n840# flash_core_0/slice_6/clk VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X350 flash_core_0/slice_5/slice_row_0/op flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=1.48p pd=7.92u as=0 ps=0 w=1u l=0.28u
+X351 flash_core_0/slice_5/slice_row_0/on flash_core_0/slice_5/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X352 flash_core_0/slice_5/comparator_0/a_n240_0# flash_core_0/slice_5/tap flash_core_0/slice_5/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X353 VGND flash_core_0/slice_5/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X354 flash_core_0/slice_5/slice_row_0/op flash_core_0/slice_5/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X355 VDPWR flash_core_0/slice_5/slice_row_0/on flash_core_0/slice_5/slice_row_0/op VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X356 flash_core_0/slice_5/comparator_0/a_n720_3060# ua[0] flash_core_0/slice_5/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X357 flash_core_0/slice_5/comparator_0/a_n52_n840# ua[0] flash_core_0/slice_5/comparator_0/a_n720_3060# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X358 flash_core_0/slice_5/comparator_0/a_n240_0# flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X359 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_5/slice_row_0/on VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=1u l=0.28u
+X360 VGND flash_core_0/slice_5/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X361 VGND flash_core_0/slice_5/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X362 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_5/comparator_0/a_n720_3060# VDPWR pfet_03v3 ad=0 pd=0 as=0.44p ps=2.88u w=1u l=0.28u
+X363 flash_core_0/slice_5/slice_row_0/on flash_core_0/slice_5/slice_row_0/op flash_core_0/slice_5/comparator_0/a_n240_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X364 flash_core_0/slice_6/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_6/slice_row_0/op VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X365 flash_core_0/slice_6/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_6/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X366 flash_core_0/slice_6/slice_row_0/nand2_0/a flash_core_0/slice_6/slice_row_0/buffer_0/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X367 flash_core_0/slice_6/slice_row_0/nand2_0/a flash_core_0/slice_6/slice_row_0/buffer_0/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X368 flash_core_0/slice_6/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_6/slice_row_0/on VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X369 flash_core_0/slice_6/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_6/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X370 flash_core_0/slice_6/slice_row_0/nand2_1/b flash_core_0/slice_6/slice_row_0/buffer_1/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X371 flash_core_0/slice_6/slice_row_0/nand2_1/b flash_core_0/slice_6/slice_row_0/buffer_1/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X372 flash_core_0/slice_6/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_6/slice_row_0/nand2_1/a VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X373 flash_core_0/slice_6/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_6/slice_row_0/nand2_1/a VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X374 flash_core_0/slice_6/th flash_core_0/slice_6/slice_row_0/buffer_2/inv_1/in VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X375 flash_core_0/slice_6/th flash_core_0/slice_6/slice_row_0/buffer_2/inv_1/in VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X376 flash_core_0/slice_6/slice_row_0/nand2_0/a_56_0# flash_core_0/slice_6/slice_row_0/nand2_0/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X377 VDPWR flash_core_0/slice_6/slice_row_0/nand2_0/a flash_core_0/slice_6/slice_row_0/nand2_1/a VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X378 flash_core_0/slice_6/slice_row_0/nand2_1/a flash_core_0/slice_6/slice_row_0/nand2_0/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X379 flash_core_0/slice_6/slice_row_0/nand2_1/a flash_core_0/slice_6/slice_row_0/nand2_0/a flash_core_0/slice_6/slice_row_0/nand2_0/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X380 flash_core_0/slice_6/slice_row_0/nand2_1/a_56_0# flash_core_0/slice_6/slice_row_0/nand2_1/b VGND VGND nfet_03v3 ad=1.04p pd=5.04u as=0 ps=0 w=2u l=0.28u
+X381 VDPWR flash_core_0/slice_6/slice_row_0/nand2_1/a flash_core_0/slice_6/slice_row_0/nand2_0/b VDPWR pfet_03v3 ad=0 pd=0 as=1.04p ps=5.04u w=2u l=0.28u
+X382 flash_core_0/slice_6/slice_row_0/nand2_0/b flash_core_0/slice_6/slice_row_0/nand2_1/b VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X383 flash_core_0/slice_6/slice_row_0/nand2_0/b flash_core_0/slice_6/slice_row_0/nand2_1/a flash_core_0/slice_6/slice_row_0/nand2_1/a_56_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X384 VGND flash_core_0/slice_6/clk flash_core_0/slice_6/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=3.12p ps=15.12u w=2u l=0.28u
+X385 VDPWR flash_core_0/slice_6/slice_row_0/op flash_core_0/slice_6/slice_row_0/on VDPWR pfet_03v3 ad=0 pd=0 as=1.48p ps=7.92u w=2u l=0.28u
+X386 flash_core_0/slice_6/comparator_0/a_n720_3060# flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/slice_row_0/op VGND nfet_03v3 ad=2.64p pd=14.64u as=0.88p ps=4.88u w=2u l=0.28u
+X387 flash_core_0/slice_6/comparator_0/a_n52_n840# flash_core_0/slice_6/tap flash_core_0/slice_6/comparator_0/a_n240_0# VGND nfet_03v3 ad=0 pd=0 as=2.64p ps=14.64u w=2u l=0.5u
+X388 VGND flash_core_0/slice_6/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X389 flash_core_0/slice_6/comparator_0/a_n52_n840# flash_core_0/slice_6/clk VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X390 flash_core_0/slice_6/slice_row_0/op flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=1.48p pd=7.92u as=0 ps=0 w=1u l=0.28u
+X391 flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/slice_row_0/op VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X392 flash_core_0/slice_6/comparator_0/a_n240_0# flash_core_0/slice_6/tap flash_core_0/slice_6/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X393 VGND flash_core_0/slice_6/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X394 flash_core_0/slice_6/slice_row_0/op flash_core_0/slice_6/slice_row_0/on VDPWR VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X395 VDPWR flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/slice_row_0/op VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.28u
+X396 flash_core_0/slice_6/comparator_0/a_n720_3060# ua[0] flash_core_0/slice_6/comparator_0/a_n52_n840# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X397 flash_core_0/slice_6/comparator_0/a_n52_n840# ua[0] flash_core_0/slice_6/comparator_0/a_n720_3060# VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=2u l=0.5u
+X398 flash_core_0/slice_6/comparator_0/a_n240_0# flash_core_0/slice_6/clk VDPWR VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0 ps=0 w=1u l=0.28u
+X399 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_6/slice_row_0/on VDPWR pfet_03v3 ad=0 pd=0 as=0 ps=0 w=1u l=0.28u
+X400 VGND flash_core_0/slice_6/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X401 VGND flash_core_0/slice_6/tap VGND VGND nfet_03v3 ad=0 pd=0 as=0 ps=0 w=16u l=4u
+X402 VDPWR flash_core_0/slice_6/clk flash_core_0/slice_6/comparator_0/a_n720_3060# VDPWR pfet_03v3 ad=0 pd=0 as=0.44p ps=2.88u w=1u l=0.28u
+X403 flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/slice_row_0/op flash_core_0/slice_6/comparator_0/a_n240_0# VGND nfet_03v3 ad=0.88p pd=4.88u as=0 ps=0 w=2u l=0.28u
+X404 flash_core_0/slice_0/tap flash_core_0/m1_n38_n14104# VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X405 flash_core_0/slice_0/tap flash_core_0/slice_1/tap VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X406 flash_core_0/slice_2/tap flash_core_0/slice_1/tap VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X407 flash_core_0/slice_2/tap flash_core_0/slice_3/tap VGND ppolyf_u_1k r_width=2u r_length=19.6u
+X408 VGND ua[0] VGND VGND nfet_03v3 ad=7.04p pd=32.88u as=0 ps=0 w=16u l=4u
+X409 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X410 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X411 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X412 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X413 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X414 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X415 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X416 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X417 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X418 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X419 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X420 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X421 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X422 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X423 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X424 VGND ua[0] VGND VGND nfet_03v3 ad=7.04p pd=32.88u as=0 ps=0 w=16u l=4u
+X425 VGND ua[0] VGND VGND nfet_03v3 ad=7.04p pd=32.88u as=0 ps=0 w=16u l=4u
+X426 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X427 VGND ua[0] VGND VGND nfet_03v3 ad=7.04p pd=32.88u as=0 ps=0 w=16u l=4u
+X428 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X429 VGND ua[0] VGND VGND nfet_03v3 ad=7.04p pd=32.88u as=0 ps=0 w=16u l=4u
+X430 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X431 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X432 VGND ua[0] VGND VGND nfet_03v3 ad=7.04p pd=32.88u as=0 ps=0 w=16u l=4u
+X433 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X434 VGND ua[0] VGND VGND nfet_03v3 ad=7.04p pd=32.88u as=0 ps=0 w=16u l=4u
+X435 VGND ua[0] VGND VGND nfet_03v3 ad=4.16p pd=16.52u as=0 ps=0 w=16u l=4u
+X436 uio_oe[0] gf180mcu_fd_sc_mcu7t5v0__tieh_0/a_125_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=0.5368p ps=3.32u w=1.22u l=0.5u
+X437 gf180mcu_fd_sc_mcu7t5v0__tieh_0/a_125_24# gf180mcu_fd_sc_mcu7t5v0__tieh_0/a_125_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=0.3608p ps=2.52u w=0.82u l=0.6u
+X438 uio_oe[7] gf180mcu_fd_sc_mcu7t5v0__tiel_6/a_124_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=5.0512p ps=35.28u w=0.82u l=0.6u
+X439 gf180mcu_fd_sc_mcu7t5v0__tiel_6/a_124_24# gf180mcu_fd_sc_mcu7t5v0__tiel_6/a_124_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=7.5152p ps=46.48u w=1.22u l=0.5u
+X440 uio_oe[1] gf180mcu_fd_sc_mcu7t5v0__tieh_1/a_125_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=0 ps=0 w=1.22u l=0.5u
+X441 gf180mcu_fd_sc_mcu7t5v0__tieh_1/a_125_24# gf180mcu_fd_sc_mcu7t5v0__tieh_1/a_125_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=0 ps=0 w=0.82u l=0.6u
+X442 uio_oe[2] gf180mcu_fd_sc_mcu7t5v0__tieh_2/a_125_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=0 ps=0 w=1.22u l=0.5u
+X443 gf180mcu_fd_sc_mcu7t5v0__tieh_2/a_125_24# gf180mcu_fd_sc_mcu7t5v0__tieh_2/a_125_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=0 ps=0 w=0.82u l=0.6u
+X444 uio_oe[3] gf180mcu_fd_sc_mcu7t5v0__tieh_3/a_125_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=0 ps=0 w=1.22u l=0.5u
+X445 gf180mcu_fd_sc_mcu7t5v0__tieh_3/a_125_24# gf180mcu_fd_sc_mcu7t5v0__tieh_3/a_125_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=0 ps=0 w=0.82u l=0.6u
+X446 uio_oe[4] gf180mcu_fd_sc_mcu7t5v0__tieh_4/a_125_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=0 ps=0 w=1.22u l=0.5u
+X447 gf180mcu_fd_sc_mcu7t5v0__tieh_4/a_125_24# gf180mcu_fd_sc_mcu7t5v0__tieh_4/a_125_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=0 ps=0 w=0.82u l=0.6u
+X448 uio_oe[5] gf180mcu_fd_sc_mcu7t5v0__tieh_5/a_125_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=0 ps=0 w=1.22u l=0.5u
+X449 gf180mcu_fd_sc_mcu7t5v0__tieh_5/a_125_24# gf180mcu_fd_sc_mcu7t5v0__tieh_5/a_125_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=0 ps=0 w=0.82u l=0.6u
+X450 uio_oe[6] gf180mcu_fd_sc_mcu7t5v0__tieh_6/a_125_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=0 ps=0 w=1.22u l=0.5u
+X451 gf180mcu_fd_sc_mcu7t5v0__tieh_6/a_125_24# gf180mcu_fd_sc_mcu7t5v0__tieh_6/a_125_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=0 ps=0 w=0.82u l=0.6u
+X452 uo_out[3] gf180mcu_fd_sc_mcu7t5v0__tiel_0/a_124_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=0 ps=0 w=0.82u l=0.6u
+X453 gf180mcu_fd_sc_mcu7t5v0__tiel_0/a_124_24# gf180mcu_fd_sc_mcu7t5v0__tiel_0/a_124_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=0 ps=0 w=1.22u l=0.5u
+X454 uo_out[4] gf180mcu_fd_sc_mcu7t5v0__tiel_1/a_124_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=0 ps=0 w=0.82u l=0.6u
+X455 gf180mcu_fd_sc_mcu7t5v0__tiel_1/a_124_24# gf180mcu_fd_sc_mcu7t5v0__tiel_1/a_124_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=0 ps=0 w=1.22u l=0.5u
+X456 uo_out[5] gf180mcu_fd_sc_mcu7t5v0__tiel_2/a_124_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=0 ps=0 w=0.82u l=0.6u
+X457 gf180mcu_fd_sc_mcu7t5v0__tiel_2/a_124_24# gf180mcu_fd_sc_mcu7t5v0__tiel_2/a_124_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=0 ps=0 w=1.22u l=0.5u
+X458 uo_out[6] gf180mcu_fd_sc_mcu7t5v0__tiel_3/a_124_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=0 ps=0 w=0.82u l=0.6u
+X459 gf180mcu_fd_sc_mcu7t5v0__tiel_3/a_124_24# gf180mcu_fd_sc_mcu7t5v0__tiel_3/a_124_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=0 ps=0 w=1.22u l=0.5u
+X460 uo_out[7] gf180mcu_fd_sc_mcu7t5v0__tiel_4/a_124_24# VGND VGND nfet_05v0 ad=0.3608p pd=2.52u as=0 ps=0 w=0.82u l=0.6u
+X461 gf180mcu_fd_sc_mcu7t5v0__tiel_4/a_124_24# gf180mcu_fd_sc_mcu7t5v0__tiel_4/a_124_24# VDPWR VDPWR pfet_05v0 ad=0.5368p pd=3.32u as=0 ps=0 w=1.22u l=0.5u
+C0 flash_core_0/slice_2/slice_row_0/op flash_core_0/slice_2/tap 0.01167f
+C1 VDPWR flash_core_0/slice_2/tap 0.015f
+C2 flash_core_0/slice_5/slice_row_0/nand2_0/b flash_core_0/slice_5/slice_row_0/nand2_1/a 0.67374f
+C3 flash_core_0/slice_1/th flash_core_0/slice_0/slice_row_0/nand2_1/a 0.0369f
+C4 flash_core_0/outrow_0/nand2_3/a flash_core_0/outrow_0/nand2_0/a_56_0# 0.02652f
+C5 flash_core_0/slice_3/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_3/slice_row_0/nand2_0/a 0.01146f
+C6 uio_out[7] VDPWR 0.05937f
+C7 flash_core_0/slice_1/slice_row_0/nand2_0/a VDPWR 0.74045f
+C8 uio_out[2] flash_core_0/outrow_0/buffer_10/in 0.07369f
+C9 flash_core_0/outrow_0/buffer_6/inv_1/in VDPWR 0.47738f
+C10 flash_core_0/slice_5/comparator_0/a_n720_3060# flash_core_0/slice_5/slice_row_0/on 0.07488f
+C11 flash_core_0/slice_1/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_1/slice_row_0/op 0.09217f
+C12 flash_core_0/slice_0/slice_row_0/nand2_0/b flash_core_0/slice_0/slice_row_0/nand2_0/a 0.10018f
+C13 flash_core_0/slice_6/slice_row_0/op flash_core_0/slice_6/slice_row_0/nand2_0/a 0.1658f
+C14 flash_core_0/outrow_0/nand2_4/out uio_out[5] 0.06329f
+C15 uio_out[3] flash_core_0/slice_6/th 0.05491f
+C16 flash_core_0/slice_1/slice_row_0/nand2_0/b VDPWR 0.68289f
+C17 flash_core_0/slice_4/slice_row_0/on ua[0] 0.01522f
+C18 VDPWR flash_core_0/slice_4/th 1.23593f
+C19 flash_core_0/slice_3/slice_row_0/nand2_1/a VDPWR 1.15043f
+C20 VDPWR flash_core_0/slice_0/slice_row_0/op 1.89971f
+C21 flash_core_0/outrow_0/buffer_2/inv_1/in flash_core_0/slice_2/th 0.01027f
+C22 flash_core_0/outrow_0/nand2_4/out flash_core_0/outrow_0/nand2_6/b 0.0456f
+C23 flash_core_0/slice_5/slice_row_0/op flash_core_0/slice_4/th 0.09168f
+C24 flash_core_0/slice_5/slice_row_0/on ua[0] 0.01522f
+C25 flash_core_0/slice_4/slice_row_0/op ua[0] 0.01054f
+C26 flash_core_0/outrow_0/nand2_3/b flash_core_0/slice_1/th 0.18735f
+C27 flash_core_0/slice_6/slice_row_0/nand2_0/a_56_0# flash_core_0/slice_6/slice_row_0/nand2_1/a 0.02691f
+C28 flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_6/b 0.04527f
+C29 flash_core_0/slice_5/th flash_core_0/slice_2/slice_row_0/on 0.05254f
+C30 flash_core_0/outrow_0/inv_3/in flash_core_0/slice_2/th 0.07083f
+C31 flash_core_0/outrow_0/buffer_10/in uio_out[0] 0.08113f
+C32 flash_core_0/slice_3/th flash_core_0/slice_4/th 0.50991f
+C33 VDPWR flash_core_0/slice_4/slice_row_0/nand2_0/b 0.68289f
+C34 flash_core_0/slice_3/slice_row_0/nand2_1/a flash_core_0/slice_3/th 0.04915f
+C35 flash_core_0/outrow_0/nand2_4/out flash_core_0/slice_1/th 0.03278f
+C36 flash_core_0/outrow_0/buffer_1/inv_1/in flash_core_0/slice_1/th 0.01384f
+C37 VDPWR flash_core_0/slice_0/comparator_0/a_n720_3060# 0.21903f
+C38 VDPWR flash_core_0/outrow_0/nand2_7/b 0.66426f
+C39 flash_core_0/slice_5/comparator_0/a_n720_3060# ua[0] 0.43115f
+C40 flash_core_0/slice_2/comparator_0/a_n240_0# flash_core_0/slice_2/comparator_0/a_n52_n840# 0.1493f
+C41 flash_core_0/slice_0/slice_row_0/nand2_0/b flash_core_0/slice_1/th 0.09931f
+C42 flash_core_0/slice_0/th flash_core_0/slice_1/th 2.05957f
+C43 flash_core_0/slice_6/clk flash_core_0/slice_2/slice_row_0/on 0.06563f
+C44 flash_core_0/outrow_0/nand2_5/b flash_core_0/slice_1/th 0.10535f
+C45 flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/tap 0.01252f
+C46 flash_core_0/slice_2/comparator_0/a_n240_0# flash_core_0/slice_6/clk 0.07274f
+C47 flash_core_0/outrow_0/nand2_3/b flash_core_0/slice_2/th 0.64357f
+C48 flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/slice_row_0/nand2_1/a 0.02119f
+C49 flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/slice_row_0/nand2_0/b 0.23271f
+C50 uio_out[3] flash_core_0/slice_5/th 0.05761f
+C51 flash_core_0/slice_6/slice_row_0/buffer_0/inv_1/in VDPWR 0.57409f
+C52 flash_core_0/slice_3/th flash_core_0/outrow_0/nand2_7/b 0.05404f
+C53 flash_core_0/slice_2/slice_row_0/op VDPWR 1.93752f
+C54 flash_core_0/outrow_0/nand2_4/out uio_out[6] 0.07018f
+C55 flash_core_0/outrow_0/nand2_6/b flash_core_0/outrow_0/inv_6/in 0.42917f
+C56 flash_core_0/slice_4/th flash_core_0/slice_4/slice_row_0/nand2_1/a 0.04892f
+C57 flash_core_0/slice_2/slice_row_0/nand2_1/a_56_0# flash_core_0/slice_2/slice_row_0/nand2_0/b 0.02652f
+C58 flash_core_0/outrow_0/nand2_4/out flash_core_0/outrow_0/nand2_4/a_56_0# 0.02652f
+C59 flash_core_0/slice_5/slice_row_0/on flash_core_0/slice_5/slice_row_0/nand2_1/b 0.18487f
+C60 flash_core_0/slice_4/comparator_0/a_n52_n840# ua[0] 0.18746f
+C61 flash_core_0/slice_0/comparator_0/a_n52_n840# flash_core_0/slice_0/comparator_0/a_n720_3060# 0.13987f
+C62 uio_out[3] clk 0.14628f
+C63 flash_core_0/slice_3/slice_row_0/nand2_0/b flash_core_0/slice_3/slice_row_0/nand2_1/b 0.21413f
+C64 flash_core_0/slice_2/slice_row_0/nand2_1/a VDPWR 1.15043f
+C65 flash_core_0/slice_5/slice_row_0/op VDPWR 1.93752f
+C66 flash_core_0/slice_1/slice_row_0/op ua[0] 0.01054f
+C67 uo_out[5] VDPWR 0.06666f
+C68 flash_core_0/outrow_0/nand2_4/out flash_core_0/slice_2/th 0.49319f
+C69 uo_out[3] uo_out[2] 0.12551f
+C70 ua[0] flash_core_0/slice_3/comparator_0/a_n52_n840# 0.18746f
+C71 flash_core_0/slice_0/th flash_core_0/slice_2/th 0.04511f
+C72 ua[0] flash_core_0/slice_3/tap 1.6396f
+C73 flash_core_0/outrow_0/nand2_7/out uio_out[1] 0.06449f
+C74 flash_core_0/outrow_0/buffer_7/inv_1/in flash_core_0/outrow_0/nand2_7/out 0.01017f
+C75 flash_core_0/slice_6/comparator_0/a_n52_n840# flash_core_0/slice_6/comparator_0/a_n720_3060# 0.13987f
+C76 uo_out[1] clk 0.11691f
+C77 flash_core_0/outrow_0/nand2_4/out uio_out[4] 0.06181f
+C78 flash_core_0/outrow_0/inv_6/in flash_core_0/slice_1/th 0.06778f
+C79 flash_core_0/slice_0/slice_row_0/nand2_1/b flash_core_0/slice_0/slice_row_0/op 0.0551f
+C80 flash_core_0/outrow_0/nand2_5/b flash_core_0/slice_2/th 0.21108f
+C81 flash_core_0/slice_3/th VDPWR 1.67102f
+C82 flash_core_0/slice_4/slice_row_0/nand2_1/a flash_core_0/slice_4/slice_row_0/nand2_0/b 0.67374f
+C83 flash_core_0/slice_0/th flash_core_0/outrow_0/buffer_0/inv_1/in 0.01019f
+C84 uo_out[7] VDPWR 0.0562f
+C85 flash_core_0/slice_3/slice_row_0/op ua[0] 0.01054f
+C86 flash_core_0/slice_2/tap flash_core_0/slice_2/slice_row_0/on 0.01252f
+C87 flash_core_0/slice_3/slice_row_0/nand2_0/b flash_core_0/slice_3/slice_row_0/on 0.23271f
+C88 flash_core_0/slice_2/comparator_0/a_n240_0# flash_core_0/slice_2/tap 0.40648f
+C89 flash_core_0/slice_6/tap flash_core_0/slice_6/comparator_0/a_n720_3060# 0.16548f
+C90 flash_core_0/slice_2/slice_row_0/nand2_0/a flash_core_0/slice_5/th 0.01818f
+C91 flash_core_0/slice_3/comparator_0/a_n52_n840# flash_core_0/slice_3/tap 0.25735f
+C92 flash_core_0/slice_6/th uio_out[1] 0.05491f
+C93 flash_core_0/outrow_0/buffer_7/inv_1/in flash_core_0/slice_6/th 0.10043f
+C94 gf180mcu_fd_sc_mcu7t5v0__tiel_6/a_124_24# uio_oe[7] 0.07424f
+C95 flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_4/comparator_0/a_n720_3060# 0.07488f
+C96 flash_core_0/outrow_0/nand2_6/a flash_core_0/outrow_0/nand2_4/out 0.27444f
+C97 flash_core_0/outrow_0/nand2_7/out uio_out[5] 0.06473f
+C98 flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_4/comparator_0/a_n720_3060# 0.20366f
+C99 flash_core_0/slice_0/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_0/slice_row_0/nand2_0/a 0.01146f
+C100 flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_6/a 0.04836f
+C101 VDPWR flash_core_0/slice_4/slice_row_0/nand2_1/a 1.15043f
+C102 flash_core_0/slice_3/slice_row_0/op flash_core_0/slice_3/tap 0.01167f
+C103 flash_core_0/outrow_0/inv_6/in flash_core_0/slice_2/th 0.05244f
+C104 flash_core_0/slice_5/tap flash_core_0/slice_5/comparator_0/a_n240_0# 0.40648f
+C105 flash_core_0/slice_0/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_0/slice_row_0/nand2_1/a 0.09008f
+C106 flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_4/comparator_0/a_n240_0# 0.21542f
+C107 VDPWR flash_core_0/slice_3/slice_row_0/buffer_0/inv_1/in 0.57409f
+C108 ua[0] flash_core_0/slice_6/slice_row_0/op 0.01054f
+C109 flash_core_0/outrow_0/nand2_6/a flash_core_0/outrow_0/nand2_5/b 0.31711f
+C110 flash_core_0/outrow_0/buffer_3/inv_1/in VDPWR 0.47738f
+C111 flash_core_0/slice_5/slice_row_0/nand2_0/a flash_core_0/slice_5/slice_row_0/nand2_0/b 0.10018f
+C112 flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_4/comparator_0/a_n240_0# 0.05382f
+C113 flash_core_0/slice_1/slice_row_0/nand2_1/b flash_core_0/slice_1/slice_row_0/buffer_1/inv_1/in 0.06851f
+C114 flash_core_0/slice_3/slice_row_0/nand2_1/b flash_core_0/slice_3/slice_row_0/nand2_0/a 0.27083f
+C115 flash_core_0/slice_6/slice_row_0/nand2_1/a flash_core_0/slice_6/slice_row_0/nand2_0/a 0.31546f
+C116 flash_core_0/slice_0/slice_row_0/on flash_core_0/slice_0/slice_row_0/nand2_1/a 0.02119f
+C117 flash_core_0/slice_0/slice_row_0/nand2_1/b VDPWR 0.70337f
+C118 uio_out[3] flash_core_0/slice_4/th 0.18675f
+C119 flash_core_0/slice_6/slice_row_0/nand2_0/b flash_core_0/slice_6/slice_row_0/nand2_0/a 0.10018f
+C120 flash_core_0/slice_6/th uio_out[5] 0.19635f
+C121 flash_core_0/outrow_0/nand2_7/out flash_core_0/slice_1/th 0.03275f
+C122 flash_core_0/slice_6/slice_row_0/nand2_1/a flash_core_0/slice_6/slice_row_0/buffer_2/inv_1/in 0.09008f
+C123 flash_core_0/slice_3/th flash_core_0/outrow_0/buffer_3/inv_1/in 0.01027f
+C124 flash_core_0/outrow_0/nand2_6/b flash_core_0/slice_6/th 1.41206f
+C125 flash_core_0/slice_4/comparator_0/a_n720_3060# ua[0] 0.43115f
+C126 flash_core_0/slice_5/th uio_out[1] 0.05071f
+C127 flash_core_0/outrow_0/nand2_4/out uo_out[0] 0.21623f
+C128 flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_3/comparator_0/a_n240_0# 0.21542f
+C129 flash_core_0/outrow_0/nand2_3/a VDPWR 0.72501f
+C130 uo_out[2] uio_out[6] 0.05538f
+C131 flash_core_0/slice_2/slice_row_0/op flash_core_0/slice_2/slice_row_0/on 0.63915f
+C132 flash_core_0/outrow_0/nand2_3/b flash_core_0/outrow_0/nand2_2/b 0.43456f
+C133 flash_core_0/outrow_0/nand2_4/out flash_core_0/outrow_0/buffer_9/inv_1/in 0.08972f
+C134 flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/comparator_0/a_n240_0# 0.21542f
+C135 flash_core_0/outrow_0/nand2_4/a flash_core_0/slice_1/th 0.33727f
+C136 flash_core_0/outrow_0/nand2_6/a flash_core_0/outrow_0/inv_6/in 0.62754f
+C137 flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_3/slice_row_0/nand2_0/a 0.3295f
+C138 ua[0] flash_core_0/slice_4/comparator_0/a_n240_0# 0.14976f
+C139 VDPWR flash_core_0/slice_2/slice_row_0/on 1.66944f
+C140 flash_core_0/outrow_0/nand2_4/out flash_core_0/outrow_0/buffer_10/in 0.17438f
+C141 flash_core_0/slice_2/comparator_0/a_n240_0# flash_core_0/slice_2/slice_row_0/op 0.05382f
+C142 flash_core_0/slice_0/th flash_core_0/slice_0/slice_row_0/buffer_2/inv_1/in 0.07079f
+C143 clk uio_out[1] 0.17512f
+C144 flash_core_0/slice_6/clk flash_core_0/slice_4/tap 1.25114f
+C145 flash_core_0/slice_4/comparator_0/a_n52_n840# flash_core_0/slice_4/comparator_0/a_n720_3060# 0.13987f
+C146 flash_core_0/slice_2/slice_row_0/nand2_1/a flash_core_0/slice_2/slice_row_0/on 0.02119f
+C147 flash_core_0/slice_2/comparator_0/a_n240_0# VDPWR 0.21614f
+C148 flash_core_0/slice_0/th flash_core_0/outrow_0/buffer_10/in 0.22789f
+C149 flash_core_0/outrow_0/inv_3/in flash_core_0/outrow_0/nand2_7/a 0.29588f
+C150 flash_core_0/outrow_0/nand2_7/out uio_out[6] 0.21659f
+C151 flash_core_0/slice_6/th flash_core_0/slice_1/th 0.06797f
+C152 flash_core_0/outrow_0/nand2_3/a flash_core_0/slice_3/th 0.48653f
+C153 flash_core_0/outrow_0/nand2_7/out flash_core_0/slice_2/th 0.03247f
+C154 flash_core_0/slice_0/slice_row_0/nand2_0/b flash_core_0/slice_0/slice_row_0/on 0.23271f
+C155 flash_core_0/slice_4/comparator_0/a_n52_n840# flash_core_0/slice_4/comparator_0/a_n240_0# 0.1493f
+C156 flash_core_0/slice_2/slice_row_0/op flash_core_0/slice_2/slice_row_0/buffer_1/inv_1/in 0.10232f
+C157 uio_out[2] uio_out[0] 0.07416f
+C158 VDPWR flash_core_0/slice_2/slice_row_0/buffer_1/inv_1/in 0.47695f
+C159 flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_2/b 0.07765f
+C160 flash_core_0/slice_5/th uio_out[5] 0.05705f
+C161 uio_out[4] flash_core_0/outrow_0/nand2_7/out 0.06449f
+C162 uio_oe[0] uio_oe[1] 0.11919f
+C163 flash_core_0/slice_5/th flash_core_0/slice_5/slice_row_0/nand2_1/a 0.07637f
+C164 flash_core_0/outrow_0/buffer_8/inv_1/in uo_out[0] 0.07077f
+C165 uio_out[3] VDPWR 0.37974f
+C166 flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/th 0.02675f
+C167 flash_core_0/outrow_0/nand2_6/b flash_core_0/slice_5/th 0.04528f
+C168 flash_core_0/slice_6/slice_row_0/buffer_1/inv_1/in VDPWR 0.47695f
+C169 flash_core_0/slice_6/th uio_out[6] 0.06883f
+C170 flash_core_0/outrow_0/nand2_4/a flash_core_0/slice_2/th 0.57015f
+C171 clk uio_out[5] 0.11691f
+C172 flash_core_0/slice_3/comparator_0/a_n720_3060# flash_core_0/slice_3/comparator_0/a_n240_0# 0.31856f
+C173 flash_core_0/slice_3/slice_row_0/nand2_0/b flash_core_0/slice_3/slice_row_0/nand2_1/a_56_0# 0.02652f
+C174 flash_core_0/slice_3/slice_row_0/op flash_core_0/slice_2/slice_row_0/buffer_2/inv_1/in 0.01017f
+C175 uio_oe[2] uio_oe[1] 0.11919f
+C176 flash_core_0/slice_6/th flash_core_0/slice_2/th 0.05648f
+C177 uo_out[1] VDPWR 0.38091f
+C178 flash_core_0/slice_6/comparator_0/a_n720_3060# flash_core_0/slice_6/comparator_0/a_n240_0# 0.31856f
+C179 uio_out[3] flash_core_0/slice_3/th 0.05549f
+C180 flash_core_0/slice_5/th flash_core_0/slice_1/th 0.60717f
+C181 uio_oe[7] uio_oe[6] 0.11634f
+C182 flash_core_0/slice_6/th flash_core_0/outrow_0/buffer_0/inv_1/in 0.01071f
+C183 flash_core_0/outrow_0/nand2_4/out flash_core_0/outrow_0/nand2_7/a 0.02324f
+C184 flash_core_0/slice_5/slice_row_0/on flash_core_0/slice_5/slice_row_0/nand2_0/b 0.23271f
+C185 uio_out[4] flash_core_0/slice_6/th 0.05637f
+C186 flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_7/a 0.83375f
+C187 flash_core_0/slice_5/slice_row_0/on flash_core_0/slice_5/tap 0.01252f
+C188 gf180mcu_fd_sc_mcu7t5v0__tieh_1/a_125_24# VDPWR 0.19742f
+C189 flash_core_0/slice_3/slice_row_0/buffer_1/inv_1/in VDPWR 0.47695f
+C190 flash_core_0/slice_5/th flash_core_0/slice_2/slice_row_0/nand2_0/b 0.06783f
+C191 flash_core_0/outrow_0/buffer_10/in flash_core_0/outrow_0/buffer_10/inv_1/in 0.08972f
+C192 flash_core_0/outrow_0/nand2_7/a flash_core_0/outrow_0/nand2_5/b 0.08502f
+C193 uio_out[1] flash_core_0/slice_4/th 0.05069f
+C194 ua[0] flash_core_0/slice_6/comparator_0/a_n52_n840# 0.18746f
+C195 flash_core_0/slice_2/slice_row_0/op flash_core_0/slice_2/slice_row_0/nand2_0/a 0.1658f
+C196 flash_core_0/slice_1/th flash_core_0/slice_6/clk 0.09939f
+C197 VDPWR flash_core_0/slice_6/slice_row_0/nand2_1/b 0.70337f
+C198 flash_core_0/slice_0/slice_row_0/on flash_core_0/slice_0/comparator_0/a_n240_0# 0.21542f
+C199 flash_core_0/outrow_0/nand2_6/a flash_core_0/outrow_0/nand2_4/a 0.02081f
+C200 flash_core_0/slice_2/slice_row_0/nand2_0/a VDPWR 0.74045f
+C201 flash_core_0/slice_4/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_4/th 0.07077f
+C202 flash_core_0/slice_2/slice_row_0/nand2_1/a flash_core_0/slice_2/slice_row_0/nand2_0/a 0.31546f
+C203 flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_5/th 0.05254f
+C204 flash_core_0/slice_5/comparator_0/a_n720_3060# flash_core_0/slice_5/tap 0.16548f
+C205 uo_out[0] uo_out[2] 0.08279f
+C206 flash_core_0/outrow_0/nand2_6/a flash_core_0/slice_6/th 0.08433f
+C207 flash_core_0/slice_5/th flash_core_0/slice_2/th 0.19031f
+C208 ua[0] flash_core_0/slice_6/tap 1.20198f
+C209 flash_core_0/slice_6/slice_row_0/nand2_1/a_56_0# flash_core_0/slice_6/slice_row_0/nand2_0/b 0.02652f
+C210 flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_3/slice_row_0/buffer_2/inv_1/in 0.01017f
+C211 ua[0] flash_core_0/slice_5/tap 1.6396f
+C212 flash_core_0/slice_1/comparator_0/a_n52_n840# flash_core_0/slice_1/comparator_0/a_n720_3060# 0.13987f
+C213 flash_core_0/slice_1/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_1/slice_row_0/op 0.10232f
+C214 clk uio_out[6] 0.11691f
+C215 flash_core_0/outrow_0/nand2_7/out uo_out[0] 0.06604f
+C216 uo_out[2] flash_core_0/outrow_0/buffer_10/in 0.05442f
+C217 flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/clk 0.06563f
+C218 uio_out[4] flash_core_0/slice_5/th 0.19267f
+C219 flash_core_0/slice_4/comparator_0/a_n720_3060# flash_core_0/slice_4/comparator_0/a_n240_0# 0.31856f
+C220 flash_core_0/slice_2/comparator_0/a_n240_0# flash_core_0/slice_2/slice_row_0/on 0.21542f
+C221 flash_core_0/outrow_0/nand2_7/a flash_core_0/outrow_0/inv_6/in 0.04913f
+C222 flash_core_0/outrow_0/buffer_6/inv_1/in uio_out[5] 0.07077f
+C223 flash_core_0/slice_1/slice_row_0/on flash_core_0/slice_1/th 0.06921f
+C224 flash_core_0/slice_5/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_5/th 0.07095f
+C225 flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_6/clk 0.06563f
+C226 flash_core_0/slice_0/slice_row_0/op flash_core_0/slice_0/slice_row_0/nand2_0/a 0.1658f
+C227 flash_core_0/slice_4/slice_row_0/nand2_1/b flash_core_0/slice_4/slice_row_0/nand2_0/a 0.27083f
+C228 flash_core_0/outrow_0/nand2_7/out flash_core_0/outrow_0/buffer_10/in 0.04852f
+C229 uo_out[4] gf180mcu_fd_sc_mcu7t5v0__tiel_1/a_124_24# 0.07424f
+C230 flash_core_0/slice_4/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_4/slice_row_0/nand2_0/a 0.01146f
+C231 uio_out[4] clk 0.1406f
+C232 flash_core_0/slice_0/slice_row_0/on flash_core_0/slice_0/tap 0.01252f
+C233 flash_core_0/outrow_0/nand2_6/b flash_core_0/slice_4/th 0.05694f
+C234 flash_core_0/slice_6/th flash_core_0/slice_6/slice_row_0/nand2_0/a 0.01018f
+C235 VDPWR flash_core_0/slice_4/tap 0.015f
+C236 flash_core_0/slice_2/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_2/slice_row_0/on 0.07749f
+C237 flash_core_0/slice_6/th flash_core_0/slice_6/slice_row_0/buffer_2/inv_1/in 0.07077f
+C238 flash_core_0/m1_32022_n14104# ua[0] 0.17905f
+C239 flash_core_0/slice_1/slice_row_0/nand2_0/a flash_core_0/slice_1/th 0.02262f
+C240 uio_out[1] VDPWR 0.37964f
+C241 flash_core_0/slice_0/th flash_core_0/slice_1/slice_row_0/op 0.09168f
+C242 flash_core_0/slice_0/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_0/slice_row_0/on 0.07749f
+C243 flash_core_0/outrow_0/buffer_7/inv_1/in VDPWR 0.47738f
+C244 flash_core_0/outrow_0/nand2_6/a flash_core_0/slice_5/th 0.05283f
+C245 flash_core_0/outrow_0/buffer_9/inv_1/in flash_core_0/slice_6/th 0.01071f
+C246 flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_0/b 0.05976f
+C247 uo_out[3] VDPWR 0.05882f
+C248 flash_core_0/slice_1/slice_row_0/nand2_0/b flash_core_0/slice_1/th 0.10256f
+C249 flash_core_0/slice_6/th flash_core_0/outrow_0/buffer_10/in 0.05841f
+C250 VDPWR flash_core_0/slice_4/slice_row_0/buffer_2/inv_1/in 0.47735f
+C251 flash_core_0/slice_1/th flash_core_0/slice_4/th 0.06228f
+C252 flash_core_0/slice_5/slice_row_0/nand2_1/b flash_core_0/slice_5/slice_row_0/nand2_0/b 0.21413f
+C253 flash_core_0/slice_5/slice_row_0/op flash_core_0/slice_4/slice_row_0/buffer_2/inv_1/in 0.01017f
+C254 flash_core_0/slice_3/slice_row_0/nand2_1/a flash_core_0/slice_3/slice_row_0/nand2_1/b 0.12839f
+C255 flash_core_0/outrow_0/inv_3/in flash_core_0/outrow_0/nand2_3/a_56_0# 0.02771f
+C256 flash_core_0/outrow_0/nand2_4/a flash_core_0/outrow_0/nand2_2/b 0.29699f
+C257 flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_4/slice_row_0/nand2_1/b 0.18487f
+C258 uio_out[1] flash_core_0/slice_3/th 0.05093f
+C259 flash_core_0/slice_6/comparator_0/a_n720_3060# flash_core_0/slice_6/clk 0.23314f
+C260 flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_4/slice_row_0/buffer_1/inv_1/in 0.07749f
+C261 flash_core_0/slice_2/comparator_0/a_n52_n840# flash_core_0/slice_2/comparator_0/a_n720_3060# 0.13987f
+C262 flash_core_0/slice_1/comparator_0/a_n720_3060# ua[0] 0.43115f
+C263 flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_4/slice_row_0/nand2_1/b 0.0551f
+C264 uio_out[7] uio_out[6] 0.12551f
+C265 flash_core_0/slice_3/comparator_0/a_n720_3060# flash_core_0/slice_6/clk 0.23314f
+C266 uio_out[2] flash_core_0/outrow_0/nand2_4/out 0.06031f
+C267 flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_4/slice_row_0/buffer_1/inv_1/in 0.10232f
+C268 VDPWR flash_core_0/slice_0/slice_row_0/nand2_0/a 0.74045f
+C269 flash_core_0/slice_5/slice_row_0/nand2_0/a flash_core_0/slice_5/th 0.01818f
+C270 flash_core_0/outrow_0/nand2_7/out flash_core_0/outrow_0/nand2_7/a 0.33252f
+C271 flash_core_0/slice_1/th flash_core_0/outrow_0/nand2_7/b 0.06986f
+C272 VDPWR uio_out[5] 0.37986f
+C273 flash_core_0/slice_2/comparator_0/a_n720_3060# flash_core_0/slice_6/clk 0.23314f
+C274 ua[0] flash_core_0/slice_0/comparator_0/a_n240_0# 0.14976f
+C275 flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_3/slice_row_0/nand2_1/a 0.02119f
+C276 flash_core_0/slice_6/slice_row_0/op flash_core_0/slice_6/tap 0.01167f
+C277 VDPWR flash_core_0/slice_5/slice_row_0/nand2_1/a 1.15043f
+C278 flash_core_0/outrow_0/nand2_6/b VDPWR 0.60942f
+C279 uio_oe[2] uio_oe[3] 0.11919f
+C280 flash_core_0/slice_5/comparator_0/a_n240_0# flash_core_0/slice_6/clk 0.07274f
+C281 flash_core_0/slice_4/th flash_core_0/slice_2/th 2.08933f
+C282 flash_core_0/slice_2/slice_row_0/nand2_0/a flash_core_0/slice_2/slice_row_0/on 0.3295f
+C283 flash_core_0/slice_1/comparator_0/a_n720_3060# flash_core_0/slice_1/slice_row_0/op 0.20366f
+C284 flash_core_0/outrow_0/nand2_4/a flash_core_0/outrow_0/nand2_7/a 0.02539f
+C285 flash_core_0/slice_5/th flash_core_0/outrow_0/buffer_10/in 0.25207f
+C286 clk uo_out[0] 0.11691f
+C287 flash_core_0/outrow_0/nand2_4/out uio_out[0] 0.05804f
+C288 flash_core_0/outrow_0/buffer_1/inv_1/in uio_out[0] 0.07077f
+C289 uio_out[4] flash_core_0/slice_4/th 0.05814f
+C290 uio_oe[2] gf180mcu_fd_sc_mcu7t5v0__tieh_2/a_125_24# 0.03849f
+C291 ua[0] flash_core_0/slice_3/comparator_0/a_n240_0# 0.14976f
+C292 flash_core_0/outrow_0/nand2_7/a flash_core_0/slice_6/th 0.04954f
+C293 flash_core_0/slice_2/slice_row_0/op flash_core_0/slice_1/th 0.09168f
+C294 flash_core_0/slice_4/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_4/slice_row_0/nand2_1/a 0.09008f
+C295 flash_core_0/slice_0/th uio_out[0] 0.0602f
+C296 flash_core_0/outrow_0/nand2_6/b flash_core_0/slice_3/th 0.04538f
+C297 VDPWR flash_core_0/slice_1/th 2.05241f
+C298 flash_core_0/slice_3/slice_row_0/nand2_1/b VDPWR 0.70337f
+C299 flash_core_0/slice_2/slice_row_0/nand2_0/a flash_core_0/slice_2/slice_row_0/buffer_1/inv_1/in 0.01146f
+C300 clk flash_core_0/outrow_0/inv_0/out 0.29452f
+C301 flash_core_0/slice_2/th flash_core_0/outrow_0/nand2_7/b 0.12621f
+C302 flash_core_0/outrow_0/buffer_4/inv_1/in flash_core_0/slice_6/th 0.01071f
+C303 flash_core_0/slice_2/slice_row_0/nand2_0/b VDPWR 0.68289f
+C304 flash_core_0/outrow_0/nand2_3/b flash_core_0/outrow_0/nand2_1/a_56_0# 0.02652f
+C305 flash_core_0/slice_5/th flash_core_0/slice_4/slice_row_0/nand2_0/a 0.01818f
+C306 ua[0] flash_core_0/slice_6/comparator_0/a_n240_0# 0.14976f
+C307 flash_core_0/slice_2/slice_row_0/nand2_1/a flash_core_0/slice_2/slice_row_0/nand2_0/b 0.67374f
+C308 ua[0] flash_core_0/slice_0/tap 1.28476f
+C309 flash_core_0/slice_6/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_6/slice_row_0/nand2_1/b 0.06851f
+C310 flash_core_0/slice_1/comparator_0/a_n52_n840# flash_core_0/slice_1/tap 0.25735f
+C311 flash_core_0/outrow_0/inv_0/out flash_core_0/slice_6/clk 0.59588f
+C312 flash_core_0/slice_6/th flash_core_0/outrow_0/buffer_5/inv_1/in 0.01071f
+C313 flash_core_0/slice_1/slice_row_0/nand2_1/a flash_core_0/slice_1/slice_row_0/on 0.02119f
+C314 flash_core_0/slice_4/slice_row_0/buffer_0/inv_1/in VDPWR 0.57409f
+C315 flash_core_0/slice_1/comparator_0/a_n240_0# flash_core_0/slice_1/comparator_0/a_n52_n840# 0.1493f
+C316 flash_core_0/slice_3/th flash_core_0/slice_1/th 0.24845f
+C317 flash_core_0/slice_2/comparator_0/a_n720_3060# flash_core_0/slice_2/tap 0.16548f
+C318 uio_oe[0] gf180mcu_fd_sc_mcu7t5v0__tieh_0/a_125_24# 0.03849f
+C319 flash_core_0/outrow_0/nand2_6/a flash_core_0/slice_4/th 0.42655f
+C320 flash_core_0/slice_3/comparator_0/a_n52_n840# flash_core_0/slice_3/comparator_0/a_n240_0# 0.1493f
+C321 flash_core_0/slice_6/slice_row_0/on VDPWR 1.66944f
+C322 flash_core_0/slice_0/slice_row_0/on flash_core_0/slice_6/clk 0.068f
+C323 flash_core_0/slice_3/tap flash_core_0/slice_3/comparator_0/a_n240_0# 0.40648f
+C324 VDPWR uio_out[6] 0.38278f
+C325 VDPWR uio_oe[1] 0.18222f
+C326 flash_core_0/slice_3/slice_row_0/on VDPWR 1.66944f
+C327 uio_oe[4] uio_oe[3] 0.11919f
+C328 VDPWR flash_core_0/slice_2/th 1.20988f
+C329 flash_core_0/slice_3/slice_row_0/op flash_core_0/slice_3/comparator_0/a_n240_0# 0.05382f
+C330 flash_core_0/slice_2/slice_row_0/nand2_1/a flash_core_0/slice_2/th 0.049f
+C331 flash_core_0/slice_0/slice_row_0/nand2_1/b flash_core_0/slice_0/slice_row_0/nand2_0/a 0.27083f
+C332 flash_core_0/slice_1/slice_row_0/nand2_1/a flash_core_0/slice_1/slice_row_0/nand2_0/a 0.31546f
+C333 flash_core_0/outrow_0/nand2_7/a flash_core_0/slice_5/th 0.34072f
+C334 flash_core_0/slice_1/slice_row_0/on flash_core_0/slice_1/slice_row_0/nand2_1/b 0.18487f
+C335 flash_core_0/outrow_0/buffer_0/inv_1/in VDPWR 0.47489f
+C336 uio_oe[3] gf180mcu_fd_sc_mcu7t5v0__tieh_3/a_125_24# 0.03849f
+C337 flash_core_0/slice_1/slice_row_0/nand2_0/b flash_core_0/slice_1/slice_row_0/nand2_1/a 0.67374f
+C338 uio_out[4] VDPWR 0.37978f
+C339 flash_core_0/slice_3/slice_row_0/op flash_core_0/slice_3/slice_row_0/nand2_0/a 0.1658f
+C340 flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_5/th 0.05254f
+C341 flash_core_0/slice_5/slice_row_0/buffer_2/inv_1/in VDPWR 0.47735f
+C342 flash_core_0/slice_1/comparator_0/a_n52_n840# flash_core_0/slice_6/clk 0.04651f
+C343 flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_5/th 0.0256f
+C344 flash_core_0/slice_5/slice_row_0/on flash_core_0/slice_5/th 0.05254f
+C345 flash_core_0/slice_3/th flash_core_0/slice_2/th 1.87606f
+C346 flash_core_0/outrow_0/inv_3/in flash_core_0/outrow_0/nand2_3/b 0.29866f
+C347 flash_core_0/outrow_0/buffer_5/inv_1/in flash_core_0/slice_5/th 0.01024f
+C348 uio_out[3] uio_out[1] 0.07795f
+C349 flash_core_0/slice_5/comparator_0/a_n52_n840# flash_core_0/slice_5/comparator_0/a_n240_0# 0.1493f
+C350 flash_core_0/slice_1/slice_row_0/nand2_0/a flash_core_0/slice_1/slice_row_0/nand2_1/b 0.27083f
+C351 flash_core_0/outrow_0/buffer_0/inv_1/in flash_core_0/slice_3/th 0.08982f
+C352 uio_out[2] flash_core_0/outrow_0/nand2_7/out 0.06449f
+C353 ua[0] flash_core_0/m1_n38_n14104# 0.36887f
+C354 flash_core_0/slice_1/slice_row_0/nand2_0/b flash_core_0/slice_1/slice_row_0/nand2_1/b 0.21413f
+C355 flash_core_0/outrow_0/buffer_10/in flash_core_0/slice_4/th 0.04586f
+C356 VDPWR flash_core_0/slice_6/comparator_0/a_n720_3060# 0.21903f
+C357 ua[0] flash_core_0/slice_1/tap 1.6396f
+C358 flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_6/clk 0.06563f
+C359 flash_core_0/outrow_0/nand2_6/a VDPWR 0.71634f
+C360 flash_core_0/slice_5/slice_row_0/on flash_core_0/slice_6/clk 0.06563f
+C361 flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_6/clk 0.11468f
+C362 flash_core_0/slice_3/comparator_0/a_n720_3060# VDPWR 0.21903f
+C363 flash_core_0/slice_1/comparator_0/a_n240_0# ua[0] 0.14976f
+C364 flash_core_0/slice_0/th flash_core_0/outrow_0/inv_3/in 0.05239f
+C365 flash_core_0/outrow_0/nand2_3/a flash_core_0/slice_1/th 0.09534f
+C366 flash_core_0/slice_2/comparator_0/a_n720_3060# flash_core_0/slice_2/slice_row_0/op 0.20366f
+C367 flash_core_0/slice_0/slice_row_0/on flash_core_0/slice_0/slice_row_0/op 0.63915f
+C368 flash_core_0/slice_6/slice_row_0/op flash_core_0/slice_6/comparator_0/a_n240_0# 0.05382f
+C369 flash_core_0/slice_6/tap flash_core_0/slice_6/comparator_0/a_n52_n840# 0.25735f
+C370 flash_core_0/slice_2/comparator_0/a_n720_3060# VDPWR 0.21903f
+C371 flash_core_0/slice_2/slice_row_0/nand2_1/a flash_core_0/slice_2/slice_row_0/nand2_0/a_56_0# 0.02691f
+C372 flash_core_0/slice_0/slice_row_0/nand2_0/b flash_core_0/slice_0/slice_row_0/nand2_1/a 0.67374f
+C373 flash_core_0/slice_0/th flash_core_0/slice_0/slice_row_0/nand2_1/a 0.04943f
+C374 flash_core_0/slice_5/comparator_0/a_n240_0# VDPWR 0.21614f
+C375 flash_core_0/slice_1/slice_row_0/op flash_core_0/slice_1/tap 0.01167f
+C376 flash_core_0/outrow_0/nand2_7/out uio_out[0] 0.06512f
+C377 flash_core_0/outrow_0/buffer_3/inv_1/in flash_core_0/slice_2/th 0.08972f
+C378 flash_core_0/slice_1/slice_row_0/nand2_0/a flash_core_0/slice_1/slice_row_0/buffer_0/inv_1/in 0.0679f
+C379 flash_core_0/outrow_0/nand2_6/a flash_core_0/slice_3/th 0.0485f
+C380 uio_out[3] uio_out[5] 0.07795f
+C381 flash_core_0/slice_5/slice_row_0/op flash_core_0/slice_5/comparator_0/a_n240_0# 0.05382f
+C382 flash_core_0/slice_2/comparator_0/a_n52_n840# ua[0] 0.18746f
+C383 uio_out[2] flash_core_0/slice_6/th 0.05491f
+C384 flash_core_0/slice_6/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_6/slice_row_0/nand2_0/a 0.0679f
+C385 flash_core_0/slice_5/comparator_0/a_n720_3060# flash_core_0/slice_6/clk 0.23314f
+C386 flash_core_0/slice_1/comparator_0/a_n240_0# flash_core_0/slice_1/slice_row_0/op 0.05382f
+C387 flash_core_0/slice_1/slice_row_0/nand2_1/a VDPWR 1.15043f
+C388 flash_core_0/slice_2/slice_row_0/nand2_0/b flash_core_0/slice_2/slice_row_0/on 0.23271f
+C389 uio_oe[5] uio_oe[6] 0.11919f
+C390 flash_core_0/slice_5/slice_row_0/nand2_0/a VDPWR 0.74045f
+C391 VDPWR flash_core_0/slice_6/slice_row_0/nand2_0/a 0.74045f
+C392 flash_core_0/slice_0/slice_row_0/on flash_core_0/slice_0/comparator_0/a_n720_3060# 0.07488f
+C393 flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_3/b 0.04989f
+C394 flash_core_0/slice_5/slice_row_0/nand2_0/a flash_core_0/slice_5/slice_row_0/op 0.1658f
+C395 uio_oe[5] gf180mcu_fd_sc_mcu7t5v0__tieh_5/a_125_24# 0.03849f
+C396 flash_core_0/slice_6/slice_row_0/nand2_0/b flash_core_0/slice_6/slice_row_0/nand2_1/a 0.67374f
+C397 flash_core_0/slice_5/slice_row_0/buffer_1/inv_1/in VDPWR 0.47695f
+C398 ua[0] flash_core_0/slice_6/clk 5.15326f
+C399 uo_out[0] VDPWR 0.38162f
+C400 VDPWR flash_core_0/slice_6/slice_row_0/buffer_2/inv_1/in 0.47761f
+C401 flash_core_0/slice_5/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_5/slice_row_0/op 0.10232f
+C402 flash_core_0/slice_4/slice_row_0/nand2_0/b flash_core_0/slice_4/slice_row_0/nand2_0/a 0.10018f
+C403 flash_core_0/slice_6/th flash_core_0/slice_6/slice_row_0/op 0.0155f
+C404 flash_core_0/slice_0/slice_row_0/buffer_2/inv_1/in VDPWR 0.47735f
+C405 flash_core_0/outrow_0/nand2_3/a flash_core_0/slice_2/th 0.04753f
+C406 flash_core_0/slice_6/th uio_out[0] 0.05554f
+C407 flash_core_0/outrow_0/nand2_7/a flash_core_0/slice_4/th 0.04409f
+C408 flash_core_0/outrow_0/buffer_9/inv_1/in VDPWR 0.47738f
+C409 flash_core_0/outrow_0/buffer_10/in VDPWR 0.87574f
+C410 flash_core_0/slice_1/slice_row_0/nand2_1/b VDPWR 0.70337f
+C411 flash_core_0/slice_4/comparator_0/a_n52_n840# flash_core_0/slice_6/clk 0.04651f
+C412 flash_core_0/outrow_0/inv_0/out VDPWR 1.29656f
+C413 flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_4/out 0.02318f
+C414 flash_core_0/slice_0/th flash_core_0/outrow_0/buffer_1/inv_1/in 0.08972f
+C415 flash_core_0/slice_3/slice_row_0/op flash_core_0/slice_5/th 0.0256f
+C416 flash_core_0/slice_5/slice_row_0/buffer_0/inv_1/in VDPWR 0.57409f
+C417 flash_core_0/slice_1/slice_row_0/op flash_core_0/slice_6/clk 0.11468f
+C418 flash_core_0/outrow_0/buffer_4/inv_1/in flash_core_0/slice_4/th 0.01029f
+C419 flash_core_0/outrow_0/nand2_4/out flash_core_0/outrow_0/nand2_5/b 0.35039f
+C420 flash_core_0/slice_5/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_5/slice_row_0/op 0.09217f
+C421 flash_core_0/slice_0/slice_row_0/on VDPWR 1.66944f
+C422 flash_core_0/slice_3/comparator_0/a_n52_n840# flash_core_0/slice_6/clk 0.04651f
+C423 flash_core_0/slice_1/slice_row_0/on ua[0] 0.01522f
+C424 flash_core_0/slice_3/tap flash_core_0/slice_6/clk 1.23794f
+C425 flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_5/b 0.07643f
+C426 uio_out[2] flash_core_0/slice_5/th 0.05071f
+C427 flash_core_0/outrow_0/nand2_2/b VDPWR 0.93736f
+C428 flash_core_0/outrow_0/buffer_5/inv_1/in flash_core_0/slice_4/th 0.08984f
+C429 flash_core_0/slice_3/th flash_core_0/outrow_0/buffer_10/in 0.72965f
+C430 VDPWR flash_core_0/slice_4/slice_row_0/nand2_0/a 0.74045f
+C431 flash_core_0/outrow_0/nand2_7/a flash_core_0/outrow_0/nand2_7/b 0.09718f
+C432 flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/slice_row_0/buffer_1/inv_1/in 0.07749f
+C433 uio_out[3] uio_out[6] 0.08193f
+C434 flash_core_0/slice_3/slice_row_0/op flash_core_0/slice_6/clk 0.11468f
+C435 VDPWR uio_oe[3] 0.18514f
+C436 flash_core_0/slice_3/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_3/slice_row_0/nand2_1/b 0.06851f
+C437 uio_out[2] clk 0.15577f
+C438 flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_4/slice_row_0/nand2_0/b 0.23271f
+C439 ua[0] flash_core_0/slice_2/tap 1.27876f
+C440 flash_core_0/slice_1/slice_row_0/buffer_0/inv_1/in VDPWR 0.57409f
+C441 flash_core_0/slice_1/slice_row_0/on flash_core_0/slice_1/slice_row_0/op 0.63915f
+C442 flash_core_0/outrow_0/nand2_2/b flash_core_0/slice_3/th 1.15989f
+C443 flash_core_0/outrow_0/nand2_4/out flash_core_0/outrow_0/buffer_8/inv_1/in 0.01017f
+C444 flash_core_0/slice_6/slice_row_0/op flash_core_0/slice_5/th 0.09168f
+C445 uo_out[1] uio_out[6] 0.08444f
+C446 flash_core_0/slice_5/th uio_out[0] 0.0515f
+C447 gf180mcu_fd_sc_mcu7t5v0__tieh_2/a_125_24# VDPWR 0.19742f
+C448 flash_core_0/outrow_0/nand2_4/out flash_core_0/outrow_0/inv_6/in 0.06152f
+C449 ua[0] flash_core_0/slice_0/slice_row_0/op 0.01054f
+C450 uio_out[3] uio_out[4] 3.57574f
+C451 flash_core_0/slice_0/th flash_core_0/outrow_0/inv_6/in 0.04829f
+C452 flash_core_0/outrow_0/nand2_7/a VDPWR 0.66635f
+C453 flash_core_0/outrow_0/nand2_4/a flash_core_0/outrow_0/nand2_2/a_56_0# 0.02652f
+C454 flash_core_0/slice_2/slice_row_0/nand2_0/a flash_core_0/slice_2/slice_row_0/nand2_0/b 0.10018f
+C455 clk uio_out[0] 1.55407f
+C456 gf180mcu_fd_sc_mcu7t5v0__tieh_1/a_125_24# uio_oe[1] 0.03849f
+C457 flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_3/slice_row_0/buffer_1/inv_1/in 0.07749f
+C458 flash_core_0/slice_1/slice_row_0/nand2_0/a flash_core_0/slice_1/slice_row_0/op 0.1658f
+C459 flash_core_0/slice_5/comparator_0/a_n720_3060# flash_core_0/slice_5/comparator_0/a_n52_n840# 0.13987f
+C460 flash_core_0/slice_2/comparator_0/a_n720_3060# flash_core_0/slice_2/slice_row_0/on 0.07488f
+C461 flash_core_0/slice_6/slice_row_0/op flash_core_0/slice_6/clk 0.11468f
+C462 flash_core_0/slice_4/slice_row_0/on VDPWR 1.66944f
+C463 flash_core_0/slice_2/comparator_0/a_n240_0# flash_core_0/slice_2/comparator_0/a_n720_3060# 0.31856f
+C464 flash_core_0/outrow_0/buffer_4/inv_1/in VDPWR 0.47738f
+C465 flash_core_0/slice_5/slice_row_0/on VDPWR 1.66944f
+C466 uio_out[1] uio_out[5] 0.07717f
+C467 flash_core_0/slice_4/slice_row_0/op VDPWR 1.93752f
+C468 flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/slice_row_0/nand2_1/b 0.18487f
+C469 flash_core_0/slice_1/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_2/slice_row_0/op 0.01017f
+C470 ua[0] flash_core_0/slice_5/comparator_0/a_n52_n840# 0.18746f
+C471 flash_core_0/slice_6/comparator_0/a_n52_n840# flash_core_0/slice_6/comparator_0/a_n240_0# 0.1493f
+C472 flash_core_0/slice_5/slice_row_0/on flash_core_0/slice_5/slice_row_0/op 0.63915f
+C473 ua[0] flash_core_0/slice_0/comparator_0/a_n720_3060# 0.43115f
+C474 flash_core_0/outrow_0/buffer_5/inv_1/in VDPWR 0.47738f
+C475 flash_core_0/slice_6/th flash_core_0/outrow_0/buffer_2/inv_1/in 0.01071f
+C476 flash_core_0/slice_1/slice_row_0/buffer_2/inv_1/in VDPWR 0.47735f
+C477 flash_core_0/outrow_0/nand2_7/a flash_core_0/slice_3/th 0.92374f
+C478 flash_core_0/slice_4/slice_row_0/nand2_1/a flash_core_0/slice_4/slice_row_0/nand2_0/a 0.31546f
+C479 gf180mcu_fd_sc_mcu7t5v0__tiel_2/a_124_24# VDPWR 0.30492f
+C480 gf180mcu_fd_sc_mcu7t5v0__tiel_0/a_124_24# VDPWR 0.29559f
+C481 flash_core_0/slice_0/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_0/slice_row_0/op 0.09217f
+C482 uo_out[5] gf180mcu_fd_sc_mcu7t5v0__tiel_2/a_124_24# 0.07424f
+C483 flash_core_0/slice_0/slice_row_0/on flash_core_0/slice_0/slice_row_0/nand2_1/b 0.18487f
+C484 flash_core_0/outrow_0/buffer_4/inv_1/in flash_core_0/slice_3/th 0.0898f
+C485 flash_core_0/slice_4/comparator_0/a_n720_3060# flash_core_0/slice_6/clk 0.23314f
+C486 gf180mcu_fd_sc_mcu7t5v0__tieh_0/a_125_24# VDPWR 0.19745f
+C487 flash_core_0/slice_0/slice_row_0/nand2_0/b flash_core_0/slice_0/slice_row_0/nand2_1/a_56_0# 0.02652f
+C488 flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_3/th 0.09168f
+C489 flash_core_0/slice_6/tap flash_core_0/slice_6/comparator_0/a_n240_0# 0.40648f
+C490 flash_core_0/slice_5/comparator_0/a_n720_3060# VDPWR 0.21903f
+C491 flash_core_0/slice_5/comparator_0/a_n720_3060# flash_core_0/slice_5/slice_row_0/op 0.20366f
+C492 uio_out[1] flash_core_0/slice_1/th 0.0549f
+C493 ua[0] flash_core_0/slice_2/slice_row_0/op 0.01054f
+C494 uio_oe[7] VDPWR 0.05883f
+C495 flash_core_0/slice_4/comparator_0/a_n240_0# flash_core_0/slice_6/clk 0.07274f
+C496 ua[0] VDPWR 0.49374f
+C497 uio_out[2] flash_core_0/slice_4/th 0.06092f
+C498 ua[0] flash_core_0/slice_5/slice_row_0/op 0.01054f
+C499 flash_core_0/outrow_0/nand2_3/b flash_core_0/outrow_0/nand2_4/a 0.08135f
+C500 flash_core_0/outrow_0/nand2_3/a flash_core_0/outrow_0/nand2_2/b 0.07704f
+C501 flash_core_0/outrow_0/nand2_4/out flash_core_0/outrow_0/nand2_7/out 0.21872f
+C502 flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_7/out 0.02316f
+C503 flash_core_0/slice_6/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_6/slice_row_0/nand2_0/a 0.01146f
+C504 flash_core_0/slice_2/slice_row_0/op flash_core_0/slice_2/slice_row_0/nand2_1/b 0.0551f
+C505 flash_core_0/slice_2/slice_row_0/nand2_1/b VDPWR 0.70337f
+C506 flash_core_0/slice_5/slice_row_0/nand2_0/b flash_core_0/slice_5/slice_row_0/nand2_1/a_56_0# 0.02652f
+C507 flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_4/slice_row_0/nand2_1/a 0.02119f
+C508 flash_core_0/slice_2/slice_row_0/nand2_1/a flash_core_0/slice_2/slice_row_0/nand2_1/b 0.12839f
+C509 flash_core_0/slice_1/slice_row_0/op VDPWR 1.93752f
+C510 uio_out[1] uio_out[6] 0.08158f
+C511 flash_core_0/outrow_0/nand2_4/a flash_core_0/outrow_0/nand2_4/out 0.48794f
+C512 flash_core_0/slice_6/th flash_core_0/slice_6/slice_row_0/nand2_1/a 0.06259f
+C513 flash_core_0/outrow_0/buffer_7/inv_1/in uio_out[6] 0.07077f
+C514 flash_core_0/slice_6/th flash_core_0/slice_6/slice_row_0/nand2_0/b 0.03313f
+C515 flash_core_0/slice_3/slice_row_0/nand2_0/b flash_core_0/slice_3/slice_row_0/nand2_0/a 0.10018f
+C516 flash_core_0/outrow_0/nand2_0/b VDPWR 0.66813f
+C517 uio_out[0] flash_core_0/slice_4/th 0.05139f
+C518 uio_out[3] flash_core_0/outrow_0/buffer_10/in 0.08055f
+C519 flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_4/a 0.05195f
+C520 flash_core_0/outrow_0/inv_3/in flash_core_0/slice_5/th 0.06099f
+C521 uo_out[1] uo_out[0] 2.20298f
+C522 flash_core_0/slice_3/tap VDPWR 0.015f
+C523 flash_core_0/slice_6/th flash_core_0/outrow_0/buffer_1/inv_1/in 0.01071f
+C524 flash_core_0/slice_0/comparator_0/a_n52_n840# ua[0] 0.18746f
+C525 VDPWR flash_core_0/slice_0/slice_row_0/buffer_0/inv_1/in 0.5716f
+C526 flash_core_0/outrow_0/nand2_4/out flash_core_0/slice_6/th 1.82956f
+C527 uio_out[1] flash_core_0/slice_2/th 0.18493f
+C528 flash_core_0/slice_0/th flash_core_0/slice_6/th 0.05012f
+C529 flash_core_0/outrow_0/nand2_4/a flash_core_0/outrow_0/nand2_5/b 0.25203f
+C530 flash_core_0/outrow_0/nand2_6/b flash_core_0/slice_1/th 0.06407f
+C531 uo_out[1] flash_core_0/outrow_0/buffer_9/inv_1/in 0.07077f
+C532 uo_out[1] flash_core_0/outrow_0/buffer_10/in 0.20523f
+C533 flash_core_0/slice_3/slice_row_0/op VDPWR 1.93752f
+C534 uio_out[4] uio_out[1] 0.07737f
+C535 flash_core_0/outrow_0/nand2_7/out flash_core_0/outrow_0/buffer_8/inv_1/in 0.08972f
+C536 flash_core_0/slice_5/slice_row_0/nand2_1/b VDPWR 0.70337f
+C537 flash_core_0/outrow_0/nand2_7/out flash_core_0/outrow_0/inv_6/in 0.01715f
+C538 ua[0] flash_core_0/m1_n198_n18188# 0.01631f
+C539 flash_core_0/slice_5/slice_row_0/nand2_1/b flash_core_0/slice_5/slice_row_0/op 0.0551f
+C540 flash_core_0/slice_6/slice_row_0/nand2_1/b flash_core_0/slice_6/slice_row_0/nand2_0/a 0.27083f
+C541 uo_out[2] flash_core_0/outrow_0/buffer_10/inv_1/in 0.07077f
+C542 uio_out[2] VDPWR 0.37964f
+C543 uio_out[5] uio_out[6] 4.18008f
+C544 gf180mcu_fd_sc_mcu7t5v0__tiel_6/a_124_24# VDPWR 0.30368f
+C545 flash_core_0/slice_5/slice_row_0/nand2_0/b flash_core_0/slice_5/th 0.07108f
+C546 flash_core_0/slice_0/comparator_0/a_n240_0# flash_core_0/slice_0/tap 0.40648f
+C547 flash_core_0/slice_6/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_6/slice_row_0/op 0.09217f
+C548 flash_core_0/slice_4/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_4/slice_row_0/nand2_1/b 0.06851f
+C549 flash_core_0/slice_6/th flash_core_0/outrow_0/buffer_8/inv_1/in 0.01071f
+C550 flash_core_0/slice_6/comparator_0/a_n52_n840# flash_core_0/slice_6/clk 0.04651f
+C551 flash_core_0/outrow_0/nand2_6/b flash_core_0/slice_2/th 0.04547f
+C552 flash_core_0/outrow_0/nand2_4/out flash_core_0/slice_5/th 0.08062f
+C553 uio_out[2] flash_core_0/slice_3/th 0.17094f
+C554 flash_core_0/slice_6/slice_row_0/op VDPWR 1.93752f
+C555 flash_core_0/slice_6/th flash_core_0/outrow_0/inv_6/in 0.15084f
+C556 uio_out[4] uio_out[5] 3.87564f
+C557 uio_oe[6] gf180mcu_fd_sc_mcu7t5v0__tieh_6/a_125_24# 0.03849f
+C558 flash_core_0/slice_0/th flash_core_0/slice_5/th 0.04857f
+C559 uio_out[0] VDPWR 0.36968f
+C560 uo_out[6] gf180mcu_fd_sc_mcu7t5v0__tiel_3/a_124_24# 0.07424f
+C561 flash_core_0/slice_4/slice_row_0/nand2_0/b flash_core_0/slice_4/slice_row_0/nand2_1/a_56_0# 0.02652f
+C562 flash_core_0/m1_24862_n14096# VDPWR 0.01203f
+C563 flash_core_0/slice_5/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_5/slice_row_0/nand2_1/a 0.09008f
+C564 flash_core_0/slice_6/tap flash_core_0/slice_6/clk 0.96075f
+C565 flash_core_0/outrow_0/nand2_5/b flash_core_0/slice_5/th 0.61017f
+C566 flash_core_0/slice_5/tap flash_core_0/slice_6/clk 1.23794f
+C567 flash_core_0/outrow_0/buffer_4/inv_1/in uio_out[3] 0.07077f
+C568 uo_out[4] VDPWR 0.06666f
+C569 flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_3/slice_row_0/nand2_1/b 0.18487f
+C570 flash_core_0/slice_6/th flash_core_0/outrow_0/buffer_10/inv_1/in 0.01071f
+C571 flash_core_0/slice_1/th flash_core_0/slice_2/th 0.07643f
+C572 ua[0] flash_core_0/slice_2/slice_row_0/on 0.01522f
+C573 flash_core_0/slice_1/slice_row_0/on flash_core_0/slice_1/slice_row_0/buffer_1/inv_1/in 0.07749f
+C574 uo_out[4] uo_out[5] 0.12941f
+C575 flash_core_0/slice_4/comparator_0/a_n720_3060# VDPWR 0.21903f
+C576 flash_core_0/slice_2/comparator_0/a_n240_0# ua[0] 0.14976f
+C577 flash_core_0/slice_3/slice_row_0/op flash_core_0/slice_3/slice_row_0/buffer_0/inv_1/in 0.09217f
+C578 flash_core_0/slice_3/th uio_out[0] 0.05193f
+C579 uo_out[7] uio_out[0] 0.02571f
+C580 flash_core_0/slice_3/slice_row_0/nand2_0/b flash_core_0/slice_5/th 0.06783f
+C581 flash_core_0/slice_2/slice_row_0/nand2_1/b flash_core_0/slice_2/slice_row_0/on 0.18487f
+C582 flash_core_0/slice_1/comparator_0/a_n720_3060# flash_core_0/slice_1/tap 0.16548f
+C583 uio_oe[4] gf180mcu_fd_sc_mcu7t5v0__tieh_4/a_125_24# 0.03849f
+C584 flash_core_0/outrow_0/nand2_3/a flash_core_0/outrow_0/nand2_0/b 0.24631f
+C585 uio_out[7] gf180mcu_fd_sc_mcu7t5v0__tiel_5/a_124_24# 0.07424f
+C586 VDPWR flash_core_0/slice_2/slice_row_0/buffer_2/inv_1/in 0.47735f
+C587 flash_core_0/slice_4/comparator_0/a_n240_0# VDPWR 0.21614f
+C588 flash_core_0/slice_2/slice_row_0/nand2_1/a flash_core_0/slice_2/slice_row_0/buffer_2/inv_1/in 0.09008f
+C589 flash_core_0/outrow_0/nand2_6/a flash_core_0/outrow_0/nand2_6/b 0.09976f
+C590 uio_out[2] flash_core_0/outrow_0/buffer_3/inv_1/in 0.07077f
+C591 flash_core_0/slice_1/comparator_0/a_n240_0# flash_core_0/slice_1/comparator_0/a_n720_3060# 0.31856f
+C592 flash_core_0/slice_1/slice_row_0/nand2_0/a flash_core_0/slice_1/slice_row_0/buffer_1/inv_1/in 0.01146f
+C593 uio_oe[5] uio_oe[4] 0.11919f
+C594 uio_out[1] flash_core_0/outrow_0/buffer_10/in 0.07369f
+C595 flash_core_0/slice_5/th flash_core_0/outrow_0/inv_6/in 0.04838f
+C596 flash_core_0/slice_2/slice_row_0/nand2_1/b flash_core_0/slice_2/slice_row_0/buffer_1/inv_1/in 0.06851f
+C597 uio_out[4] uio_out[6] 0.08251f
+C598 gf180mcu_fd_sc_mcu7t5v0__tiel_1/a_124_24# VDPWR 0.30492f
+C599 flash_core_0/outrow_0/nand2_7/out flash_core_0/slice_6/th 1.4724f
+C600 flash_core_0/outrow_0/nand2_6/a flash_core_0/slice_1/th 0.06803f
+C601 flash_core_0/outrow_0/nand2_6/a flash_core_0/outrow_0/nand2_5/a_56_0# 0.02652f
+C602 flash_core_0/slice_5/slice_row_0/nand2_0/a flash_core_0/slice_5/slice_row_0/nand2_1/a 0.31546f
+C603 flash_core_0/slice_1/comparator_0/a_n720_3060# flash_core_0/slice_6/clk 0.23314f
+C604 flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/comparator_0/a_n720_3060# 0.07488f
+C605 flash_core_0/outrow_0/buffer_2/inv_1/in VDPWR 0.47738f
+C606 flash_core_0/outrow_0/buffer_10/in uio_out[5] 0.08643f
+C607 flash_core_0/outrow_0/nand2_4/out flash_core_0/slice_4/th 0.14677f
+C608 flash_core_0/slice_1/slice_row_0/nand2_1/a flash_core_0/slice_1/th 0.08561f
+C609 flash_core_0/slice_0/comparator_0/a_n240_0# flash_core_0/slice_6/clk 0.07274f
+C610 flash_core_0/slice_0/slice_row_0/on flash_core_0/slice_0/slice_row_0/nand2_0/a 0.3295f
+C611 flash_core_0/slice_0/th flash_core_0/slice_4/th 0.04391f
+C612 uio_oe[6] VDPWR 0.18219f
+C613 flash_core_0/outrow_0/inv_3/in VDPWR 0.71388f
+C614 flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_3/comparator_0/a_n720_3060# 0.07488f
+C615 flash_core_0/slice_2/slice_row_0/op flash_core_0/slice_2/slice_row_0/buffer_0/inv_1/in 0.09217f
+C616 gf180mcu_fd_sc_mcu7t5v0__tieh_5/a_125_24# VDPWR 0.19742f
+C617 flash_core_0/outrow_0/nand2_6/a flash_core_0/slice_2/th 0.32533f
+C618 flash_core_0/slice_5/th flash_core_0/slice_3/slice_row_0/nand2_0/a 0.01818f
+C619 flash_core_0/slice_2/slice_row_0/buffer_0/inv_1/in VDPWR 0.57409f
+C620 flash_core_0/outrow_0/nand2_5/b flash_core_0/slice_4/th 0.05948f
+C621 flash_core_0/slice_5/comparator_0/a_n52_n840# flash_core_0/slice_5/tap 0.25735f
+C622 flash_core_0/outrow_0/nand2_7/out flash_core_0/outrow_0/nand2_7/a_56_0# 0.02652f
+C623 gf180mcu_fd_sc_mcu7t5v0__tiel_5/a_124_24# VDPWR 0.29562f
+C624 flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_4/tap 0.01252f
+C625 VDPWR flash_core_0/slice_0/slice_row_0/nand2_1/a 1.15043f
+C626 flash_core_0/slice_1/slice_row_0/on flash_core_0/slice_1/comparator_0/a_n720_3060# 0.07488f
+C627 flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_4/tap 0.01167f
+C628 flash_core_0/slice_1/slice_row_0/buffer_1/inv_1/in VDPWR 0.47695f
+C629 flash_core_0/outrow_0/nand2_7/out flash_core_0/slice_5/th 0.02847f
+C630 uio_out[2] uio_out[3] 3.27577f
+C631 flash_core_0/slice_6/clk flash_core_0/slice_3/comparator_0/a_n240_0# 0.07274f
+C632 flash_core_0/slice_3/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_3/slice_row_0/nand2_1/a 0.09008f
+C633 flash_core_0/outrow_0/nand2_4/out flash_core_0/outrow_0/nand2_7/b 0.07867f
+C634 clk uo_out[2] 0.11824f
+C635 flash_core_0/outrow_0/buffer_10/in flash_core_0/slice_1/th 0.12768f
+C636 flash_core_0/slice_2/slice_row_0/nand2_1/b flash_core_0/slice_2/slice_row_0/nand2_0/a 0.27083f
+C637 flash_core_0/outrow_0/inv_3/in flash_core_0/slice_3/th 0.16254f
+C638 flash_core_0/outrow_0/inv_0/out flash_core_0/slice_1/th 0.03165f
+C639 flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_7/b 0.0511f
+C640 flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/slice_row_0/nand2_0/a 0.3295f
+C641 flash_core_0/slice_3/slice_row_0/nand2_0/b flash_core_0/slice_3/slice_row_0/nand2_1/a 0.67374f
+C642 flash_core_0/outrow_0/nand2_3/b VDPWR 0.67403f
+C643 flash_core_0/slice_3/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_3/slice_row_0/op 0.10232f
+C644 flash_core_0/slice_0/slice_row_0/on flash_core_0/slice_1/th 0.04849f
+C645 flash_core_0/slice_6/comparator_0/a_n240_0# flash_core_0/slice_6/clk 0.07274f
+C646 flash_core_0/slice_5/slice_row_0/nand2_0/b VDPWR 0.68289f
+C647 uo_out[0] uio_out[6] 1.28048f
+C648 flash_core_0/slice_0/tap flash_core_0/slice_6/clk 1.44015f
+C649 flash_core_0/outrow_0/nand2_4/a flash_core_0/slice_5/th 0.02844f
+C650 flash_core_0/outrow_0/nand2_2/b flash_core_0/slice_1/th 0.14289f
+C651 flash_core_0/slice_6/tap VDPWR 0.02727f
+C652 flash_core_0/slice_6/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_6/slice_row_0/op 0.10232f
+C653 flash_core_0/slice_5/tap VDPWR 0.015f
+C654 uio_out[3] uio_out[0] 0.07358f
+C655 uo_out[3] gf180mcu_fd_sc_mcu7t5v0__tiel_0/a_124_24# 0.07424f
+C656 VDPWR flash_core_0/slice_6/slice_row_0/nand2_1/a 1.14931f
+C657 flash_core_0/outrow_0/inv_6/in flash_core_0/slice_4/th 0.04861f
+C658 VDPWR flash_core_0/slice_6/slice_row_0/nand2_0/b 0.68289f
+C659 flash_core_0/slice_5/tap flash_core_0/slice_5/slice_row_0/op 0.01167f
+C660 flash_core_0/slice_5/slice_row_0/nand2_1/a flash_core_0/slice_5/slice_row_0/nand2_0/a_56_0# 0.02691f
+C661 flash_core_0/slice_6/th flash_core_0/slice_5/th 0.30862f
+C662 flash_core_0/outrow_0/buffer_10/in uio_out[6] 0.08643f
+C663 ua[0] flash_core_0/slice_4/tap 1.27876f
+C664 flash_core_0/outrow_0/nand2_3/b flash_core_0/slice_3/th 0.13172f
+C665 flash_core_0/outrow_0/nand2_4/out VDPWR 0.74252f
+C666 flash_core_0/outrow_0/buffer_1/inv_1/in VDPWR 0.47738f
+C667 flash_core_0/slice_0/slice_row_0/nand2_0/b VDPWR 0.68289f
+C668 flash_core_0/outrow_0/nand2_6/b flash_core_0/outrow_0/nand2_7/a 0.04526f
+C669 flash_core_0/slice_0/th VDPWR 1.24257f
+C670 flash_core_0/outrow_0/buffer_10/in flash_core_0/slice_2/th 0.04188f
+C671 flash_core_0/slice_0/comparator_0/a_n240_0# flash_core_0/slice_0/slice_row_0/op 0.05382f
+C672 flash_core_0/outrow_0/nand2_5/b VDPWR 1.01452f
+C673 flash_core_0/slice_4/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_4/slice_row_0/nand2_0/a 0.0679f
+C674 flash_core_0/slice_5/slice_row_0/on flash_core_0/slice_5/slice_row_0/nand2_1/a 0.02119f
+C675 flash_core_0/slice_1/comparator_0/a_n240_0# flash_core_0/slice_1/tap 0.40648f
+C676 flash_core_0/slice_4/comparator_0/a_n52_n840# flash_core_0/slice_4/tap 0.25735f
+C677 flash_core_0/outrow_0/buffer_0/inv_1/in flash_core_0/outrow_0/buffer_10/in 0.07077f
+C678 flash_core_0/outrow_0/inv_6/in flash_core_0/outrow_0/nand2_7/b 0.39973f
+C679 VDPWR gf180mcu_fd_sc_mcu7t5v0__tieh_4/a_125_24# 0.19742f
+C680 uio_out[4] flash_core_0/outrow_0/buffer_10/in 0.08055f
+C681 flash_core_0/outrow_0/nand2_4/out flash_core_0/slice_3/th 0.0234f
+C682 flash_core_0/slice_3/slice_row_0/buffer_2/inv_1/in VDPWR 0.47735f
+C683 flash_core_0/m1_32022_n14104# VDPWR 0.12119f
+C684 flash_core_0/outrow_0/nand2_7/a flash_core_0/slice_1/th 0.0668f
+C685 flash_core_0/outrow_0/nand2_2/b flash_core_0/slice_2/th 0.40118f
+C686 flash_core_0/slice_0/th flash_core_0/slice_3/th 0.7516f
+C687 uio_oe[5] VDPWR 0.18222f
+C688 flash_core_0/slice_3/slice_row_0/nand2_0/b VDPWR 0.68289f
+C689 flash_core_0/slice_0/comparator_0/a_n240_0# flash_core_0/slice_0/comparator_0/a_n720_3060# 0.31856f
+C690 flash_core_0/outrow_0/nand2_5/b flash_core_0/slice_3/th 0.07704f
+C691 flash_core_0/slice_6/slice_row_0/op flash_core_0/slice_6/slice_row_0/nand2_1/b 0.0551f
+C692 flash_core_0/slice_0/slice_row_0/nand2_1/b flash_core_0/slice_0/slice_row_0/nand2_1/a 0.12839f
+C693 flash_core_0/outrow_0/inv_3/in flash_core_0/outrow_0/nand2_3/a 0.46745f
+C694 flash_core_0/outrow_0/buffer_8/inv_1/in VDPWR 0.47738f
+C695 flash_core_0/slice_3/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_3/th 0.07077f
+C696 flash_core_0/slice_3/slice_row_0/nand2_1/a flash_core_0/slice_3/slice_row_0/nand2_0/a 0.31546f
+C697 flash_core_0/slice_1/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_1/th 0.0716f
+C698 flash_core_0/slice_1/tap flash_core_0/slice_6/clk 1.23794f
+C699 flash_core_0/outrow_0/inv_6/in VDPWR 0.71864f
+C700 flash_core_0/slice_0/tap flash_core_0/slice_0/slice_row_0/op 0.01167f
+C701 flash_core_0/slice_1/comparator_0/a_n720_3060# VDPWR 0.21903f
+C702 VDPWR gf180mcu_fd_sc_mcu7t5v0__tiel_3/a_124_24# 0.30492f
+C703 flash_core_0/outrow_0/nand2_7/out flash_core_0/slice_4/th 0.02868f
+C704 flash_core_0/slice_4/slice_row_0/nand2_0/b flash_core_0/slice_4/slice_row_0/nand2_1/b 0.21413f
+C705 flash_core_0/slice_1/comparator_0/a_n240_0# flash_core_0/slice_6/clk 0.07274f
+C706 flash_core_0/slice_4/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_4/slice_row_0/op 0.09217f
+C707 uio_oe[0] uio_out[7] 0.11622f
+C708 flash_core_0/slice_0/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_0/slice_row_0/op 0.10232f
+C709 VDPWR flash_core_0/outrow_0/buffer_10/inv_1/in 0.47166f
+C710 flash_core_0/slice_5/slice_row_0/nand2_0/a flash_core_0/slice_5/slice_row_0/buffer_1/inv_1/in 0.01146f
+C711 flash_core_0/slice_0/comparator_0/a_n240_0# VDPWR 0.21614f
+C712 uio_out[2] uio_out[1] 2.97575f
+C713 flash_core_0/outrow_0/nand2_3/b flash_core_0/outrow_0/nand2_3/a 0.09563f
+C714 flash_core_0/slice_3/th flash_core_0/outrow_0/inv_6/in 0.05542f
+C715 flash_core_0/slice_0/slice_row_0/buffer_0/inv_1/in flash_core_0/slice_0/slice_row_0/nand2_0/a 0.0679f
+C716 flash_core_0/slice_0/tap flash_core_0/slice_0/comparator_0/a_n720_3060# 0.16548f
+C717 flash_core_0/outrow_0/buffer_6/inv_1/in flash_core_0/slice_6/th 0.02088f
+C718 flash_core_0/slice_2/comparator_0/a_n52_n840# flash_core_0/slice_6/clk 0.04651f
+C719 flash_core_0/slice_0/slice_row_0/nand2_0/b flash_core_0/slice_0/slice_row_0/nand2_1/b 0.21413f
+C720 flash_core_0/outrow_0/nand2_7/out flash_core_0/outrow_0/nand2_7/b 0.36692f
+C721 flash_core_0/slice_1/slice_row_0/on flash_core_0/slice_1/tap 0.01252f
+C722 flash_core_0/slice_1/slice_row_0/nand2_1/a flash_core_0/slice_1/slice_row_0/nand2_1/b 0.12839f
+C723 clk flash_core_0/slice_6/clk 0.14346f
+C724 flash_core_0/slice_6/th flash_core_0/slice_4/th 2.95861f
+C725 VDPWR flash_core_0/slice_4/slice_row_0/nand2_1/b 0.70337f
+C726 flash_core_0/slice_1/comparator_0/a_n240_0# flash_core_0/slice_1/slice_row_0/on 0.21542f
+C727 flash_core_0/slice_5/slice_row_0/nand2_0/a flash_core_0/slice_5/slice_row_0/buffer_0/inv_1/in 0.0679f
+C728 VDPWR flash_core_0/slice_3/comparator_0/a_n240_0# 0.21614f
+C729 uo_out[0] flash_core_0/outrow_0/buffer_10/in 0.08646f
+C730 flash_core_0/slice_4/slice_row_0/buffer_1/inv_1/in VDPWR 0.47695f
+C731 uio_out[1] uio_out[0] 2.66416f
+C732 flash_core_0/slice_0/th flash_core_0/outrow_0/nand2_3/a 0.82229f
+C733 uio_out[4] flash_core_0/outrow_0/buffer_5/inv_1/in 0.07077f
+C734 flash_core_0/slice_1/slice_row_0/op flash_core_0/slice_1/th 0.03058f
+C735 flash_core_0/slice_2/slice_row_0/nand2_1/b flash_core_0/slice_2/slice_row_0/nand2_0/b 0.21413f
+C736 flash_core_0/slice_0/comparator_0/a_n52_n840# flash_core_0/slice_0/comparator_0/a_n240_0# 0.1493f
+C737 flash_core_0/slice_6/slice_row_0/on ua[0] 0.01522f
+C738 flash_core_0/slice_3/slice_row_0/nand2_0/a VDPWR 0.74045f
+C739 flash_core_0/outrow_0/buffer_9/inv_1/in flash_core_0/outrow_0/buffer_10/in 0.0114f
+C740 uo_out[2] VDPWR 0.33076f
+C741 flash_core_0/outrow_0/nand2_0/b flash_core_0/slice_1/th 0.40207f
+C742 uio_out[2] uio_out[5] 0.07737f
+C743 flash_core_0/slice_5/slice_row_0/nand2_1/b flash_core_0/slice_5/slice_row_0/nand2_1/a 0.12839f
+C744 VDPWR flash_core_0/slice_6/comparator_0/a_n240_0# 0.21614f
+C745 flash_core_0/slice_4/comparator_0/a_n720_3060# flash_core_0/slice_4/tap 0.16548f
+C746 flash_core_0/slice_3/slice_row_0/on ua[0] 0.01522f
+C747 VDPWR flash_core_0/slice_0/tap 0.015f
+C748 flash_core_0/outrow_0/nand2_6/a flash_core_0/outrow_0/nand2_7/a 0.04838f
+C749 flash_core_0/slice_6/th flash_core_0/outrow_0/nand2_7/b 0.01219f
+C750 flash_core_0/outrow_0/nand2_7/out VDPWR 0.75847f
+C751 uo_out[4] uo_out[3] 0.12941f
+C752 flash_core_0/slice_4/comparator_0/a_n240_0# flash_core_0/slice_4/tap 0.40648f
+C753 flash_core_0/slice_1/slice_row_0/on flash_core_0/slice_6/clk 0.06563f
+C754 flash_core_0/slice_0/slice_row_0/buffer_1/inv_1/in VDPWR 0.47695f
+C755 flash_core_0/slice_3/slice_row_0/op flash_core_0/slice_3/slice_row_0/nand2_1/b 0.0551f
+C756 flash_core_0/outrow_0/buffer_6/inv_1/in flash_core_0/slice_5/th 0.08979f
+C757 flash_core_0/slice_2/comparator_0/a_n52_n840# flash_core_0/slice_2/tap 0.25735f
+C758 flash_core_0/slice_5/th flash_core_0/slice_4/th 1.87821f
+C759 uio_out[0] uio_out[5] 0.07324f
+C760 uio_oe[0] VDPWR 0.18301f
+C761 flash_core_0/slice_3/slice_row_0/nand2_1/a flash_core_0/slice_5/th 0.02767f
+C762 flash_core_0/outrow_0/nand2_7/out flash_core_0/slice_3/th 0.04851f
+C763 flash_core_0/outrow_0/nand2_4/a VDPWR 0.66904f
+C764 uio_out[3] flash_core_0/outrow_0/nand2_4/out 0.06031f
+C765 flash_core_0/outrow_0/nand2_6/a_56_0# flash_core_0/outrow_0/inv_6/in 0.02771f
+C766 flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_3/tap 0.01252f
+C767 flash_core_0/slice_2/slice_row_0/nand2_0/a flash_core_0/slice_2/slice_row_0/buffer_0/inv_1/in 0.0679f
+C768 flash_core_0/slice_2/tap flash_core_0/slice_6/clk 1.25114f
+C769 flash_core_0/slice_0/comparator_0/a_n52_n840# flash_core_0/slice_0/tap 0.25735f
+C770 flash_core_0/slice_6/th VDPWR 1.59137f
+C771 uo_out[6] VDPWR 0.06666f
+C772 flash_core_0/slice_5/slice_row_0/on flash_core_0/slice_5/comparator_0/a_n240_0# 0.21542f
+C773 flash_core_0/slice_4/slice_row_0/nand2_1/a flash_core_0/slice_4/slice_row_0/nand2_1/b 0.12839f
+C774 uo_out[5] uo_out[6] 0.12941f
+C775 uio_oe[2] VDPWR 0.18222f
+C776 uo_out[1] flash_core_0/outrow_0/nand2_4/out 0.06342f
+C777 flash_core_0/slice_3/slice_row_0/on flash_core_0/slice_3/slice_row_0/op 0.63915f
+C778 ua[0] flash_core_0/slice_6/comparator_0/a_n720_3060# 0.43115f
+C779 flash_core_0/slice_5/slice_row_0/nand2_0/a flash_core_0/slice_5/slice_row_0/on 0.3295f
+C780 flash_core_0/outrow_0/nand2_4/a flash_core_0/slice_3/th 0.05601f
+C781 flash_core_0/slice_5/th flash_core_0/slice_4/slice_row_0/nand2_0/b 0.06783f
+C782 flash_core_0/slice_1/slice_row_0/nand2_1/a flash_core_0/slice_1/slice_row_0/buffer_2/inv_1/in 0.09008f
+C783 flash_core_0/slice_6/clk flash_core_0/slice_0/slice_row_0/op 0.172f
+C784 flash_core_0/slice_5/th flash_core_0/outrow_0/nand2_7/b 0.05123f
+C785 flash_core_0/slice_3/slice_row_0/op flash_core_0/slice_2/th 0.09168f
+C786 flash_core_0/slice_5/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_5/slice_row_0/on 0.07749f
+C787 flash_core_0/slice_3/comparator_0/a_n720_3060# ua[0] 0.43115f
+C788 uio_out[0] flash_core_0/slice_1/th 0.18094f
+C789 flash_core_0/slice_3/slice_row_0/nand2_1/a flash_core_0/slice_3/slice_row_0/nand2_0/a_56_0# 0.02691f
+C790 flash_core_0/slice_6/th flash_core_0/slice_3/th 0.057f
+C791 uio_out[2] uio_out[6] 0.08172f
+C792 flash_core_0/slice_3/slice_row_0/nand2_0/a flash_core_0/slice_3/slice_row_0/buffer_0/inv_1/in 0.0679f
+C793 flash_core_0/slice_5/comparator_0/a_n720_3060# flash_core_0/slice_5/comparator_0/a_n240_0# 0.31856f
+C794 uo_out[6] uo_out[7] 0.12941f
+C795 flash_core_0/slice_2/comparator_0/a_n720_3060# ua[0] 0.43115f
+C796 flash_core_0/slice_0/slice_row_0/nand2_0/a_56_0# flash_core_0/slice_0/slice_row_0/nand2_1/a 0.02691f
+C797 VDPWR flash_core_0/slice_1/tap 0.015f
+C798 uio_out[2] flash_core_0/slice_2/th 0.05856f
+C799 flash_core_0/slice_6/slice_row_0/nand2_1/a flash_core_0/slice_6/slice_row_0/nand2_1/b 0.12839f
+C800 flash_core_0/outrow_0/buffer_2/inv_1/in uio_out[1] 0.07077f
+C801 flash_core_0/slice_6/slice_row_0/nand2_0/b flash_core_0/slice_6/slice_row_0/nand2_1/b 0.21413f
+C802 ua[0] flash_core_0/slice_5/comparator_0/a_n240_0# 0.14976f
+C803 flash_core_0/slice_1/slice_row_0/nand2_0/a flash_core_0/slice_1/slice_row_0/on 0.3295f
+C804 flash_core_0/slice_4/slice_row_0/nand2_0/a_56_0# flash_core_0/slice_4/slice_row_0/nand2_1/a 0.02691f
+C805 flash_core_0/slice_1/comparator_0/a_n240_0# VDPWR 0.21614f
+C806 flash_core_0/slice_1/slice_row_0/nand2_1/a flash_core_0/slice_1/slice_row_0/nand2_0/a_56_0# 0.02691f
+C807 flash_core_0/slice_5/comparator_0/a_n52_n840# flash_core_0/slice_6/clk 0.04651f
+C808 flash_core_0/slice_6/clk flash_core_0/slice_0/comparator_0/a_n720_3060# 0.23323f
+C809 flash_core_0/slice_6/slice_row_0/on flash_core_0/slice_6/slice_row_0/op 0.63915f
+C810 uio_out[2] uio_out[4] 0.07795f
+C811 flash_core_0/slice_1/slice_row_0/nand2_0/b flash_core_0/slice_1/slice_row_0/on 0.23271f
+C812 flash_core_0/slice_2/slice_row_0/op flash_core_0/slice_5/th 0.0256f
+C813 flash_core_0/slice_3/comparator_0/a_n720_3060# flash_core_0/slice_3/comparator_0/a_n52_n840# 0.13987f
+C814 flash_core_0/slice_5/th VDPWR 1.25833f
+C815 uio_out[0] uio_out[6] 0.07767f
+C816 flash_core_0/slice_2/slice_row_0/nand2_1/a flash_core_0/slice_5/th 0.02766f
+C817 flash_core_0/slice_3/comparator_0/a_n720_3060# flash_core_0/slice_3/tap 0.16548f
+C818 flash_core_0/slice_5/th flash_core_0/slice_5/slice_row_0/op 0.0256f
+C819 flash_core_0/slice_1/slice_row_0/nand2_0/b flash_core_0/slice_1/slice_row_0/nand2_1/a_56_0# 0.02652f
+C820 flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_4/slice_row_0/nand2_0/a 0.3295f
+C821 flash_core_0/slice_0/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_0/slice_row_0/nand2_1/b 0.06851f
+C822 flash_core_0/slice_4/slice_row_0/op flash_core_0/slice_4/slice_row_0/nand2_0/a 0.1658f
+C823 uio_out[0] flash_core_0/slice_2/th 0.06208f
+C824 clk VDPWR 0.61153f
+C825 uio_oe[4] VDPWR 0.18222f
+C826 flash_core_0/slice_6/th flash_core_0/outrow_0/buffer_3/inv_1/in 0.01071f
+C827 flash_core_0/slice_3/comparator_0/a_n720_3060# flash_core_0/slice_3/slice_row_0/op 0.20366f
+C828 flash_core_0/slice_1/slice_row_0/nand2_0/b flash_core_0/slice_1/slice_row_0/nand2_0/a 0.10018f
+C829 flash_core_0/slice_2/slice_row_0/op flash_core_0/slice_6/clk 0.11468f
+C830 flash_core_0/slice_5/th flash_core_0/slice_3/th 3.80341f
+C831 uio_out[4] uio_out[0] 0.07338f
+C832 flash_core_0/slice_5/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_6/slice_row_0/op 0.01017f
+C833 VDPWR flash_core_0/slice_6/clk 11.66216f
+C834 flash_core_0/slice_5/slice_row_0/op flash_core_0/slice_6/clk 0.11468f
+C835 VDPWR gf180mcu_fd_sc_mcu7t5v0__tiel_4/a_124_24# 0.30449f
+C836 VDPWR gf180mcu_fd_sc_mcu7t5v0__tieh_3/a_125_24# 0.19742f
+C837 flash_core_0/slice_0/slice_row_0/on ua[0] 0.01522f
+C838 flash_core_0/outrow_0/nand2_4/a flash_core_0/outrow_0/nand2_3/a 0.02701f
+C839 flash_core_0/slice_1/slice_row_0/op flash_core_0/slice_0/slice_row_0/buffer_2/inv_1/in 0.01017f
+C840 flash_core_0/slice_0/slice_row_0/nand2_0/a flash_core_0/slice_0/slice_row_0/nand2_1/a 0.31546f
+C841 flash_core_0/slice_2/slice_row_0/buffer_2/inv_1/in flash_core_0/slice_2/th 0.07077f
+C842 flash_core_0/slice_6/slice_row_0/op flash_core_0/slice_6/comparator_0/a_n720_3060# 0.20366f
+C843 flash_core_0/slice_1/slice_row_0/nand2_1/b flash_core_0/slice_1/slice_row_0/op 0.0551f
+C844 flash_core_0/outrow_0/nand2_4/out uio_out[1] 0.05741f
+C845 flash_core_0/outrow_0/buffer_2/inv_1/in flash_core_0/slice_1/th 0.08972f
+C846 flash_core_0/slice_5/slice_row_0/nand2_0/a flash_core_0/slice_5/slice_row_0/nand2_1/b 0.27083f
+C847 flash_core_0/slice_4/slice_row_0/on flash_core_0/slice_4/slice_row_0/op 0.63915f
+C848 VDPWR gf180mcu_fd_sc_mcu7t5v0__tieh_6/a_125_24# 0.19739f
+C849 uo_out[7] gf180mcu_fd_sc_mcu7t5v0__tiel_4/a_124_24# 0.07424f
+C850 flash_core_0/slice_5/th flash_core_0/slice_4/slice_row_0/nand2_1/a 0.02766f
+C851 flash_core_0/slice_1/slice_row_0/on VDPWR 1.66944f
+C852 uio_out[3] flash_core_0/outrow_0/nand2_7/out 0.06449f
+C853 flash_core_0/slice_0/comparator_0/a_n52_n840# flash_core_0/slice_6/clk 0.04651f
+C854 flash_core_0/slice_4/th flash_core_0/outrow_0/nand2_7/b 0.05164f
+C855 flash_core_0/slice_5/slice_row_0/buffer_1/inv_1/in flash_core_0/slice_5/slice_row_0/nand2_1/b 0.06851f
+C856 flash_core_0/slice_0/slice_row_0/op flash_core_0/slice_0/comparator_0/a_n720_3060# 0.20366f
+C857 uo_out[1] uo_out[2] 2.50714f
+C858 flash_core_0/slice_1/comparator_0/a_n52_n840# ua[0] 0.18746f
+C859 flash_core_0/outrow_0/inv_3/in flash_core_0/slice_1/th 0.06899f
+C860 ua[1] VGND 0.24419f
+C861 ua[2] VGND 0.24419f
+C862 ua[3] VGND 0.24419f
+C863 ua[4] VGND 0.24419f
+C864 ua[5] VGND 0.24803f
+C865 ua[6] VGND 0.24803f
+C866 ua[7] VGND 0.24803f
+C867 ena VGND 0.06193f
+C868 rst_n VGND 0.04839f
+C869 ui_in[0] VGND 0.04343f
+C870 ui_in[1] VGND 0.04839f
+C871 ui_in[2] VGND 0.04839f
+C872 ui_in[3] VGND 0.04839f
+C873 ui_in[4] VGND 0.04839f
+C874 ui_in[5] VGND 0.04839f
+C875 ui_in[6] VGND 0.04839f
+C876 ui_in[7] VGND 0.04839f
+C877 uio_in[0] VGND 0.04839f
+C878 uio_in[1] VGND 0.04839f
+C879 uio_in[2] VGND 0.04839f
+C880 uio_in[3] VGND 0.04839f
+C881 uio_in[4] VGND 0.04839f
+C882 uio_in[5] VGND 0.04839f
+C883 uio_in[6] VGND 0.04839f
+C884 uio_in[7] VGND 0.04839f
+C885 uo_out[7] VGND 0.90011f
+C886 gf180mcu_fd_sc_mcu7t5v0__tiel_4/a_124_24# VGND 0.29973f
+C887 uo_out[6] VGND 0.92278f
+C888 gf180mcu_fd_sc_mcu7t5v0__tiel_3/a_124_24# VGND 0.29257f
+C889 uo_out[5] VGND 0.92278f
+C890 gf180mcu_fd_sc_mcu7t5v0__tiel_2/a_124_24# VGND 0.29257f
+C891 uo_out[4] VGND 0.92278f
+C892 gf180mcu_fd_sc_mcu7t5v0__tiel_1/a_124_24# VGND 0.29257f
+C893 uo_out[3] VGND 0.94687f
+C894 gf180mcu_fd_sc_mcu7t5v0__tiel_0/a_124_24# VGND 0.29117f
+C895 uio_oe[6] VGND 0.76731f
+C896 gf180mcu_fd_sc_mcu7t5v0__tieh_6/a_125_24# VGND 0.36615f
+C897 uio_oe[5] VGND 0.76008f
+C898 gf180mcu_fd_sc_mcu7t5v0__tieh_5/a_125_24# VGND 0.36615f
+C899 uio_oe[4] VGND 0.76008f
+C900 gf180mcu_fd_sc_mcu7t5v0__tieh_4/a_125_24# VGND 0.36615f
+C901 uio_oe[3] VGND 0.74658f
+C902 gf180mcu_fd_sc_mcu7t5v0__tieh_3/a_125_24# VGND 0.36615f
+C903 uio_oe[2] VGND 0.76008f
+C904 gf180mcu_fd_sc_mcu7t5v0__tieh_2/a_125_24# VGND 0.36615f
+C905 uio_oe[1] VGND 0.76008f
+C906 gf180mcu_fd_sc_mcu7t5v0__tieh_1/a_125_24# VGND 0.36615f
+C907 uio_oe[7] VGND 1.30348f
+C908 gf180mcu_fd_sc_mcu7t5v0__tiel_6/a_124_24# VGND 0.29182f
+C909 uio_oe[0] VGND 0.76722f
+C910 gf180mcu_fd_sc_mcu7t5v0__tieh_0/a_125_24# VGND 0.36615f
+C911 flash_core_0/slice_3/tap VGND 14.52398f
+C912 flash_core_0/slice_2/tap VGND 13.73566f
+C913 flash_core_0/slice_1/tap VGND 14.52398f
+C914 flash_core_0/slice_0/tap VGND 13.83966f
+C915 flash_core_0/slice_6/comparator_0/a_n52_n840# VGND 0.35099f
+C916 flash_core_0/slice_6/comparator_0/a_n240_0# VGND 1.07018f
+C917 flash_core_0/slice_6/comparator_0/a_n720_3060# VGND 0.98508f
+C918 flash_core_0/slice_6/slice_row_0/nand2_1/a_56_0# VGND 0.02379f
+C919 flash_core_0/slice_6/slice_row_0/nand2_1/a VGND 1.1071f
+C920 flash_core_0/slice_6/slice_row_0/nand2_0/b VGND 0.78746f
+C921 flash_core_0/slice_6/slice_row_0/nand2_0/a_56_0# VGND 0.02379f
+C922 flash_core_0/slice_6/slice_row_0/buffer_2/inv_1/in VGND 0.41995f
+C923 flash_core_0/slice_6/slice_row_0/nand2_1/b VGND 0.60686f
+C924 flash_core_0/slice_6/slice_row_0/buffer_1/inv_1/in VGND 0.42105f
+C925 flash_core_0/slice_6/slice_row_0/on VGND 1.48982f
+C926 flash_core_0/slice_6/slice_row_0/nand2_0/a VGND 0.6957f
+C927 flash_core_0/slice_6/slice_row_0/buffer_0/inv_1/in VGND 0.42052f
+C928 flash_core_0/slice_6/slice_row_0/op VGND 1.46009f
+C929 flash_core_0/slice_5/comparator_0/a_n52_n840# VGND 0.35099f
+C930 flash_core_0/slice_5/comparator_0/a_n240_0# VGND 1.07018f
+C931 flash_core_0/slice_5/comparator_0/a_n720_3060# VGND 0.98508f
+C932 flash_core_0/slice_5/slice_row_0/nand2_1/a_56_0# VGND 0.02379f
+C933 flash_core_0/slice_5/slice_row_0/nand2_1/a VGND 1.1071f
+C934 flash_core_0/slice_5/slice_row_0/nand2_0/b VGND 0.78746f
+C935 flash_core_0/slice_5/slice_row_0/nand2_0/a_56_0# VGND 0.02379f
+C936 flash_core_0/slice_5/slice_row_0/buffer_2/inv_1/in VGND 0.42052f
+C937 flash_core_0/slice_5/slice_row_0/nand2_1/b VGND 0.60686f
+C938 flash_core_0/slice_5/slice_row_0/buffer_1/inv_1/in VGND 0.42105f
+C939 flash_core_0/slice_5/slice_row_0/on VGND 1.48982f
+C940 flash_core_0/slice_5/slice_row_0/nand2_0/a VGND 0.6957f
+C941 flash_core_0/slice_5/slice_row_0/buffer_0/inv_1/in VGND 0.42052f
+C942 flash_core_0/slice_5/slice_row_0/op VGND 1.46009f
+C943 flash_core_0/slice_4/comparator_0/a_n52_n840# VGND 0.35099f
+C944 flash_core_0/slice_4/comparator_0/a_n240_0# VGND 1.07018f
+C945 flash_core_0/slice_4/comparator_0/a_n720_3060# VGND 0.98508f
+C946 flash_core_0/slice_4/slice_row_0/nand2_1/a_56_0# VGND 0.02379f
+C947 flash_core_0/slice_4/slice_row_0/nand2_1/a VGND 1.10833f
+C948 flash_core_0/slice_4/slice_row_0/nand2_0/b VGND 0.7889f
+C949 flash_core_0/slice_4/slice_row_0/nand2_0/a_56_0# VGND 0.02379f
+C950 flash_core_0/slice_4/slice_row_0/buffer_2/inv_1/in VGND 0.42052f
+C951 flash_core_0/slice_4/slice_row_0/nand2_1/b VGND 0.60686f
+C952 flash_core_0/slice_4/slice_row_0/buffer_1/inv_1/in VGND 0.42105f
+C953 flash_core_0/slice_4/slice_row_0/on VGND 1.49081f
+C954 flash_core_0/slice_4/slice_row_0/nand2_0/a VGND 0.69631f
+C955 flash_core_0/slice_4/slice_row_0/buffer_0/inv_1/in VGND 0.42052f
+C956 flash_core_0/slice_4/slice_row_0/op VGND 1.46009f
+C957 flash_core_0/slice_3/comparator_0/a_n52_n840# VGND 0.35099f
+C958 flash_core_0/slice_3/comparator_0/a_n240_0# VGND 1.07018f
+C959 flash_core_0/slice_3/comparator_0/a_n720_3060# VGND 0.98508f
+C960 flash_core_0/slice_3/slice_row_0/nand2_1/a_56_0# VGND 0.02379f
+C961 flash_core_0/slice_3/slice_row_0/nand2_1/a VGND 1.10839f
+C962 flash_core_0/slice_3/slice_row_0/nand2_0/b VGND 0.78894f
+C963 flash_core_0/slice_3/slice_row_0/nand2_0/a_56_0# VGND 0.02379f
+C964 flash_core_0/slice_3/slice_row_0/buffer_2/inv_1/in VGND 0.42052f
+C965 flash_core_0/slice_3/slice_row_0/nand2_1/b VGND 0.60686f
+C966 flash_core_0/slice_3/slice_row_0/buffer_1/inv_1/in VGND 0.42105f
+C967 flash_core_0/slice_3/slice_row_0/on VGND 1.49083f
+C968 flash_core_0/slice_3/slice_row_0/nand2_0/a VGND 0.69631f
+C969 flash_core_0/slice_3/slice_row_0/buffer_0/inv_1/in VGND 0.42052f
+C970 flash_core_0/slice_3/slice_row_0/op VGND 1.46009f
+C971 flash_core_0/slice_2/comparator_0/a_n52_n840# VGND 0.35099f
+C972 flash_core_0/slice_2/comparator_0/a_n240_0# VGND 1.07018f
+C973 flash_core_0/slice_2/comparator_0/a_n720_3060# VGND 0.98508f
+C974 flash_core_0/slice_2/slice_row_0/nand2_1/a_56_0# VGND 0.02379f
+C975 flash_core_0/slice_2/slice_row_0/nand2_1/a VGND 1.10841f
+C976 flash_core_0/slice_2/slice_row_0/nand2_0/b VGND 0.78877f
+C977 flash_core_0/slice_2/slice_row_0/nand2_0/a_56_0# VGND 0.02379f
+C978 flash_core_0/slice_2/slice_row_0/buffer_2/inv_1/in VGND 0.42052f
+C979 flash_core_0/slice_2/slice_row_0/nand2_1/b VGND 0.60686f
+C980 flash_core_0/slice_2/slice_row_0/buffer_1/inv_1/in VGND 0.42105f
+C981 flash_core_0/slice_2/slice_row_0/on VGND 1.49078f
+C982 flash_core_0/slice_2/slice_row_0/nand2_0/a VGND 0.69631f
+C983 flash_core_0/slice_2/slice_row_0/buffer_0/inv_1/in VGND 0.42052f
+C984 flash_core_0/slice_2/slice_row_0/op VGND 1.46009f
+C985 flash_core_0/slice_1/comparator_0/a_n52_n840# VGND 0.35099f
+C986 flash_core_0/slice_1/comparator_0/a_n240_0# VGND 1.07018f
+C987 flash_core_0/slice_1/comparator_0/a_n720_3060# VGND 0.98508f
+C988 VDPWR VGND 0.27703p
+C989 flash_core_0/slice_1/slice_row_0/nand2_1/a_56_0# VGND 0.02379f
+C990 flash_core_0/slice_1/slice_row_0/nand2_1/a VGND 1.10833f
+C991 flash_core_0/slice_1/slice_row_0/nand2_0/b VGND 0.78877f
+C992 flash_core_0/slice_1/slice_row_0/nand2_0/a_56_0# VGND 0.02379f
+C993 flash_core_0/slice_1/slice_row_0/buffer_2/inv_1/in VGND 0.42052f
+C994 flash_core_0/slice_1/slice_row_0/nand2_1/b VGND 0.60686f
+C995 flash_core_0/slice_1/slice_row_0/buffer_1/inv_1/in VGND 0.42105f
+C996 flash_core_0/slice_1/slice_row_0/on VGND 1.49083f
+C997 flash_core_0/slice_1/slice_row_0/nand2_0/a VGND 0.69631f
+C998 flash_core_0/slice_1/slice_row_0/buffer_0/inv_1/in VGND 0.42052f
+C999 flash_core_0/slice_1/slice_row_0/op VGND 1.46009f
+C1000 ua[0] VGND 0.10852p
+C1001 flash_core_0/slice_6/clk VGND 32.91803f
+C1002 flash_core_0/slice_0/comparator_0/a_n52_n840# VGND 0.35099f
+C1003 flash_core_0/slice_0/comparator_0/a_n240_0# VGND 1.07018f
+C1004 flash_core_0/slice_0/comparator_0/a_n720_3060# VGND 0.98508f
+C1005 flash_core_0/slice_0/slice_row_0/nand2_1/a_56_0# VGND 0.02379f
+C1006 flash_core_0/slice_0/slice_row_0/nand2_1/a VGND 1.10836f
+C1007 flash_core_0/slice_0/slice_row_0/nand2_0/b VGND 0.789f
+C1008 flash_core_0/slice_0/slice_row_0/nand2_0/a_56_0# VGND 0.02379f
+C1009 flash_core_0/slice_0/slice_row_0/buffer_2/inv_1/in VGND 0.42052f
+C1010 flash_core_0/slice_0/slice_row_0/nand2_1/b VGND 0.60686f
+C1011 flash_core_0/slice_0/slice_row_0/buffer_1/inv_1/in VGND 0.42105f
+C1012 flash_core_0/slice_0/slice_row_0/on VGND 1.49167f
+C1013 flash_core_0/slice_0/slice_row_0/nand2_0/a VGND 0.69656f
+C1014 flash_core_0/slice_0/slice_row_0/buffer_0/inv_1/in VGND 0.42794f
+C1015 flash_core_0/slice_0/slice_row_0/op VGND 1.47232f
+C1016 flash_core_0/outrow_0/nand2_6/a VGND 0.67696f
+C1017 flash_core_0/outrow_0/nand2_5/a_56_0# VGND 0.02379f
+C1018 flash_core_0/outrow_0/nand2_4/a_56_0# VGND 0.02379f
+C1019 flash_core_0/outrow_0/inv_3/in VGND 0.71806f
+C1020 flash_core_0/outrow_0/nand2_3/a_56_0# VGND 0.02379f
+C1021 flash_core_0/outrow_0/nand2_3/b VGND 0.81155f
+C1022 flash_core_0/outrow_0/nand2_1/a_56_0# VGND 0.02379f
+C1023 flash_core_0/outrow_0/nand2_4/a VGND 0.9837f
+C1024 flash_core_0/outrow_0/nand2_2/a_56_0# VGND 0.02379f
+C1025 flash_core_0/outrow_0/nand2_3/a VGND 0.73534f
+C1026 flash_core_0/outrow_0/nand2_0/a_56_0# VGND 0.02379f
+C1027 flash_core_0/outrow_0/nand2_7/b VGND 0.71315f
+C1028 flash_core_0/outrow_0/nand2_6/b VGND 0.78699f
+C1029 uo_out[1] VGND 6.57142f
+C1030 flash_core_0/outrow_0/buffer_9/inv_1/in VGND 0.42052f
+C1031 flash_core_0/outrow_0/nand2_4/out VGND 2.23245f
+C1032 flash_core_0/outrow_0/nand2_5/b VGND 1.11626f
+C1033 uo_out[0] VGND 8.22542f
+C1034 flash_core_0/outrow_0/buffer_8/inv_1/in VGND 0.42052f
+C1035 flash_core_0/outrow_0/nand2_7/out VGND 2.85304f
+C1036 flash_core_0/outrow_0/nand2_7/a VGND 0.64984f
+C1037 uio_out[6] VGND 11.06041f
+C1038 flash_core_0/outrow_0/buffer_7/inv_1/in VGND 0.42052f
+C1039 flash_core_0/slice_6/th VGND 3.98335f
+C1040 uo_out[2] VGND 10.06139f
+C1041 flash_core_0/outrow_0/buffer_10/inv_1/in VGND 0.41995f
+C1042 flash_core_0/outrow_0/nand2_2/b VGND 1.08435f
+C1043 uio_out[5] VGND 7.85588f
+C1044 flash_core_0/outrow_0/buffer_6/inv_1/in VGND 0.42052f
+C1045 flash_core_0/slice_5/th VGND 2.31218f
+C1046 flash_core_0/outrow_0/nand2_0/b VGND 0.6787f
+C1047 flash_core_0/slice_1/th VGND 3.04958f
+C1048 uio_out[4] VGND 7.60733f
+C1049 flash_core_0/outrow_0/buffer_5/inv_1/in VGND 0.42052f
+C1050 flash_core_0/slice_4/th VGND 2.48452f
+C1051 clk VGND 20.02641f
+C1052 uio_out[3] VGND 7.40494f
+C1053 flash_core_0/outrow_0/buffer_4/inv_1/in VGND 0.42052f
+C1054 uio_out[2] VGND 7.19779f
+C1055 flash_core_0/outrow_0/buffer_3/inv_1/in VGND 0.42052f
+C1056 flash_core_0/slice_2/th VGND 1.15606f
+C1057 uio_out[0] VGND 5.91586f
+C1058 flash_core_0/outrow_0/buffer_1/inv_1/in VGND 0.42052f
+C1059 flash_core_0/slice_0/th VGND 1.66927f
+C1060 uio_out[1] VGND 6.87378f
+C1061 flash_core_0/outrow_0/buffer_2/inv_1/in VGND 0.42052f
+C1062 flash_core_0/outrow_0/buffer_10/in VGND 1.33406f
+C1063 flash_core_0/outrow_0/buffer_0/inv_1/in VGND 0.42052f
+C1064 flash_core_0/slice_3/th VGND 2.86937f
+C1065 flash_core_0/outrow_0/inv_0/out VGND 1.00249f
+C1066 flash_core_0/outrow_0/nand2_7/a_56_0# VGND 0.02379f
+C1067 flash_core_0/outrow_0/inv_6/in VGND 1.02822f
+C1068 flash_core_0/outrow_0/nand2_6/a_56_0# VGND 0.02379f
+C1069 flash_core_0/m1_31162_n18188# VGND 1.02392f
+C1070 flash_core_0/m1_24162_n18188# VGND 1.02392f
+C1071 flash_core_0/m1_32022_n14104# VGND 2.32662f
+C1072 flash_core_0/m1_5402_n18188# VGND 1.02392f
+C1073 flash_core_0/m1_4702_n14096# VGND 0.97531f
+C1074 flash_core_0/m1_24862_n14096# VGND 0.96058f
+C1075 flash_core_0/m1_25562_n18188# VGND 1.01179f
+C1076 flash_core_0/m1_26262_n14096# VGND 0.96836f
+C1077 flash_core_0/m1_4002_n18188# VGND 1.01179f
+C1078 flash_core_0/m1_3302_n14096# VGND 0.96715f
+C1079 flash_core_0/m1_26962_n18188# VGND 1.01179f
+C1080 flash_core_0/m1_27662_n14096# VGND 0.96715f
+C1081 flash_core_0/m1_2602_n18188# VGND 1.01179f
+C1082 flash_core_0/m1_1902_n14096# VGND 0.95923f
+C1083 flash_core_0/m1_n198_n18188# VGND 1.02528f
+C1084 flash_core_0/m1_28362_n18188# VGND 1.01179f
+C1085 flash_core_0/m1_n38_n14104# VGND 2.34684f
+C1086 flash_core_0/m1_29062_n14096# VGND 0.95923f
+C1087 flash_core_0/m1_1202_n18188# VGND 1.01179f
+C1088 flash_core_0/m1_502_n14096# VGND 0.96157f
+C1089 flash_core_0/slice_6/tap VGND 13.76604f
+C1090 flash_core_0/m1_29762_n18188# VGND 1.01179f
+C1091 flash_core_0/slice_5/tap VGND 14.52398f
+C1092 flash_core_0/m1_30462_n14096# VGND 0.96157f
+C1093 flash_core_0/slice_4/tap VGND 13.73566f
+C1094 uio_out[7] VGND 0.97655f
+C1095 gf180mcu_fd_sc_mcu7t5v0__tiel_5/a_124_24# VGND 0.29248f
+.ends

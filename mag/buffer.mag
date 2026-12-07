@@ -1,0 +1,30 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1796648405
+<< checkpaint >>
+rect -2240 -2240 2820 3160
+<< metal1 >>
+rect -200 1020 780 1120
+rect 605 480 651 879
+rect -120 296 -48 384
+rect 85 296 472 384
+rect -200 -240 780 -140
+use inv  inv_0
+timestamp 1796648199
+transform 1 0 0 0 1 0
+box -240 -240 300 1160
+use inv  inv_1
+timestamp 1796648199
+transform 1 0 520 0 1 0
+box -240 -240 300 1160
+<< labels >>
+flabel metal1 -120 296 -48 384 0 FreeSans 320 0 0 0 in
+port 1 nsew
+flabel metal1 605 480 651 879 0 FreeSans 320 0 0 0 out
+port 2 nsew
+flabel metal1 -200 1020 780 1120 0 FreeSans 320 0 0 0 vdd
+port 3 nsew
+flabel metal1 -200 -240 780 -140 0 FreeSans 320 0 0 0 vss
+port 4 nsew
+<< end >>

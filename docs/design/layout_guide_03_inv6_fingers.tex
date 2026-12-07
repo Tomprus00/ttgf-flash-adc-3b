@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,textcomp,xspace}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,xcolor,float,enumitem,longtable}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{fancyvrb}
+\graphicspath{{figures/layout/}}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\newcommand{\um}{\,\textmu m\xspace}
+\newtcolorbox{type}{colback=gray!8,colframe=gray!55,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt,title=Type in the tkcon console,fonttitle=\small\bfseries,coltitle=black,colbacktitle=gray!25}
+\newtcolorbox{termbox}{colback=gray!8,colframe=gray!55,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt,title=Type in a terminal (container / VNC desktop),fonttitle=\small\bfseries,coltitle=black,colbacktitle=gray!25}
+\newtcolorbox{why}{colback=blue!4,colframe=blue!40,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{see}{colback=green!5,colframe=green!45!black,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{warn}{colback=red!4,colframe=red!50!black,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\fvset{fontsize=\small}
+
+\title{Layout guide 3: \texttt{inv6} and fingers\\[0.3em]\large GF180 (gf180mcuD) in magic, for the Tiny Tapeout flash ADC}
+\author{flash\_adc project}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{What this guide is}
+\texttt{inv6} is the big inverter in the clock buffer: PMOS W = 12\um drawn as \textbf{4 fingers} (nf = 4), NMOS W = 6\um as \textbf{2 fingers} (nf = 2), all L = 0.28\um. You draw it by hand, layer by layer like the inverter, and see what ``fingers'' really are. At the end you see how the PDK generator draws the same thing for you.
+
+Tested before writing: \textbf{0 DRC errors} and \textbf{LVS OK} against \texttt{inv6.sch}.
+
+(\texttt{buffer} and \texttt{nand2} are already done and checked in \texttt{mag/}, DRC 0 and LVS OK, so you can open them and look: \texttt{load nand2}.)
+
+\begin{warn}Same as always: type in tkcon, only click inside tkcon (a click in the layout window moves the box). Save good states with \texttt{writeall force}.\end{warn}
+
+\tableofcontents
+
+%=====================================================================
+\section{What a finger is}
+A 12\um wide transistor drawn as one piece would be a tall thin strip: 12\um of diffusion with one long gate across it. That's awkward to place, the long poly gate has a lot of resistance (it's only 0.28\um wide and poly is a poor conductor), and both source and drain are big diffusion areas with big capacitance.
+
+Instead we \textbf{fold} it: 4 shorter transistors of 3\um each, side by side on \emph{one} diffusion strip, with their gates joined. Electrically, 4 transistors in parallel with the same gate, source and drain \emph{are} one transistor of W = 4 $\times$ 3 = 12\um. Each of them is a \textbf{finger}.
+
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{fig_fingers_concept.png}\end{figure}
+
+The trick that makes it compact: neighbouring fingers \textbf{share} their source or drain. Along the strip you get S\,|\,D\,|\,S\,|\,D\,|\,S: 4 gates, only 5 contact columns, not 8. With an even number of fingers both ends are sources, and every drain sits between two gates and is shared by two fingers. Half the drain area means half the drain capacitance, so the inverter switches faster. You'll see this in the extraction at the end.
+
+So in xschem, ``W = 12u nf = 4'' means: \textbf{total} width 12\um, made of 4 fingers of 3\um.
+
+%=====================================================================
+\section{The numbers}
+\begin{tabular}{p{4.6cm}p{10.4cm}}
+\toprule
+Finger height (y) & W per finger = 12/4 = 6/2 = 3\um, for both PMOS and NMOS\\
+Gate pitch (x) & 0.8\um = 0.28 (gate L) + 0.145 (contact-to-gate) + 0.23 (contact) + 0.145 (contact-to-gate). That's the tightest you can pack fingers with a contact between every pair.\\
+PMOS gates at x & 0, 0.8, 1.6, 2.4\um (4 fingers)\\
+NMOS gates at x & 0.8, 1.6\um (the middle two of the same poly strips)\\
+Cell & from x = $-1.2$ to 3.8\um, y = $-1.2$ to 8.9\um\\
+\bottomrule
+\end{tabular}
+
+%=====================================================================
+\section{Step 0: a new cell}
+\begin{type}
+\begin{Verbatim}
+load inv6
+grid 1um 1um
+\end{Verbatim}
+\end{type}
+
+%=====================================================================
+\section{Step 1: n-well}
+\begin{type}
+\begin{Verbatim}
+box -1.2um 3.7um 3.8um 8.9um
+paint nwell
+\end{Verbatim}
+\end{type}
+\begin{figure}[H]\centering\includegraphics[width=0.48\linewidth]{fig_inv6_1.png}\end{figure}
+\begin{why}Bottom edge 3.7: 0.7\um above the NMOS (ends at y = 3.0, rule $\geq$ 0.43) and 0.8\um below the PMOS (starts at 4.5, rule $\geq$ 0.43). Same rules as the inverter.\end{why}
+
+%=====================================================================
+\section{Step 2: diffusions, one strip each}
+\begin{type}
+\begin{Verbatim}
+box -0.44um 4.5um 3.12um 7.5um
+paint pdiff
+box 0.36um 0um 2.32um 3.0um
+paint ndiff
+\end{Verbatim}
+\end{type}
+\begin{figure}[H]\centering\includegraphics[width=0.48\linewidth]{fig_inv6_2.png}\end{figure}
+\begin{why}Both strips are 3\um tall = W per finger. PMOS width: 0.44 (end source) + 4 gates $\times$ 0.28 + 3 gaps $\times$ 0.52 + 0.44 (end source) = 3.56\um. NMOS: 0.44 + 2 $\times$ 0.28 + 0.52 + 0.44 = 1.96\um, centred under the middle two gates.\end{why}
+
+%=====================================================================
+\section{Step 3: taps}
+\begin{type}
+\begin{Verbatim}
+box -1.0um -1.2um 3.6um -0.7um
+paint psubdiff
+box -1.0um 8.2um 3.6um 8.7um
+paint nsubdiff
+\end{Verbatim}
+\end{type}
+Exactly like the inverter, just wider and higher. The p-tap goes under the future vss rail, the n-tap under the future vdd rail.
+\begin{figure}[H]\centering\includegraphics[width=0.48\linewidth]{fig_inv6_3.png}\end{figure}
+
+%=====================================================================
+\section{Step 4: poly, 4 fingers and a bar}
+\begin{type}
+\begin{Verbatim}
+box 0um 3.87um 0.28um 7.8um
+paint poly
+box 0.8um -0.3um 1.08um 7.8um
+paint poly
+box 1.6um -0.3um 1.88um 7.8um
+paint poly
+box 2.4um 3.87um 2.68um 7.8um
+paint poly
+box -0.6um 3.87um 2.68um 4.23um
+paint poly
+\end{Verbatim}
+\end{type}
+\begin{figure}[H]\centering\includegraphics[width=0.48\linewidth]{fig_inv6_4.png}\end{figure}
+\textbf{What happens:} four vertical gate strips. The middle two run all the way down through the NMOS, so they are the gates of both NMOS fingers \emph{and} of the two middle PMOS fingers. The outer two (x = 0 and 2.4) only form PMOS fingers, so they start at the bar. The horizontal \textbf{poly bar} at y $\approx$ 4.05 joins all four gates in the gap between the transistors and sticks out to the left as the input pad.
+\begin{why}The bar is outside both diffusions, so it doesn't create extra transistors (poly only makes a transistor where it crosses diffusion). It's 0.36\um tall so the input contact fits with the right poly surround, and its top (4.23) stays 0.27\um below the PMOS diffusion. The gates stick out 0.3\um past the diffusions at the ends (rule $\geq$ 0.22).\end{why}
+
+%=====================================================================
+\section{Step 5: contacts}
+\begin{type}
+\begin{Verbatim}
+box 0.425um 0.065um 0.655um 2.935um
+paint ndc
+box 1.225um 0.065um 1.455um 2.935um
+paint ndc
+box 2.025um 0.065um 2.255um 2.935um
+paint ndc
+box -0.375um 4.565um -0.145um 7.435um
+paint pdc
+box 0.425um 4.565um 0.655um 7.435um
+paint pdc
+box 1.225um 4.565um 1.455um 7.435um
+paint pdc
+box 2.025um 4.565um 2.255um 7.435um
+paint pdc
+box 2.825um 4.565um 3.055um 7.435um
+paint pdc
+box -0.535um 3.935um -0.305um 4.165um
+paint pc
+box -0.935um -1.135um 3.535um -0.765um
+paint psc
+box -0.935um 8.265um 3.535um 8.635um
+paint nsc
+\end{Verbatim}
+\end{type}
+\begin{figure}[H]\centering\includegraphics[width=0.48\linewidth]{fig_inv6_5.png}\end{figure}
+One contact column in every gap and at both ends. Which is source and which is drain, from left to right:
+\begin{center}\begin{tabular}{lccccc}
+\toprule
+contact x (left edge) & $-0.375$ & 0.425 & 1.225 & 2.025 & 2.825\\\midrule
+PMOS & S (vdd) & \textbf{D (out)} & S (vdd) & \textbf{D (out)} & S (vdd)\\
+NMOS & -- & S (vss) & \textbf{D (out)} & S (vss) & --\\
+\bottomrule
+\end{tabular}\end{center}
+Physically S and D are the same; the wiring in step 6 decides. Notice the PMOS drains are at 0.425 and 2.025 but the NMOS drain is at 1.225: they don't line up, so the output needs a small horizontal bar.
+
+%=====================================================================
+\section{Step 6: metal1}
+\begin{type}
+\begin{Verbatim}
+box -1.0um -1.2um 3.6um -0.7um
+paint metal1
+box -1.0um 8.2um 3.6um 8.7um
+paint metal1
+box 0.425um -0.7um 0.655um 2.995um
+paint metal1
+box 2.025um -0.7um 2.255um 2.995um
+paint metal1
+box -0.375um 4.505um -0.145um 8.2um
+paint metal1
+box 1.225um 4.505um 1.455um 8.2um
+paint metal1
+box 2.825um 4.505um 3.055um 8.2um
+paint metal1
+box 1.225um 0.005um 1.455um 3.55um
+paint metal1
+box 0.425um 3.25um 2.255um 3.55um
+paint metal1
+box 0.425um 3.25um 0.655um 7.495um
+paint metal1
+box 2.025um 3.25um 2.255um 7.495um
+paint metal1
+box -0.6um 3.8um -0.24um 4.24um
+paint metal1
+\end{Verbatim}
+\end{type}
+In order: the two rails; the 2 NMOS sources down to vss; the 3 PMOS sources up to vdd; the NMOS drain up to the \textbf{out bar} (y = 3.25--3.55); the out bar itself; the 2 PMOS drains down to the out bar; the input pad.
+\begin{figure}[H]\centering\includegraphics[width=0.48\linewidth]{fig_inv6_6.png}\end{figure}
+\begin{why}
+\begin{itemize}[nosep,leftmargin=*]
+\item The out bar (metal1) crosses the two middle gate strips (poly). Different layers only connect through a contact, so crossing is fine.
+\item The PMOS drain straps cross the poly bar for the same reason.
+\item The NMOS source strap at x = 0.425 ends at y = 2.995 and the PMOS drain strap above it starts at 3.25: 0.255\um apart, just above the 0.23\um metal1 spacing. They \emph{must not} touch, since one is vss and one is out.
+\item The input pad top (4.24) is 0.265\um below the leftmost PMOS source strap (starts at 4.505).
+\end{itemize}
+\end{why}
+
+%=====================================================================
+\section{Step 7: pins}
+\begin{type}
+\begin{Verbatim}
+box -0.6um 3.8um -0.24um 4.24um
+label in FreeSans 0.2um 0 0 0 c metal1
+port make
+box 1.0um 3.25um 1.3um 3.55um
+label out FreeSans 0.2um 0 0 0 c metal1
+port make
+box -1.0um 8.2um 3.6um 8.7um
+label vdd FreeSans 0.2um 0 0 0 c metal1
+port make
+box -1.0um -1.2um 3.6um -0.7um
+label vss FreeSans 0.2um 0 0 0 c metal1
+port make
+select clear
+writeall force
+\end{Verbatim}
+\end{type}
+\begin{figure}[H]\centering\includegraphics[width=0.48\linewidth]{fig_inv6_7.png}\end{figure}
+
+%=====================================================================
+\section{Checks}
+\begin{type}
+\begin{Verbatim}
+select top cell
+drc check
+drc catchup
+drc list count total
+\end{Verbatim}
+\end{type}
+\begin{termbox}
+\begin{Verbatim}
+cd /foss/designs/flash_adc/mag
+sak-lvs.sh -s netlist/inv6.spice -l inv6.mag -c inv6
+\end{Verbatim}
+\end{termbox}
+Expected: DRC 0 and \texttt{LVS is OK}.
+
+\textbf{Look at what extraction found} (\texttt{inv6.magic.lvs/inv6.ext.spc}): \emph{six} separate transistors, 4 PMOS and 2 NMOS, each \texttt{w=3u}. LVS adds the parallel ones together and compares with ``W = 12u nf = 4'' and ``W = 6u nf = 2'': that's why it matches. Also look at the drain/source areas: a shared inner column has \texttt{0.78p} (half of it counted for each finger), an end column has \texttt{1.32p}. That's the shared-drain saving in numbers.
+
+%=====================================================================
+\section{The same thing with the generator}
+For bigger devices you won't draw fingers by hand. The PDK generator (menu \textbf{Devices 1 $\to$ pfet\_03v3}, or a command) does steps 1--5 for you, plus a guard ring of taps around the device. The Width you give it is \textbf{per finger}:
+\begin{type}
+\begin{Verbatim}
+box 0 0 0 0
+magic::gencell gf180mcu::pfet_03v3 PG w 3 l 0.28 nf 4 botc 0 diffcov 70
+\end{Verbatim}
+\end{type}
+\begin{figure}[H]\centering
+\includegraphics[width=0.47\linewidth]{fig_inv6_gen_b.png}
+\end{figure}
+You see the same 4 gates on one strip with 5 contact columns, an n-well, and an n-tap guard ring (green) all around. Two things I found while testing, worth remembering:
+\begin{itemize}[nosep]
+\item Each finger gets its own small gate contact at the top, and on its own those are \textbf{DRC errors} (too small, too close). They go away once you join them with \textbf{one metal1 bar}, which you need anyway to connect the gates. (In the picture the bar is already drawn.)
+\item With the default 100\,\% contact coverage, the source/drain contact metal comes too close to those gate contacts (Metal1 spacing errors even with the bar). \texttt{diffcov 70} shortens the S/D contacts a bit, and then it's \textbf{DRC 0}.
+\end{itemize}
+In the dialog these are ``Add bottom gate contact'' (off) and ``Diffusion contact coverage'' (70).
+
+%=====================================================================
+\section{What's next}
+\texttt{clkbuf} = your \texttt{inv} followed by \texttt{inv6}, exactly like the buffer (two instances, a metal1 strap, rails). After that: \texttt{sr\_latch} and \texttt{encoder} (made of \texttt{nand2}, \texttt{inv}, \texttt{buffer}), then the comparator with the generators.
+
+\end{document}

@@ -9,3 +9,11 @@ test/sim_build
 test/__pycache__/
 test/results.xml
 test/gate_level_netlist.v
+
+# flash ADC: simulation dumps and magic scratch
+*.raw
+*.ext
+*.magic.lvs/
+sim/data/
+sim/scratch/
+__pycache__/

@@ -1,0 +1,24 @@
+magic
+tech gf180mcuD
+magscale 1 10
+timestamp 1796652951
+<< polysilicon >>
+rect 0 4151 400 4164
+rect 0 4105 13 4151
+rect 387 4105 400 4151
+rect 0 4042 400 4105
+rect 0 59 400 122
+rect 0 13 13 59
+rect 387 13 400 59
+rect 0 0 400 13
+<< polycontact >>
+rect 13 4105 387 4151
+rect 13 13 387 59
+<< nhighres >>
+rect 0 122 400 4042
+<< metal1 >>
+rect 2 4105 13 4151
+rect 387 4105 398 4151
+rect 2 13 13 59
+rect 387 13 398 59
+<< end >>

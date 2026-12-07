@@ -1,0 +1,294 @@
+** sch_path: /foss/designs/flash_adc/xschem/tb_flash.sch
+**.subckt tb_flash
+x1 vrefh vdd 0 clk vin y0 y1 y2 d0 d1 d2 d3 d4 d5 d6 vrefl flash_core
+RGEN vin_src vin_gen 50
+CPAD vin_src 0 5p
+RPV vin vin_src 500
+RPH vrefh vrefh_src 500
+RPL vrefl vrefl_src 500
+VDD vdd 0 3.3
+VCK clk 0 pulse(0 3.3 0 1n 1n 49n 100n)
+VIN vin_gen 0 pwl(0 1.0 4u 2.1)
+VREFH vrefh_src 0 2.0
+VREFL vrefl_src 0 1.1
+**** begin user architecture code
+
+
+* clk: TT mux edge 1 ns (VCK) + ~670 um worst-case wire to our clock buffer
+CWCLK clk 0 100f
+* outputs: TT output mux + wire to the top edge
+CLY0 y0 0 100f
+CLY1 y1 0 100f
+CLY2 y2 0 100f
+CLD0 d0 0 100f
+CLD1 d1 0 100f
+CLD2 d2 0 100f
+CLD3 d3 0 100f
+CLD4 d4 0 100f
+CLD5 d5 0 100f
+CLD6 d6 0 100f
+
+
+
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+
+
+
+.param Lu=19.6u
+.control
+set wr_singlescale
+set wr_vecnames
+save i(vdd) i(vrefh) v(vrefh) v(vrefl) v(vin_src) v(x1.clki) v(clk) v(vin) v(x1.t0) v(x1.t1) v(x1.t2) v(x1.t3) v(x1.t4) v(x1.t5) v(x1.t6) v(x1.op0) v(x1.op1) v(x1.op2) v(x1.op3) v(x1.op4) v(x1.op5) v(x1.op6) v(x1.s0) v(x1.s1) v(x1.s2) v(x1.s3) v(x1.s4) v(x1.s5) v(x1.s6) v(x1.on3) v(x1.on1) v(x1.xc1.t) v(x1.xc1.dim) v(x1.xc1.dip) v(x1.r3) v(d0) v(d1) v(d2) v(d3) v(d4) v(d5) v(d6) v(y0) v(y1) v(y2)
+tran 20p 4u
+meas tran i_vdd avg i(vdd) from=0.5u to=4u
+meas tran i_ref avg i(vrefh) from=0.5u to=4u
+meas tran tr_clki trig v(x1.clki) val=0.33 rise=10 targ v(x1.clki) val=2.97 rise=10
+meas tran tf_clki trig v(x1.clki) val=2.97 fall=10 targ v(x1.clki) val=0.33 fall=10
+meas tran td_buf trig v(clk) val=1.65 rise=10 targ v(x1.clki) val=1.65 rise=10
+wrdata data/tb_flash_tran.txt v(clk) v(vin) v(x1.t0) v(x1.t1) v(x1.t2) v(x1.t3) v(x1.t4) v(x1.t5) v(x1.t6) v(x1.op3) v(x1.on3) v(x1.s3) v(x1.r3) v(d0) v(d1) v(d2) v(d3) v(d4) v(d5) v(d6) v(y0) v(y1) v(y2)
+write tb_flash.raw
+.endc
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  flash_core.sym # of pins=16
+** sym_path: /foss/designs/flash_adc/xschem/flash_core.sym
+** sch_path: /foss/designs/flash_adc/xschem/flash_core.sch
+.subckt flash_core vrefh vdd vss clk vin y0 y1 y2 d0 d1 d2 d3 d4 d5 d6 vrefl
+*.iopin vrefl
+*.iopin vrefh
+*.iopin vss
+*.iopin vdd
+*.ipin clk
+*.ipin vin
+*.opin y0
+*.opin y1
+*.opin y2
+*.opin d0
+*.opin d1
+*.opin d2
+*.opin d3
+*.opin d4
+*.opin d5
+*.opin d6
+XR1 t0 vrefl vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR2 t1 t0 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR3 t2 t1 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR4 t3 t2 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR5 t4 t3 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR6 t5 t4 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR7 t6 t5 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+XR8 vrefh t6 vss ppolyf_u_1k r_width=2e-6 r_length={Lu}
+xc0 vdd op0 on0 t0 vin clki vss comparator
+xbp0 vdd op0 s0 vss buffer
+xbn0 vdd on0 r0 vss buffer
+xl0 s0 th0 r0 qb0 vdd vss sr_latch
+xc1 vdd op1 on1 t1 vin clki vss comparator
+xbp1 vdd op1 s1 vss buffer
+xbn1 vdd on1 r1 vss buffer
+xl1 s1 th1 r1 qb1 vdd vss sr_latch
+xc2 vdd op2 on2 t2 vin clki vss comparator
+xbp2 vdd op2 s2 vss buffer
+xbn2 vdd on2 r2 vss buffer
+xl2 s2 th2 r2 qb2 vdd vss sr_latch
+xc3 vdd op3 on3 t3 vin clki vss comparator
+xbp3 vdd op3 s3 vss buffer
+xbn3 vdd on3 r3 vss buffer
+xl3 s3 th3 r3 qb3 vdd vss sr_latch
+xc4 vdd op4 on4 t4 vin clki vss comparator
+xbp4 vdd op4 s4 vss buffer
+xbn4 vdd on4 r4 vss buffer
+xl4 s4 th4 r4 qb4 vdd vss sr_latch
+xc5 vdd op5 on5 t5 vin clki vss comparator
+xbp5 vdd op5 s5 vss buffer
+xbn5 vdd on5 r5 vss buffer
+xl5 s5 th5 r5 qb5 vdd vss sr_latch
+xc6 vdd op6 on6 t6 vin clki vss comparator
+xbp6 vdd op6 s6 vss buffer
+xbn6 vdd on6 r6 vss buffer
+xl6 s6 th6 r6 qb6 vdd vss sr_latch
+x1 ye0 th0 th1 ye1 ye2 th2 th3 th4 th5 th6 vdd vss encoder
+xckb vdd clk clki vss clkbuf
+xod0 vdd th0 d0 vss buffer
+xod1 vdd th1 d1 vss buffer
+xod2 vdd th2 d2 vss buffer
+xod3 vdd th3 d3 vss buffer
+xod4 vdd th4 d4 vss buffer
+xod5 vdd th5 d5 vss buffer
+xod6 vdd th6 d6 vss buffer
+xoy0 vdd ye0 y0 vss buffer
+xoy1 vdd ye1 y1 vss buffer
+xoy2 vdd ye2 y2 vss buffer
+XM_CVIN vss vin vss vss nfet_03v3 L=16u W=16u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=7
+.ends
+
+
+* expanding   symbol:  comparator.sym # of pins=7
+** sym_path: /foss/designs/flash_adc/xschem/comparator.sym
+** sch_path: /foss/designs/flash_adc/xschem/comparator.sch
+.subckt comparator vdd outp outn inn inp clk vss
+*.iopin vdd
+*.opin outn
+*.ipin clk
+*.ipin inp
+*.ipin inn
+*.iopin vss
+*.opin outp
+XM_TAIL t clk vss vss nfet_03v3 L=0.28u W=4u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM1 dip inp t vss nfet_03v3 L=0.5u W=4u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM2 dim inn t vss nfet_03v3 L=0.5u W=4u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM3 outp outn dip vss nfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM4 outn outp dim vss nfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM6 outp outn vdd vdd pfet_03v3 L=0.28u W=4u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM5 outn outp vdd vdd pfet_03v3 L=0.28u W=4u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM7 outp clk vdd vdd pfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM8 outn clk vdd vdd pfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM9 dip clk vdd vdd pfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM10 dim clk vdd vdd pfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM_CAP vss inn vss vss nfet_03v3 L=16u W=16u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+
+* expanding   symbol:  buffer.sym # of pins=4
+** sym_path: /foss/designs/flash_adc/xschem/buffer.sym
+** sch_path: /foss/designs/flash_adc/xschem/buffer.sch
+.subckt buffer vdd in out vss
+*.ipin in
+*.opin out
+*.iopin vdd
+*.iopin vss
+x1 vdd in mid vss inv
+x2 vdd mid out vss inv
+.ends
+
+
+* expanding   symbol:  sr_latch.sym # of pins=6
+** sym_path: /foss/designs/flash_adc/xschem/sr_latch.sym
+** sch_path: /foss/designs/flash_adc/xschem/sr_latch.sch
+.subckt sr_latch s q r qb vdd vss
+*.ipin s
+*.ipin r
+*.opin q
+*.opin qb
+*.iopin vdd
+*.iopin vss
+x1 vdd qb s qint vss nand2
+x2 vdd r qint qb vss nand2
+x3 vdd qint q vss buffer
+.ends
+
+
+* expanding   symbol:  encoder.sym # of pins=12
+** sym_path: /foss/designs/flash_adc/xschem/encoder.sym
+** sch_path: /foss/designs/flash_adc/xschem/encoder.sch
+.subckt encoder y0 d0 d1 y1 y2 d2 d3 d4 d5 d6 vdd vss
+*.ipin d0
+*.ipin d1
+*.ipin d2
+*.ipin d3
+*.ipin d4
+*.ipin d5
+*.ipin d6
+*.opin y0
+*.opin y1
+*.opin y2
+*.iopin vdd
+*.iopin vss
+xk1 vdd d1 k1 vss inv
+xk3 vdd d3 k3 vss inv
+xk5 vdd d5 k5 vss inv
+xk6 vdd d6 k6 vss inv
+x6 vdd k1 d0 e1 vss nand2
+x7 vdd k3 d2 e3 vss nand2
+x9 vdd k5 d4 e5 vss nand2
+x3 vdd k3 d1 n1 vss nand2
+x11 vdd e3 e1 o13 vss nand2
+x12 vdd k6 e5 o57 vss nand2
+x4 vdd k5 n1 y1 vss nand2
+x13 vdd o13 o13b vss inv
+x14 vdd o57 o57b vss inv
+x15 vdd o57b o13b y0 vss nand2
+x16 vdd d3 y2 vss buffer
+.ends
+
+
+* expanding   symbol:  clkbuf.sym # of pins=4
+** sym_path: /foss/designs/flash_adc/xschem/clkbuf.sym
+** sch_path: /foss/designs/flash_adc/xschem/clkbuf.sch
+.subckt clkbuf vdd in out vss
+*.ipin in
+*.opin out
+*.iopin vdd
+*.iopin vss
+x1 vdd in mid vss inv
+x2 vdd mid out vss inv6
+.ends
+
+
+* expanding   symbol:  inv.sym # of pins=4
+** sym_path: /foss/designs/flash_adc/xschem/inv.sym
+** sch_path: /foss/designs/flash_adc/xschem/inv.sch
+.subckt inv vdd in out vss
+*.ipin in
+*.iopin vdd
+*.iopin vss
+*.opin out
+XM1 out in vdd vdd pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM2 out in vss vss nfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+
+* expanding   symbol:  nand2.sym # of pins=5
+** sym_path: /foss/designs/flash_adc/xschem/nand2.sym
+** sch_path: /foss/designs/flash_adc/xschem/nand2.sch
+.subckt nand2 vdd b a out vss
+*.iopin vdd
+*.iopin vss
+*.opin out
+*.ipin a
+*.ipin b
+XM1 out a vdd vdd pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM2 out b vdd vdd pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM3 net1 b vss vss nfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM4 out a net1 vss nfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+
+* expanding   symbol:  inv6.sym # of pins=4
+** sym_path: /foss/designs/flash_adc/xschem/inv6.sym
+** sch_path: /foss/designs/flash_adc/xschem/inv6.sch
+.subckt inv6 vdd in out vss
+*.ipin in
+*.iopin vdd
+*.iopin vss
+*.opin out
+XM1 out in vdd vdd pfet_03v3 L=0.28u W=12u nf=4 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM2 out in vss vss nfet_03v3 L=0.28u W=6u nf=2 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+.end

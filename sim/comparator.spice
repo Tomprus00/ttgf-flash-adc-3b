@@ -1,0 +1,16 @@
+** sch_path: /foss/designs/flash_adc/xschem/comparator.sch
+.subckt comparator vdd outp outn inn inp clk vss
+*.PININFO vdd:B outn:O clk:I inp:I inn:I vss:B outp:O
+M_TAIL t clk vss vss nfet_03v3 L=0.28u W=4u nf=2
+M1 dip inp t vss nfet_03v3 L=0.5u W=4u nf=2
+M2 dim inn t vss nfet_03v3 L=0.5u W=4u nf=2
+M3 outp outn dip vss nfet_03v3 L=0.28u W=2u nf=1
+M4 outn outp dim vss nfet_03v3 L=0.28u W=2u nf=1
+M6 outp outn vdd vdd pfet_03v3 L=0.28u W=4u nf=2
+M5 outn outp vdd vdd pfet_03v3 L=0.28u W=4u nf=2
+M7 outp clk vdd vdd pfet_03v3 L=0.28u W=1u nf=1
+M8 outn clk vdd vdd pfet_03v3 L=0.28u W=1u nf=1
+M9 dip clk vdd vdd pfet_03v3 L=0.28u W=1u nf=1
+M10 dim clk vdd vdd pfet_03v3 L=0.28u W=1u nf=1
+M_CAP vss inn vss vss nfet_03v3 L=16u W=16u nf=1
+.ends

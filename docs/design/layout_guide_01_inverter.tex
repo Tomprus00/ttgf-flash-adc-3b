@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,textcomp,xspace}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,xcolor,float,enumitem,longtable}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{fancyvrb}
+\graphicspath{{figures/layout/}}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\newcommand{\um}{\,\textmu m\xspace}
+\newtcolorbox{type}{colback=gray!8,colframe=gray!55,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt,title=Type in the tkcon console,fonttitle=\small\bfseries,coltitle=black,colbacktitle=gray!25}
+\newtcolorbox{why}{colback=blue!4,colframe=blue!40,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\newtcolorbox{see}{colback=green!5,colframe=green!45!black,boxrule=0.4pt,left=4pt,right=4pt,top=2pt,bottom=2pt}
+\fvset{fontsize=\small}
+
+\title{Layout guide 1: the inverter, layer by layer\\[0.3em]\large GF180 (gf180mcuD) in magic, for the Tiny Tapeout flash ADC}
+\author{flash\_adc project}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{What this guide is}
+This guide takes you from an empty cell (bare silicon) to a finished, checked inverter layout, one layer at a time, from the bottom of the chip to the top. For every step it tells you
+\begin{itemize}[nosep]
+  \item what the layer \emph{is} physically,
+  \item exactly what to type in magic,
+  \item what you should see afterwards (with a picture taken from magic),
+  \item and why the numbers are what they are (the design rules).
+\end{itemize}
+Every step was tested before writing this: the finished inverter has \textbf{0 DRC errors} and \textbf{passes LVS} against our xschem \texttt{inv.sch} (PMOS W = 2\um, NMOS W = 1\um, L = 0.28\um).
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{What a layout is}
+A chip is built from the bottom up, in layers, on a silicon wafer. Each layer is defined by one \textbf{mask}: a drawing that says ``here yes, here no''. A \textbf{layout} is just the set of those drawings seen \emph{from above}. When you paint a rectangle of ``poly'' in magic, you are drawing where the polysilicon will be on that mask.
+
+So, while the chip is three-dimensional, you only ever draw two-dimensional rectangles, one layer at a time. Where layers overlap, things happen: poly crossing diffusion makes a transistor, a contact on top of diffusion connects it up to metal, and so on.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig_stack.png}
+\caption{The GF180 layer stack as we use it on Tiny Tapeout, from the substrate (bottom) to Metal4 (top). Schematic, not to scale. Left: an NMOS transistor directly in the p-substrate. Right: a PMOS transistor inside an n-well. The dotted boxes between the transistors are field oxide (STI), which the fab adds automatically wherever there is no diffusion.}
+\end{figure}
+
+%=====================================================================
+\section{The layers, bottom to top}
+\begin{longtable}{p{2.6cm}p{6.3cm}p{3.0cm}p{2.6cm}}
+\toprule
+\textbf{Layer} & \textbf{What it physically is / what it is for} & \textbf{magic name(s)} & \textbf{Key rule}\\\midrule
+p-substrate & The wafer itself, lightly p-doped. It is everywhere, you never draw it. It must be connected to the lowest voltage (vss) through \emph{p-taps}. & (none) & \\[0.3em]
+n-well & A region doped n-type, deep into the substrate. PMOS transistors must sit inside one. It must be connected to vdd through \emph{n-taps}. & \texttt{nwell} & width $\geq$ 0.86\um (NW.1a); encloses p-diffusion by $\geq$ 0.43\um (DF.7)\\[0.3em]
+Diffusion (``COMP'' / active) + implant & The thin top region where transistors live. With n+ implant it becomes NMOS source/drain (or an n-tap); with p+ implant PMOS source/drain (or a p-tap). In magic you paint the \emph{type} and magic adds the implant for you. & \texttt{ndiff}, \texttt{pdiff}, \texttt{psubdiff} (p-tap), \texttt{nsubdiff} (n-tap) & width $\geq$ 0.22\um (DF.1a); NMOS diffusion $\geq$ 0.43\um from n-well (DF.8)\\[0.3em]
+Field oxide (STI) & Insulation between diffusions. Added automatically everywhere there is no diffusion. & (none) & \\[0.3em]
+Poly & Polysilicon on a very thin gate oxide: the transistor \textbf{gate}. Wherever poly crosses diffusion, magic recognises a transistor (colour changes). & \texttt{poly} (transistors appear as \texttt{ntransistor}, \texttt{ptransistor}) & width $\geq$ 0.18\um (PL.1); gate length L $\geq$ 0.28\um for 3.3\,V devices (PL.2)\\[0.3em]
+Contact & A metal plug from diffusion or poly up to Metal1. & \texttt{ndc}, \texttt{pdc} (on n/p diffusion), \texttt{pc} (on poly), \texttt{psc}, \texttt{nsc} (on taps) & drawn size 0.23\um; $\geq$ 0.145\um from a gate\\[0.3em]
+Metal1 & First wiring layer. & \texttt{metal1} & width, spacing $\geq$ 0.23\um; area $\geq$ 0.1444\um$^2$ (M1.1--M1.3)\\[0.3em]
+Via1 & Plug from Metal1 to Metal2. & \texttt{via1} & 0.26\um\\[0.3em]
+Metal2 & Second wiring layer. & \texttt{metal2} & width, spacing $\geq$ 0.28\um\\[0.3em]
+Via2, Metal3 & Plug Metal2--Metal3, third wiring layer. & \texttt{via2}, \texttt{metal3} & 0.28\um\\[0.3em]
+Via3, Metal4 & Plug Metal3--Metal4, \textbf{top layer we may use}. The TT pins and power stripes are on Metal4. & \texttt{via3}, \texttt{metal4} & 0.28\um\\[0.3em]
+Via4, Metal5 & \textcolor{red}{\textbf{Forbidden on Tiny Tapeout GF180.}} (So no MIM capacitors either.) & & \\
+\bottomrule
+\end{longtable}
+Rule names in brackets are from the GF180 design rules as encoded in the magic technology file. You do not need to memorise them: magic checks them live while you draw (that is DRC, section~\ref{sec:drc}).
+
+\textbf{For the inverter we only need the layers up to Metal1.} Metal2--Metal4 come later, when we connect cells together and to the TT pins.
+
+%=====================================================================
+\section{The magic controls you need}
+\begin{tabular}{p{4.6cm}p{10.4cm}}
+\toprule
+\textbf{Action} & \textbf{How}\\\midrule
+The \emph{box} (white rectangle) & Left-click = lower-left corner, right-click = upper-right corner. Almost every command acts on the box.\\
+Set the box exactly & \texttt{box x1um y1um x2um y2um} in the tkcon console (coordinates in microns).\\
+Paint a layer into the box & \texttt{paint <layer>} (or middle-click the layer name in the list on the right).\\
+Erase a layer in the box & \texttt{erase <layer>} \ (\texttt{erase} alone erases everything in the box).\\
+Undo / redo & \texttt{u} / \texttt{U} (keys, mouse over the layout window).\\
+Zoom to fit, in, out & \texttt{v}, \ draw a box then \texttt{z}, \ \texttt{Z}.\\
+Show a 1\um grid & \texttt{grid 1um 1um}.\\
+DRC errors & white dotted areas; the count is on the \textbf{DRC} button in the title bar. \texttt{drc why} explains the errors inside the box.\\
+Save everything & \texttt{writeall force}.\\
+\bottomrule
+\end{tabular}
+
+\textbf{Coordinates:} in this guide, y goes up, x goes right, and (0,0) is the lower-left corner of the NMOS diffusion. The whole inverter fits in about 2.7\um $\times$ 7\um.
+
+%=====================================================================
+\section{Before you start: an empty \texttt{inv} cell}
+Your \texttt{inv} cell currently contains the two transistors from \emph{Import SPICE} (with guard rings). We start clean instead, because drawing it by hand is the best way to learn the layers. (Later, for big transistors, the generators save a lot of time, and you will understand what they draw.)
+
+\begin{type}
+\begin{Verbatim}
+load inv
+box -20um -20um 20um 20um
+select area
+delete
+select clear
+grid 1um 1um
+\end{Verbatim}
+\end{type}
+This deletes everything inside $\pm$20\um (the transistors and the four big pin texts) and switches on a 1\um grid. The cell is now empty: bare p-substrate.
+
+\begin{figure}[H]\centering\includegraphics[width=0.45\linewidth]{fig_step0.png}\end{figure}
+
+%=====================================================================
+\section{Step 1: the n-well}
+\textbf{What it is:} the region where the PMOS will sit. The PMOS needs an n-type body; the substrate is p-type, so we create an n-type ``island''. It also has to hold the n-tap (step 3), which connects it to vdd.
+
+\begin{type}
+\begin{Verbatim}
+box -1.2um 1.7um 1.5um 5.8um
+paint nwell
+\end{Verbatim}
+\end{type}
+
+\begin{see}You should see a large rectangle with black diagonal hatching, from y = 1.7 to 5.8\um.\end{see}
+\begin{figure}[H]\centering\includegraphics[width=0.45\linewidth]{fig_step1.png}\end{figure}
+\begin{why}\textbf{Why these numbers:} it must enclose the PMOS diffusion (step 2, y = 2.4--4.4) by at least 0.43\um (DF.7): we have 0.7\um. Its bottom edge must stay at least 0.43\um away from the NMOS diffusion (DF.8): NMOS ends at y = 1.0, the well starts at 1.7, so 0.7\um.\end{why}
+
+%=====================================================================
+\section{Step 2: the diffusions (the transistor areas)}
+\textbf{What it is:} the active silicon of each transistor. \texttt{ndiff} = n+ diffusion (NMOS), \texttt{pdiff} = p+ diffusion (PMOS). The gate (step 4) will be a vertical poly strip running across these rectangles, so the \emph{height} of each rectangle (y-direction) becomes the transistor width W.
+
+\begin{type}
+\begin{Verbatim}
+box -0.44um 0um 0.72um 1.0um
+paint ndiff
+box -0.44um 2.4um 0.72um 4.4um
+paint pdiff
+\end{Verbatim}
+\end{type}
+
+\begin{see}A green rectangle (NMOS, 1\um tall) outside the well, and a tan rectangle (PMOS, 2\um tall) inside the well.\end{see}
+\begin{figure}[H]\centering\includegraphics[width=0.45\linewidth]{fig_step2.png}\end{figure}
+\begin{why}\textbf{Why these numbers:} height 1.0\um and 2.0\um = W of the NMOS and PMOS in \texttt{inv.sch}. Width 1.16\um = 0.44 (source) + 0.28 (gate) + 0.44 (drain). Each side must stick out at least 0.23\um past the gate (DF.6), and must be long enough to hold a contact 0.145\um away from the gate (step 5).\end{why}
+
+%=====================================================================
+\section{Step 3: the taps (body connections)}
+\textbf{What it is:} the substrate and the n-well must be tied to fixed voltages, otherwise the transistors' bodies float (and the chip can latch up). A \emph{p-tap} is a p+ diffusion in the substrate (later connected to vss); an \emph{n-tap} is an n+ diffusion inside the n-well (later connected to vdd). Note the colours: a p-tap is p+ like the PMOS (tan, dotted), an n-tap is n+ like the NMOS (green, dotted).
+
+\begin{type}
+\begin{Verbatim}
+box -1.0um -1.2um 1.3um -0.7um
+paint psubdiff
+box -1.0um 5.1um 1.3um 5.6um
+paint nsubdiff
+\end{Verbatim}
+\end{type}
+
+\begin{see}A tan dotted strip at the bottom (p-tap, future vss rail) and a green dotted strip at the top, inside the well (n-tap, future vdd rail).\end{see}
+\begin{figure}[H]\centering\includegraphics[width=0.45\linewidth]{fig_step3.png}\end{figure}
+\begin{why}\textbf{Why these numbers:} the taps sit right under the future vdd/vss metal rails (step 6), so the body connections cost no extra wiring. The n-well must overlap the n-tap by at least 0.12\um (DF.4a): we have 0.2\um.\end{why}
+
+%=====================================================================
+\section{Step 4: the poly gate (transistors appear)}
+\textbf{What it is:} one vertical strip of polysilicon, 0.28\um wide, crossing \emph{both} diffusions. Where it crosses the green NMOS diffusion it forms the NMOS, where it crosses the tan PMOS diffusion it forms the PMOS. Because it is one strip, both gates are automatically connected: that is the inverter input. A small horizontal poly pad to the left, between the transistors, will hold the input contact.
+
+\begin{type}
+\begin{Verbatim}
+box 0um -0.3um 0.28um 4.7um
+paint poly
+box -0.6um 1.52um 0.28um 1.88um
+paint poly
+\end{Verbatim}
+\end{type}
+
+\begin{see}A red vertical strip. Where it crosses the diffusions, the colour changes (magic now shows an \texttt{ntransistor} and a \texttt{ptransistor}). The poly pad sticks out to the left at y $\approx$ 1.7\um.\end{see}
+\begin{figure}[H]\centering\includegraphics[width=0.45\linewidth]{fig_step4.png}\end{figure}
+\begin{why}\textbf{Why these numbers:} the strip's width (0.28\um, in x) is the gate length L = 0.28\um, the minimum for 3.3\,V transistors (PL.2). The poly must stick out past the diffusion by at least 0.22\um at both ends (PL.4, the ``end cap''); we have 0.3\um (y = $-0.3$ and 4.7).\end{why}
+
+%=====================================================================
+\section{Step 5: the contacts}
+\textbf{What it is:} vertical plugs that connect the diffusions and the poly up to Metal1. In magic, a contact type automatically includes the layer below it and Metal1 above it.
+\begin{itemize}[nosep]
+\item \texttt{ndc} = contact on n-diffusion (NMOS source and drain),
+\item \texttt{pdc} = contact on p-diffusion (PMOS source and drain),
+\item \texttt{pc} = contact on poly (the input),
+\item \texttt{psc}, \texttt{nsc} = contacts on the p-tap and n-tap.
+\end{itemize}
+
+\begin{type}
+\begin{Verbatim}
+box -0.375um 0.065um -0.145um 0.935um
+paint ndc
+box 0.425um 0.065um 0.655um 0.935um
+paint ndc
+box -0.375um 2.465um -0.145um 4.335um
+paint pdc
+box 0.425um 2.465um 0.655um 4.335um
+paint pdc
+box -0.535um 1.585um -0.305um 1.815um
+paint pc
+box -0.935um -1.135um 1.235um -0.765um
+paint psc
+box -0.935um 5.165um 1.235um 5.535um
+paint nsc
+\end{Verbatim}
+\end{type}
+
+\begin{see}Boxes with an X inside: two on the NMOS (left = source, right = drain), two on the PMOS, one small on the poly pad, and two long ones on the taps.\end{see}
+\begin{figure}[H]\centering\includegraphics[width=0.45\linewidth]{fig_step5.png}\end{figure}
+\begin{why}\textbf{Why these numbers:} each diffusion contact is 0.23\um wide, 0.145\um from the gate edge (the minimum contact-to-gate spacing), and the diffusion surrounds it by 0.065\um (CO.4). The poly contact must be at least 0.165\um away from any diffusion: it sits in the gap between the two transistors. magic draws one long contact area; when the GDS is written it is split into the individual square cuts automatically.\end{why}
+
+%=====================================================================
+\section{Step 6: Metal1 wiring}
+\textbf{What it is:} the wires. We need:
+\begin{itemize}[nosep]
+\item a \textbf{vss rail} at the bottom (on top of the p-tap) and a \textbf{vdd rail} at the top (on top of the n-tap);
+\item NMOS \textbf{source} (left contact) down to vss, PMOS \textbf{source} (left contact) up to vdd;
+\item the two \textbf{drains} (right contacts) connected together: that is the \textbf{output};
+\item a small pad on the poly contact: the \textbf{input}.
+\end{itemize}
+
+\begin{type}
+\begin{Verbatim}
+box -1.0um -1.2um 1.3um -0.7um
+paint metal1
+box -1.0um 5.1um 1.3um 5.6um
+paint metal1
+box -0.375um -0.7um -0.145um 0.995um
+paint metal1
+box -0.375um 2.405um -0.145um 5.1um
+paint metal1
+box 0.425um 0.005um 0.655um 4.395um
+paint metal1
+box -0.6um 1.48um -0.24um 1.92um
+paint metal1
+\end{Verbatim}
+\end{type}
+
+\begin{see}Light blue (dotted) metal: two horizontal rails, two short vertical straps from the left contacts to the rails, one long vertical wire joining the two right contacts, and a small square pad on the input contact.\end{see}
+\begin{figure}[H]\centering\includegraphics[width=0.45\linewidth]{fig_step6.png}\end{figure}
+\begin{why}\textbf{Why these numbers:} Metal1 must stick out past a contact by at least 0.055\um in one direction (CO.6), so every strap is 0.06\um longer than its contact at the ends. The input pad is 0.36 $\times$ 0.44\um because a Metal1 shape must have an area of at least 0.1444\um$^2$ (M1.3). Both of these were real DRC errors in the first try of this layout.\end{why}
+
+%=====================================================================
+\section{Step 7: the pins}
+\textbf{What it is:} names on the wires, so that extraction and LVS know which wire is \texttt{in}, \texttt{out}, \texttt{vdd} and \texttt{vss}, and so that parent cells can connect to them. \texttt{label} puts the name on the Metal1 under the box, \texttt{port make} turns the label into a real pin of the cell.
+
+\begin{type}
+\begin{Verbatim}
+box -0.6um 1.48um -0.24um 1.92um
+label in FreeSans 0.2um 0 0 0 c metal1
+port make
+box 0.425um 2.0um 0.655um 2.3um
+label out FreeSans 0.2um 0 0 0 c metal1
+port make
+box -1.0um 5.1um 1.3um 5.6um
+label vdd FreeSans 0.2um 0 0 0 c metal1
+port make
+box -1.0um -1.2um 1.3um -0.7um
+label vss FreeSans 0.2um 0 0 0 c metal1
+port make
+select clear
+writeall force
+\end{Verbatim}
+\end{type}
+
+\begin{see}Small text labels \texttt{in}, \texttt{out}, \texttt{vdd}, \texttt{vss} on the metal. The cell is saved as \texttt{inv.mag}.\end{see}
+\begin{figure}[H]\centering\includegraphics[width=0.45\linewidth]{fig_step7.png}\end{figure}
+
+%=====================================================================
+\section{Check 1: DRC (design rules)}\label{sec:drc}
+magic checks the rules live. Look at the \textbf{DRC} button in the title bar: it should say \textbf{DRC=0}. If not, white dotted areas show where; draw a box around one and type \texttt{drc why}. To force a full check of the whole cell:
+\begin{type}
+\begin{Verbatim}
+select top cell
+drc check
+drc catchup
+drc list count total
+\end{Verbatim}
+\end{type}
+Expected: \texttt{0}.
+
+%=====================================================================
+\section{Check 2: extraction (what circuit did I draw?)}
+magic can read the layout back and write the circuit it sees as SPICE:
+\begin{type}
+\begin{Verbatim}
+extract all
+ext2spice lvs
+ext2spice
+\end{Verbatim}
+\end{type}
+This writes \texttt{inv.spice} in the \texttt{mag} folder. It should contain exactly two transistors:
+\begin{Verbatim}
+X0 out in vss vss nfet_03v3 ... w=1u l=0.28u
+X1 out in vdd vdd pfet_03v3 ... w=2u l=0.28u
+\end{Verbatim}
+That is the inverter: NMOS from out to vss, PMOS from out to vdd, both gates on in, bodies on vss and vdd.
+
+%=====================================================================
+\section{Check 3: LVS (layout versus schematic)}
+LVS compares the extracted layout with the xschem schematic and tells you if they are the same circuit. Open a terminal on the VNC desktop (or in the container) and type:
+\begin{Verbatim}
+source /foss/tools/sak/sak-pdk-script.sh gf180mcuD
+cd /foss/designs/flash_adc/mag
+sak-lvs.sh -s /foss/designs/flash_adc/xschem/inv.sch -l inv.mag -c inv
+\end{Verbatim}
+Expected at the end: \texttt{CONGRATULATIONS! LVS is OK, schematic/netlist and layout match!}
+
+%=====================================================================
+\section{What you have learned, and what comes next}
+\begin{itemize}[nosep]
+\item The layers, bottom to top, and what each one physically is.
+\item A transistor is just poly crossing diffusion; W is the diffusion's extent along the gate, L is the poly width.
+\item PMOS needs an n-well; the substrate and the well need taps to vss/vdd.
+\item Contacts go up to Metal1; Metal1 makes the wires; labels + ports make the pins.
+\item DRC checks the rules, extraction tells you what you drew, LVS checks it against the schematic.
+\end{itemize}
+\textbf{Next (guide 2):} \texttt{nand2} (two NMOS in series, two PMOS in parallel) and \texttt{buffer} (two \texttt{inv} cells side by side, the first use of hierarchy: placing a cell inside another cell). The vdd and vss rails at the same height in every cell is what lets cells sit next to each other and connect automatically.
+
+\end{document}

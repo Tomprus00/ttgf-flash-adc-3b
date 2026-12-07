@@ -1,0 +1,32 @@
+# Project xschemrc: gf180mcuD PDK + PDK symbol libraries
+set env(PDK_ROOT) /foss/pdks
+set env(PDK) gf180mcuD
+source /foss/pdks/gf180mcuD/libs.tech/xschem/xschemrc
+# (GF180 symbol path is already added by the PDK xschemrc, line 345; do not append it again)
+set netlist_dir [file normalize [file dirname [info script]]/../sim]
+
+# ---- Solarized dark colours (user preference, 2026-12-02) ----
+# layer index: 0 background, 1 wires/labels, 2 grid+selection, 3 text, 4 symbols, 5 pins, 6..21 other layers
+set dark_colorscheme 1
+set dark_colors {
+  "#002b36" "#2aa198" "#eee8d5" "#839496" "#859900"
+  "#dc322f" "#268bd2" "#cb4b16" "#b58900" "#fdf6e3"
+  "#d33682" "#859900" "#6c71c4" "#b58900" "#93a1a1"
+  "#dc322f" "#859900" "#2aa198" "#d33682" "#b0a272"
+  "#cb4b16" "#268bd2"}
+# GUI widgets (menus, buttons, dialogs) in solarized base02/base0
+catch {
+  option add *Background          #073642
+  option add *Foreground          #93a1a1
+  option add *activeBackground    #586e75
+  option add *activeForeground    #fdf6e3
+  option add *selectBackground    #268bd2
+  option add *selectForeground    #fdf6e3
+  option add *insertBackground    #93a1a1
+  option add *highlightBackground #002b36
+  option add *troughColor         #002b36
+  option add *disabledForeground  #586e75
+  option add *Entry.Background    #002b36
+  option add *Text.Background     #002b36
+  option add *Listbox.Background  #002b36
+}

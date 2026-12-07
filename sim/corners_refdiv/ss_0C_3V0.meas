@@ -1,0 +1,13 @@
+38 conversions, 1 wrong
+real errors (VIN > 10 mV from a threshold, or code != thermometer): 0
+  t=1100ns vin=1.3013 ideal=3 therm=2 code=2  (1.3 mV from nearest threshold)
+
+kickback per tap (ideal = VREFL + k*step):
+ tap  ideal[V]  max dev in 0-3ns after edge [mV]  dev just before next edge [mV]
+  t0  1.1000        3.6                            2.29
+  t1  1.2000        4.0                            2.50
+  t2  1.3000        4.4                            2.71
+  t3  1.4000        4.9                            2.89
+  t4  1.5000        5.3                            3.01
+  t5  1.6000        5.8                            3.03
+  t6  1.7000        6.2                            2.94

@@ -1,0 +1,90 @@
+** sch_path: /foss/designs/flash_adc/xschem/tb_sr_latch.sch
+**.subckt tb_sr_latch
+x1 s q r qb vdd 0 sr_latch
+VDD vdd 0 3.3
+VS s 0 pwl(0 3.3 20n 3.3 20.1n 0 30n 0 30.1n 3.3 120n 3.3 120.1n 0 130n 0 130.1n 3.3)
+VR r 0 pwl(0 3.3 70n 3.3 70.1n 0 80n 0 80.1n 3.3 170n 3.3 170.1n 0 180n 0 180.1n 3.3)
+C1 q 0 10f
+C2 qb 0 10f
+**** begin user architecture code
+
+.include /foss/pdks/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /foss/pdks/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+
+
+
+.control
+set wr_singlescale
+set wr_vecnames
+tran 10p 200n
+wrdata data/tb_sr_latch_tran.txt v(s) v(r) v(q) v(qb) v(x1.qint)
+.endc
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  sr_latch.sym # of pins=6
+** sym_path: /foss/designs/flash_adc/xschem/sr_latch.sym
+** sch_path: /foss/designs/flash_adc/xschem/sr_latch.sch
+.subckt sr_latch s q r qb vdd vss
+*.ipin s
+*.ipin r
+*.opin q
+*.opin qb
+*.iopin vdd
+*.iopin vss
+x1 vdd qb s qint vss nand2
+x2 vdd r qint qb vss nand2
+x3 vdd qint q vss buffer
+.ends
+
+
+* expanding   symbol:  nand2.sym # of pins=5
+** sym_path: /foss/designs/flash_adc/xschem/nand2.sym
+** sch_path: /foss/designs/flash_adc/xschem/nand2.sch
+.subckt nand2 vdd b a out vss
+*.iopin vdd
+*.iopin vss
+*.opin out
+*.ipin a
+*.ipin b
+XM1 out a vdd vdd pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM2 out b vdd vdd pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM3 net1 b vss vss nfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM4 out a net1 vss nfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+
+* expanding   symbol:  buffer.sym # of pins=4
+** sym_path: /foss/designs/flash_adc/xschem/buffer.sym
+** sch_path: /foss/designs/flash_adc/xschem/buffer.sch
+.subckt buffer vdd in out vss
+*.ipin in
+*.opin out
+*.iopin vdd
+*.iopin vss
+x1 vdd in mid vss inv
+x2 vdd mid out vss inv
+.ends
+
+
+* expanding   symbol:  inv.sym # of pins=4
+** sym_path: /foss/designs/flash_adc/xschem/inv.sym
+** sch_path: /foss/designs/flash_adc/xschem/inv.sch
+.subckt inv vdd in out vss
+*.ipin in
+*.iopin vdd
+*.iopin vss
+*.opin out
+XM1 out in vdd vdd pfet_03v3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+XM2 out in vss vss nfet_03v3 L=0.28u W=1u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0
+.ends
+
+.end

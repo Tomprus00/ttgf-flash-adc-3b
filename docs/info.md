@@ -1,20 +1,19 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+A 3-bit flash ADC. The references are made on chip: a string of 30 equal 10 kΩ poly resistors from VDD to GND (10 below the ladder, the 8-resistor ladder, 12 above it) puts the bottom of the ladder at VDD·10/30 and the top at VDD·18/30. The 7 thresholds are VDD·(10+k)/30, k = 1…7: 1.21 V … 1.87 V at VDD = 3.3 V, one LSB = VDD/30 = 110 mV. The thresholds scale with VDD (ratiometric).
+
+Seven clocked StrongARM comparators compare VIN (`ua[0]`) with the thresholds on every rising edge of `clk`. SR latches hold the decisions (thermometer code D0–D6), and a NAND encoder turns them into the binary code Y2..Y0.
+
+Each tap has a 1 pF MOS capacitor and VIN has 7 pF on chip, to absorb the comparator kickback. A small clock buffer drives all 7 comparators.
+
+Nominal: VDD 3.3 V, clock 10 MHz (any slower clock works). The reference string draws about 11 µA.
 
 ## How to test
 
-Explain how to use your project
+1. Run `clk` at up to 10 MHz.
+2. Sweep VIN on `ua[0]` from 1.0 V to 2.1 V. `uo_out[2:0]` counts 0 → 7. The thermometer code is on `uio_out[6:0]`.
+3. The code changes from k−1 to k at VIN = VDD·(10+k)/30. Measure VDD on the board and use it to compute the expected thresholds.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+A voltage source or DAC for VIN (1.0–2.1 V).
